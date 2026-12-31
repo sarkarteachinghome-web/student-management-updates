@@ -1,7 +1,7 @@
 {
   "version": "2.13.3",
   "versionCode": 20,
-  "shellVersionCode": 5,
+  "shellVersionCode": 20,
   "notes_bn": "Ghorir somossa thik kora hoyeche — ekhon upore Bangladesh somoy, school er naam ar login thikmoto cholbe. Update koro chap dao.",
   "notes_en": "Clock bug fixed — Bangladesh time, school name and login now load correctly. Tap Update now.",
   "files": {
