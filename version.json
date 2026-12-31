@@ -1,9 +1,9 @@
 {
-  "version": "2.7.0",
-  "versionCode": 9,
+  "version": "2.8.0",
+  "versionCode": 10,
   "shellVersionCode": 5,
-  "notes_bn": "এখন প্রধান শিক্ষকের সিগনেচার নম্বরপত্র, প্রবেশপত্র, বেতন রশিদ, সিট প্ল্যান আর আইডি কার্ডে স্বাক্ষরের উপরে নিজে নিজেই বসে যাবে। সেটিংস > প্রধান শিক্ষকের সিগনেচার থেকে বদলানো বা লুকানোও যাবে।",
-  "notes_en": "The principal's signature now appears automatically above the signature line on the marksheet, admit card, fee receipt, seat plan and ID card. Change or hide it in Settings > Principal signature.",
+  "notes_bn": "সিট প্ল্যানে এখন প্রতিটি শিক্ষার্থীর ছবি, নাম, শ্রেণি/শাখা আর রোল একসাথে দেখাবে। ছবি না থাকলে নামের প্রথম অক্ষর দেখাবে। প্রিন্ট আর PDF-তেও ছবি থাকবে।",
+  "notes_en": "The seat plan now shows each student's photo, name, class/section and roll together. Students without a photo show their initial. Photos also appear in print and PDF.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
