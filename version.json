@@ -1,9 +1,9 @@
 {
-  "version": "2.10.0",
-  "versionCode": 12,
+  "version": "2.11.0",
+  "versionCode": 13,
   "shellVersionCode": 5,
-  "notes_bn": "স্কুলের ফেসবুক পেজের বাটন এসেছে — ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে নীল ‘ফেসবুক পেজ’ বাটনে চাপ দিলেই স্কুলের পেজ খুলবে। লিংক বদলাতে চাইলে সেটিংস থেকে বদলানো যাবে; বদলানো লিংক সব ডিভাইসে সেভ করতে একবার Supabase-এ supabase-update-v2100.sql চালাতে হবে। SQL না চালালেও ডিফল্ট লিংক কাজ করবে।",
-  "notes_en": "School Facebook Page button is here — tap the blue 'Facebook Page' button on the dashboard and the student portal to open the school page. The link can be changed in Settings; to save a changed link on every device, run supabase-update-v2100.sql in Supabase once. The default link works even without the SQL.",
+  "notes_bn": "নতুন ডিজাইন ৫ — সবুজ ড্যাশবোর্ড এসেছে! নমুনার মতো বাম পাশে সবুজ মেনু, রঙিন কার্ড, চার্ট, ক্যালেন্ডার আর নোটিশ বোর্ড। সেটিংস > প্রথম পেজের ডিজাইন থেকে ডিজাইন ৫ বাছো, অথবা ড্যাশবোর্ডের রঙের গোল বাটনে চাপ দাও। আগের সব ডিজাইনও আছে। নোটিশ বদলাতে সেটিংস > নোটিশ বোর্ড।",
+  "notes_en": "New Design 5 — Green dashboard is here! Like the sample: green sidebar menu, colourful cards, charts, calendar and notice board. Choose Design 5 in Settings > First page design, or tap the colour dot on the dashboard. All previous designs remain. Edit the notice in Settings > Notice board.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
