@@ -1,9 +1,9 @@
 {
-  "version": "2.12.2",
-  "versionCode": 16,
+  "version": "2.13.0",
+  "versionCode": 17,
   "shellVersionCode": 5,
-  "notes_bn": "Header er school logo aro boro kora hoyeche ar dan dike sorano hoyeche. Student portal eo logo boro.",
-  "notes_en": "The header school logo is now bigger and moved more to the right. The student portal logo is bigger too.",
+  "notes_bn": "Upore sobuj header bar: boro gol logo, school er naam-thikana bam pashe, dan pashe bidyaloy code, PEMIS, WhatsApp number, online/offline ar Admin box. Settings theke code, PEMIS ar WhatsApp number bosao.",
+  "notes_en": "New green top header bar: big round logo, school name/address on the left, school code, PEMIS, WhatsApp number, online/offline and Admin boxes on the right. Set the codes and WhatsApp number in Settings.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
