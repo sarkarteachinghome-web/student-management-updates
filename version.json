@@ -1,9 +1,9 @@
 {
-  "version": "2.3.0",
-  "versionCode": 5,
+  "version": "2.4.0",
+  "versionCode": 6,
   "shellVersionCode": 5,
-  "notes_bn": "অটো-আপডেট চালু হয়েছে। এখন থেকে নতুন আপডেট এলে অ্যাপেই দেখাবে, আপডেট বোতাম চাপলেই হবে।",
-  "notes_en": "Auto-update is on. Future updates will appear inside the app; just tap Update.",
+  "notes_bn": "স্কুলের ইংরেজি নাম আর স্লোগান যোগ হয়েছে। ভাষা English করলে ইংরেজি নাম আর ইংরেজি স্লোগান দেখাবে। স্লোগান স্কুলের নামের উপরে থাকবে।",
+  "notes_en": "English school name and slogan added. In English mode the English name and slogan show, with the slogan above the school name.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
