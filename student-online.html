@@ -267,6 +267,11 @@ body[data-theme="4"] nav button.on{background:#dcfce7;color:#14532d}
 .fbBtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#1877f2,#0d5fd6);color:#fff!important;text-decoration:none;border-radius:12px;padding:11px 18px 11px 12px;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(24,119,242,.35)}
 .fbBtn .fbIcon{width:28px;height:28px;border-radius:50%;background:#fff;color:#1877f2;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;line-height:1;flex:none;font-family:Arial,sans-serif}
 .fbBtn:active{transform:scale(.98)}
+.waBtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#25d366,#128c7e);color:#fff!important;text-decoration:none;border-radius:12px;padding:11px 18px 11px 12px;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(37,211,102,.35)}
+.waBtn .waIcon{width:28px;height:28px;border-radius:50%;background:#fff;color:#128c7e;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;line-height:1;flex:none}
+#driveToast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#0b4d2e;color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700;z-index:60;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.neItem{border:1px solid #e6eee8;border-radius:10px;padding:10px 12px;margin-top:8px;background:#fbfdfb;line-height:1.55}
+.d5notice .neItem{background:rgba(255,255,255,.65)}
 body[data-theme="3"] .fbBtn{border-radius:24px}
 
 /* ===== theme 5 green dashboard (reference style) ===== */
@@ -344,10 +349,14 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <button data-pg="att" onclick="showPage('att')"><span class="snIcon">✓</span><span data-i18n="navAtt">হাজিরা</span></button>
 <button data-pg="fees" onclick="showPage('fees')"><span class="snIcon">৳</span><span data-i18n="navFees">বেতন</span></button>
 <button data-pg="result" onclick="showPage('result')"><span class="snIcon">★</span><span data-i18n="navResult">ফলাফল</span></button>
+<button data-pg="teachers" onclick="showPage('teachers')"><span class="snIcon">শি</span><span data-i18n="navTeachers">শিক্ষক</span></button>
+<button data-pg="migration" onclick="showPage('migration')"><span class="snIcon">⇪</span><span data-i18n="navMigration">শ্রেণি মাইগ্রেশন</span></button>
 <button data-pg="docs" onclick="showPage('docs')"><span class="snIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="settings" onclick="showPage('settings')"><span class="snIcon">⚙</span><span data-i18n="navSettings">সেটিংস</span></button>
 <div class="snFoot">
+<a class="waBtn" id="sideWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return openWhatsapp(event)" style="width:100%;justify-content:center;margin-bottom:8px;display:none"><span class="waIcon">✆</span><span data-i18n="whatsappBtn">WhatsApp</span></a>
 <a class="fbBtn" id="sideFacebookBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer" onclick="return openFacebook(event)" style="width:100%;justify-content:center;margin-bottom:8px"><span class="fbIcon">f</span><span data-i18n="facebookPage">ফেসবুক পেজ</span></a>
+<p style="text-align:center;font-size:11px;color:rgba(255,255,255,.65);margin:10px 0 4px">Developed by Arif Sarkar</p>
 <button onclick="doLogout()"><span class="snIcon">⏻</span><span data-i18n="logout">লগআউট</span></button>
 </div>
 </aside>
@@ -376,6 +385,7 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <div class="stat"><span class="statIcon">✓</span><b id="stAtt">-</b><span data-i18n="todayPresent">আজকের হাজিরা (উপস্থিত)</span></div>
 <div class="stat"><span class="statIcon">৳</span><b id="stCollected">৳0</b><span data-i18n="monthCollected">এই মাসে বেতন আদায়</span></div>
 <div class="stat"><span class="statIcon">!</span><b id="stDue">৳0</b><span data-i18n="monthDue">এই মাসে বকেয়া</span></div>
+<div class="stat"><span class="statIcon">শি</span><b id="stTeachers">0</b><span data-i18n="totalTeachers">মোট শিক্ষক</span></div>
 </div>
 
 <div id="dash5">
@@ -393,7 +403,8 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <div>
 <div class="d5card"><h3 data-i18n="calendarWord">ক্যালেন্ডার</h3><div id="d5Calendar"></div></div>
 <div class="d5card" style="margin-top:14px"><h3 data-i18n="noticeBoard">নোটিশ বোর্ড</h3><div class="d5notice" id="d5Notice"></div></div>
-<div class="d5contact" style="margin-top:14px"><h3 data-i18n="contactWord">যোগাযোগ</h3><div class="ph" id="d5Phone"></div><div id="d5Address" style="margin-bottom:12px"></div><a class="fbBtn" id="d5FacebookBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer" onclick="return openFacebook(event)"><span class="fbIcon">f</span><span data-i18n="facebookPage">ফেসবুক পেজ</span></a></div>
+<div class="d5card" style="margin-top:14px"><h3 data-i18n="upcomingEvents">আসন্ন অনুষ্ঠান</h3><div id="d5Events"></div></div>
+<div class="d5contact" style="margin-top:14px"><h3 data-i18n="contactWord">যোগাযোগ</h3><div class="ph" id="d5Phone"></div><div id="d5Address" style="margin-bottom:12px"></div><a class="waBtn" id="d5WhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return openWhatsapp(event)" style="display:none;margin-bottom:8px"><span class="waIcon">✆</span><span data-i18n="whatsappBtn">WhatsApp</span></a> <a class="fbBtn" id="d5FacebookBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer" onclick="return openFacebook(event)"><span class="fbIcon">f</span><span data-i18n="facebookPage">ফেসবুক পেজ</span></a></div>
 </div>
 </div>
 </div>
@@ -403,11 +414,15 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <button class="qa1" data-i18n="newStudentBtn" onclick="showPage('students');openStudentForm()">+ নতুন শিক্ষার্থী</button>
 <button class="sec qa2" data-i18n="takeAttendance" onclick="showPage('att')">হাজিরা নাও</button>
 <button class="sec qa3" data-i18n="collectFees" onclick="showPage('fees')">বেতন নাও</button>
+<a class="waBtn" id="dashWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return openWhatsapp(event)" style="display:none"><span class="waIcon">✆</span><span data-i18n="whatsappBtn">WhatsApp</span></a>
 <a class="fbBtn" id="dashFacebookBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer" onclick="return openFacebook(event)"><span class="fbIcon">f</span><span data-i18n="facebookPage">ফেসবুক পেজ</span></a>
 </div>
 <div class="themeMini"><span data-i18n="themeTitle">প্রথম পেজের ডিজাইন</span><button type="button" class="themeDot" data-theme-pick="1" onclick="setTheme(1)" style="background:linear-gradient(90deg,#059669,#2563eb,#db2777)" aria-label="Design 1"></button><button type="button" class="themeDot" data-theme-pick="2" onclick="setTheme(2)" style="background:linear-gradient(90deg,#1e1b4b,#7c3aed,#f97316)" aria-label="Design 2"></button><button type="button" class="themeDot" data-theme-pick="3" onclick="setTheme(3)" style="background:linear-gradient(90deg,#14b8a6,#f97316,#ec4899)" aria-label="Design 3"></button><button type="button" class="themeDot" data-theme-pick="4" onclick="setTheme(4)" style="background:linear-gradient(90deg,#065f46,#65a30d,#facc15)" aria-label="Design 4"></button><button type="button" class="themeDot" data-theme-pick="0" onclick="setTheme(0)" style="background:#14713c" aria-label="Original"></button><button type="button" class="themeDot" data-theme-pick="5" onclick="setTheme(5)" style="background:linear-gradient(135deg,#0b4d2e,#16a34a)" aria-label="Design 5"></button></div>
+<div class="card" style="margin-top:14px"><h2 data-i18n="noticeBoard">নোটিশ বোর্ড</h2><div id="dashNotices"></div>
+<h2 style="margin-top:16px" data-i18n="upcomingEvents">আসন্ন অনুষ্ঠান</h2><div id="dashEvents"></div></div>
 <p class="muted" style="margin-top:12px" data-i18n="dashNote">ডেটা অনলাইনে সেভ থাকে — ফোন, ল্যাপটপ, ওয়েব সব জায়গায় এক ডেটা দেখাবে। তাও মাঝে মাঝে সেটিংস থেকে ব্যাকআপ (JSON) ডাউনলোড করে রাখা ভালো।</p>
 </div>
+<p style="text-align:center;font-size:12px;color:#8aa392;margin-top:14px">Developed by Arif Sarkar</p>
 </section>
 
 <!-- STUDENTS -->
@@ -422,6 +437,7 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <button data-i18n="addStudent" onclick="openStudentForm()">+ শিক্ষার্থী যোগ করো</button>
 <button class="sec" data-i18n="csvDownload" onclick="exportCSV()">CSV ডাউনলোড</button>
 <button class="sec" data-i18n="printList" onclick="printStudentList()">তালিকা প্রিন্ট</button>
+<button class="sec" data-i18n="navMigration" onclick="showPage('migration')">শ্রেণি মাইগ্রেশন</button>
 </div>
 </div>
 <div class="card" id="studentFormCard" style="display:none">
@@ -529,6 +545,79 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 </div>
 </section>
 
+
+<!-- TEACHERS -->
+<section class="page" id="pg-teachers">
+<div class="card">
+<h2 data-i18n="teachersTitle">শিক্ষক ব্যবস্থাপনা</h2>
+<p class="muted" id="teacherCount"></p>
+<input id="teacherSearch" data-i18n-ph="teacherSearchPh" placeholder="নাম / পদবি / বিষয় / মোবাইল খোঁজো" oninput="renderTeachers()" style="margin-top:10px">
+<div class="btnrow"><button data-i18n="addTeacher" onclick="openTeacherForm()">+ শিক্ষক যোগ করো</button></div>
+<div id="designSel-teacherId" style="margin-top:10px"></div>
+</div>
+<div class="card" id="teacherFormCard" style="display:none">
+<h2 id="teacherFormTitle">নতুন শিক্ষক</h2>
+<input type="hidden" id="tfId">
+<label data-i18n="teacherPhoto">শিক্ষকের ছবি</label>
+<div id="tfPhotoPreview"></div>
+<div class="btnrow">
+<button type="button" class="sec" data-i18n="addPhoto" onclick="document.getElementById('tfPhotoFile').click()">ছবি যোগ করো</button>
+<button type="button" class="sec" id="tfPhotoRemove" data-i18n="removePhoto" onclick="removeTeacherPhoto()" style="display:none">ছবি বাদ দাও</button>
+<input type="file" id="tfPhotoFile" accept="image/*" style="display:none" onchange="changeTeacherPhoto(event)">
+</div>
+<label data-i18n="teacherName">শিক্ষকের নাম *</label><input id="tfName" oninput="renderTeacherFormPhoto()">
+<div class="row">
+<div><label data-i18n="designation">পদবি</label><input id="tfDesignation"></div>
+<div><label data-i18n="subject">বিষয়</label><input id="tfSubject"></div>
+</div>
+<div class="row">
+<div><label data-i18n="classTeacherOf">শ্রেণি শিক্ষক (শ্রেণি)</label><input id="tfClassOf"></div>
+<div><label data-i18n="statusWord">অবস্থা</label><select id="tfStatus"><option value="active" data-i18n="active">কর্মরত</option><option value="inactive" data-i18n="inactive">কর্মরত নয়</option></select></div>
+</div>
+<div class="row">
+<div><label data-i18n="mobile">মোবাইল নম্বর</label><input id="tfMobile" inputmode="tel"></div>
+<div><label data-i18n="email">ইমেইল</label><input id="tfEmail" type="email"></div>
+</div>
+<label data-i18n="address">ঠিকানা</label><input id="tfAddress">
+<div class="row">
+<div><label data-i18n="joiningDate">যোগদানের তারিখ</label><input id="tfJoining" type="date"></div>
+<div><label data-i18n="salary">বেতন (৳)</label><input id="tfSalary" inputmode="numeric"></div>
+</div>
+<div class="btnrow">
+<button data-i18n="save" onclick="saveTeacher()">সেভ করো</button>
+<button class="sec" data-i18n="cancel" onclick="closeTeacherForm()">বাতিল</button>
+</div>
+</div>
+<div class="card"><div id="teacherList"></div></div>
+<div class="card">
+<h2 data-i18n="teacherAtt">শিক্ষক হাজিরা</h2>
+<label data-i18n="date">তারিখ</label><input id="tAttDate" type="date" onchange="renderTeacherAtt()">
+<p class="muted" id="teacherAttSummary" style="margin:10px 0"></p>
+<div id="teacherAttList"></div>
+</div>
+</section>
+
+<!-- CLASS MIGRATION -->
+<section class="page" id="pg-migration">
+<div class="card">
+<h2 data-i18n="migrationTitle">শ্রেণি মাইগ্রেশন</h2>
+<p class="muted" data-i18n="migNote">এক শ্রেণির শিক্ষার্থীদের পরের শ্রেণিতে তুলে দাও।</p>
+<div class="row">
+<div><label data-i18n="migFrom">কোন শ্রেণি থেকে</label><select id="migFrom" onchange="renderMigration()"></select></div>
+<div><label data-i18n="migTo">কোন শ্রেণিতে</label><select id="migTo" onchange="migPreview()"></select></div>
+</div>
+<label data-i18n="migToCustom">অথবা নতুন শ্রেণির নাম লেখো</label><input id="migToCustom" oninput="migPreview()">
+<label class="sigToggle"><input type="checkbox" id="migAutoRoll"><span data-i18n="migAutoRoll">নতুন রোল ১, ২, ৩… করে সাজিয়ে দাও</span></label>
+<div class="btnrow">
+<button class="sec" data-i18n="migSelectAll" onclick="migSelectAll(true)">সবাইকে বাছো</button>
+<button class="sec" data-i18n="migSelectNone" onclick="migSelectAll(false)">কারো টিক রাখো না</button>
+</div>
+<p style="margin-top:12px;font-weight:700" id="migPreview"></p>
+<div class="btnrow"><button data-i18n="migBtn" onclick="doMigration()">মাইগ্রেশন করো</button></div>
+</div>
+<div class="card"><div id="migList"></div></div>
+</section>
+
 <!-- DOCUMENTS -->
 <section class="page" id="pg-docs">
 <div class="card">
@@ -538,6 +627,9 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <button type="button" class="docTabBtn" data-tab="admit" data-i18n="admitCard" onclick="showDocTab('admit')">প্রবেশপত্র</button>
 <button type="button" class="docTabBtn" data-tab="seat" data-i18n="seatPlan" onclick="showDocTab('seat')">সিট প্ল্যান</button>
 <button type="button" class="docTabBtn" data-tab="marksheet" data-i18n="marksheet" onclick="showDocTab('marksheet')">নম্বরপত্র</button>
+<button type="button" class="docTabBtn" data-tab="testimonial" data-i18n="testimonial" onclick="showDocTab('testimonial')">প্রত্যয়নপত্র</button>
+<button type="button" class="docTabBtn" data-tab="transfer" data-i18n="transferCert" onclick="showDocTab('transfer')">ছাড়পত্র</button>
+<button type="button" class="docTabBtn" data-tab="admission" data-i18n="admissionForm" onclick="showDocTab('admission')">ভর্তি ফরম</button>
 </div>
 </div>
 
@@ -616,6 +708,67 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 </div>
 <div class="card"><div class="docPreviewWrap" id="msPreview"></div></div>
 </div>
+
+<div id="doc-testimonial" style="display:none">
+<div class="card">
+<div class="row">
+<div><label data-i18n="studentWord">শিক্ষার্থী</label><select id="tsStudent" onchange="renderDocs()"></select></div>
+<div><label data-i18n="certDate">তারিখ</label><input id="tsDate" type="date" onchange="renderDocs()"></div>
+</div>
+<label data-i18n="conduct">আচরণ</label><input id="tsConduct" oninput="renderDocs()">
+<label data-i18n="customText">নিজের লেখা (খালি রাখলে তৈরি লেখা বসবে)</label>
+<textarea id="tsText" rows="4" oninput="renderDocs()"></textarea>
+<p class="muted" data-i18n="customTextHint"></p>
+<div id="designSel-testimonial"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('testimonial')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('testimonial')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="tsPreview"></div></div>
+</div>
+
+<div id="doc-transfer" style="display:none">
+<div class="card">
+<div class="row">
+<div><label data-i18n="studentWord">শিক্ষার্থী</label><select id="trStudent" onchange="renderDocs()"></select></div>
+<div><label data-i18n="leavingDate">ছাড়ার তারিখ</label><input id="trLeaveDate" type="date" onchange="renderDocs()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="admissionDate">ভর্তির তারিখ</label><input id="trAdmissionDate" type="date" onchange="renderDocs()"></div>
+<div><label data-i18n="duesCleared">বকেয়া পরিশোধ</label><select id="trDues" onchange="renderDocs()"><option value="yes" data-i18n="yesWord">হ্যাঁ</option><option value="no" data-i18n="noWord">না</option></select></div>
+</div>
+<label data-i18n="leaveReason">ছাড়ার কারণ</label><input id="trReason" oninput="renderDocs()">
+<label data-i18n="conduct">আচরণ</label><input id="trConduct" oninput="renderDocs()">
+<label data-i18n="customText">নিজের লেখা (খালি রাখলে তৈরি লেখা বসবে)</label>
+<textarea id="trText" rows="4" oninput="renderDocs()"></textarea>
+<p class="muted" data-i18n="customTextHint"></p>
+<p class="muted" data-i18n="transferNote"></p>
+<div id="designSel-transfer"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('transfer')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('transfer')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="trPreview"></div></div>
+</div>
+
+<div id="doc-admission" style="display:none">
+<div class="card">
+<label data-i18n="filledForm">শিক্ষার্থী বাছলে তথ্য বসে যাবে</label><select id="admStudent" onchange="renderDocs()"></select>
+<div class="row">
+<div><label data-i18n="classSought">যে শ্রেণিতে ভর্তি হতে চায়</label><input id="admClass" oninput="renderDocs()"></div>
+<div><label data-i18n="session">সেশন</label><input id="admSession" placeholder="2027" oninput="renderDocs()"></div>
+</div>
+<label data-i18n="prevSchool">আগের স্কুল</label><input id="admPrevSchool" oninput="renderDocs()">
+<div id="designSel-admission"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('admission')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('admission')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="admPreview"></div></div>
+</div>
 </section>
 
 <!-- SETTINGS -->
@@ -630,6 +783,8 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <label data-i18n="schoolEmail">স্কুলের ইমেইল</label><input id="sEmail" type="email" placeholder="school@example.com" autocomplete="email">
 <label data-i18n="schoolPhone">স্কুলের ফোন</label><input id="sPhone" inputmode="tel">
 <label data-i18n="facebookPageLink">ফেসবুক পেজ লিংক</label><input id="sFacebook" type="url" placeholder="https://www.facebook.com/profile.php?id=100057608522432" autocomplete="off">
+<label data-i18n="whatsappNumber">WhatsApp নম্বর</label><input id="sWhatsapp" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+<p class="muted" style="margin-top:6px" data-i18n="whatsappNote">নম্বর বসালে ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে WhatsApp বাটন দেখাবে।</p>
 <p class="muted" style="margin-top:6px" data-i18n="facebookNote">ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে এই লিংকের বাটন দেখাবে।</p>
 <label data-i18n="defaultFee">সাধারণ মাসিক বেতন (৳)</label><input id="sFee" inputmode="numeric">
 <div class="btnrow"><button data-i18n="save" onclick="saveSettings()">সেভ করো</button></div>
@@ -653,9 +808,33 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 </div>
 <div class="card">
 <h2 data-i18n="noticeBoard">নোটিশ বোর্ড</h2>
-<p class="muted" data-i18n="noticeNote">ডিজাইন ৫-এর ড্যাশবোর্ডে এই নোটিশ দেখাবে। এই ডিভাইসেই সেভ থাকবে।</p>
-<textarea id="sNotice" rows="3" style="margin-top:10px"></textarea>
-<div class="btnrow"><button class="sec" data-i18n="noticeSave" onclick="saveNotice()">নোটিশ সেভ করো</button></div>
+<p class="muted" data-i18n="noticeNote2">এখানে নোটিশ যোগ করলে ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে দেখাবে।</p>
+<input type="hidden" id="nId">
+<label data-i18n="noticeTitle">নোটিশের শিরোনাম</label><input id="nTitle">
+<label data-i18n="date">তারিখ</label><input id="nDate" type="date">
+<label data-i18n="noticeBody">নোটিশের লেখা</label><textarea id="nBody" rows="3"></textarea>
+<div class="btnrow">
+<button data-i18n="noticeAdd" onclick="saveNoticeItem()">নোটিশ যোগ করো</button>
+<button class="sec" data-i18n="cancel" onclick="clearNoticeForm()">বাতিল</button>
+</div>
+<div id="noticeAdminList"></div>
+</div>
+<div class="card">
+<h2 data-i18n="eventsTitle">ইভেন্ট / অনুষ্ঠান</h2>
+<p class="muted" data-i18n="eventsNote">অনুষ্ঠান যোগ করলে ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে আসন্ন অনুষ্ঠান দেখাবে।</p>
+<input type="hidden" id="eId">
+<label data-i18n="eventTitle">অনুষ্ঠানের নাম</label><input id="eTitle">
+<div class="row">
+<div><label data-i18n="date">তারিখ</label><input id="eDate" type="date"></div>
+<div><label data-i18n="eventTime">সময়</label><input id="eTime" placeholder="10:00 AM"></div>
+</div>
+<label data-i18n="eventPlace">জায়গা</label><input id="ePlace">
+<label data-i18n="eventDesc">বিস্তারিত</label><textarea id="eDesc" rows="2"></textarea>
+<div class="btnrow">
+<button data-i18n="eventAdd" onclick="saveEventItem()">অনুষ্ঠান যোগ করো</button>
+<button class="sec" data-i18n="cancel" onclick="clearEventForm()">বাতিল</button>
+</div>
+<div id="eventAdminList"></div>
 </div>
 <div class="card">
 <h2 data-i18n="portalTitle">শিক্ষার্থী পোর্টাল</h2>
@@ -664,6 +843,20 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <div class="btnrow">
 <button class="sec" data-i18n="portalCopy" onclick="copyPortalLink()">পোর্টাল লিংক কপি করো</button>
 <button class="sec" data-i18n="portalShare" onclick="sharePortalLink()">লিংক শেয়ার করো</button>
+</div>
+</div>
+<div class="card">
+<h2 data-i18n="driveTitle">Google Drive auto save</h2>
+<p class="muted" data-i18n="driveNote">PDF ar backup file auto Google Drive e save hobe.</p>
+<label data-i18n="driveUrl">Apps Script Web App URL</label>
+<input id="driveUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+<label data-i18n="driveToken">Token (gopon word)</label>
+<input id="driveToken" type="password" autocomplete="off">
+<label class="sigToggle"><input type="checkbox" id="driveEnabled"><span data-i18n="driveEnable">Auto save chalu</span></label>
+<div class="btnrow">
+<button data-i18n="driveSave" onclick="saveDriveSettings()">Save koro</button>
+<button class="sec" data-i18n="driveTest" onclick="testDrive()">Test koro</button>
+<button class="sec" data-i18n="driveBackupBtn" onclick="sendBackupToDrive()">Drive e backup pathao</button>
 </div>
 </div>
 <div class="card">
@@ -726,6 +919,7 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <button data-pg="att" onclick="showPage('att')"><span class="navIcon" data-nav-icon="att">✓</span><span data-i18n="navAtt">হাজিরা</span></button>
 <button data-pg="fees" onclick="showPage('fees')"><span class="navIcon" data-nav-icon="fees">৳</span><span data-i18n="navFees">বেতন</span></button>
 <button data-pg="result" onclick="showPage('result')"><span class="navIcon" data-nav-icon="result">★</span><span data-i18n="navResult">ফলাফল</span></button>
+<button data-pg="teachers" onclick="showPage('teachers')"><span class="navIcon">শি</span><span data-i18n="navTeachers">শিক্ষক</span></button>
 <button data-pg="docs" onclick="showPage('docs')"><span class="navIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="settings" onclick="showPage('settings')"><span class="navIcon" data-nav-icon="settings">⚙</span><span data-i18n="navSettings">সেটিংস</span></button>
 </nav>
@@ -742,6 +936,7 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <label data-i18n="anonKey">Anon public key</label>
 <textarea id="setupKey" rows="3" placeholder="eyJhbGciOi..." autocomplete="off"></textarea>
 <p class="muted" style="margin-top:8px" data-i18n="setupHint">এগুলো Supabase ড্যাশবোর্ডের Settings &gt; API-তে পাবে। "anon public" key-টাই বসাও, service_role key নয়।</p>
+<p style="text-align:center;font-size:12px;color:#8aa392;margin-top:14px">Developed by Arif Sarkar</p>
 <div class="btnrow"><button style="flex:1" data-i18n="setupBtn" onclick="doSetup()">সেভ করে লগইনে যাও</button></div>
 </div>
 </div>
@@ -757,17 +952,19 @@ body[data-theme="5"] nav button.on .navIcon{background:#0e6b3c;color:#fff}
 <input id="loginPass" type="password" data-i18n-ph="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"
  onkeydown="if(event.key==='Enter')doLogin()">
 <div class="btnrow"><button style="flex:1" data-i18n="loginBtn" onclick="doLogin()">লগইন</button></div>
+<p style="text-align:center;font-size:12px;color:#8aa392;margin-top:14px">Developed by Arif Sarkar</p>
 <p class="muted" style="margin-top:12px;text-align:center" data-i18n="forgotNote">পাসওয়ার্ড ভুলে গেলে Supabase ড্যাশবোর্ড থেকে বদলে নাও।</p>
 <div class="btnrow"><button class="sec" style="flex:1" data-i18n="changeConnection" onclick="resetConnection()">সংযোগ বদলাও</button></div>
 </div>
 </div>
+<div id="driveToast"></div>
 <div id="busyBar">ডেটা লোড হচ্ছে…</div>
 <script>
 var BN_DIGITS_EARLY='০১২৩৪৫৬৭৮৯';
 function bnNum(n){return String(n).replace(/[0-9]/g,function(c){return BN_DIGITS_EARLY[Number(c)];});}
 var DB=blank();
 /* I18N START */
-var I18N={"bn": {"appUpdate": "অ্যাপ আপডেট", "checkUpdate": "আপডেট চেক করো", "updateAvailable": "নতুন আপডেট আছে", "updateNow": "আপডেট করো", "updateLater": "পরে", "updateChecking": "আপডেট চেক হচ্ছে…", "updateUpToDate": "সফটওয়্যার আপডেট আছে। নতুন আপডেট নেই।", "updateCheckFail": "আপডেট চেক করা যায়নি। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "updateDownloading": "আপডেট ডাউনলোড হচ্ছে…", "updateDone": "আপডেট হয়ে গেছে।", "updateFail": "আপডেট করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।", "updateBrowserNote": "নতুন ফাইল ডাউনলোড হয়েছে। Downloads থেকে নতুন student-online.html ফাইলটা খুললেই আপডেট চলবে। পুরনো ফাইলটা মুছে ফেলতে পারো।", "currentVersion": "এখনকার সংস্করণ: {v}", "newVersionNotes": "নতুন সংস্করণ {v} এসেছে।", "subtitle": "অনলাইন সফটওয়্যার — সব ডিভাইসে এক ডেটা", "logout": "লগআউট", "totalStudents": "মোট শিক্ষার্থী", "todayPresent": "আজকের হাজিরা (উপস্থিত)", "monthCollected": "এই মাসে বেতন আদায়", "monthDue": "এই মাসে বকেয়া", "quickActions": "দ্রুত কাজ", "newStudentBtn": "+ নতুন শিক্ষার্থী", "takeAttendance": "হাজিরা নাও", "collectFees": "বেতন নাও", "dashNote": "ডেটা অনলাইনে সেভ থাকে — ফোন, ল্যাপটপ, ওয়েব সব জায়গায় এক ডেটা দেখাবে। তাও মাঝে মাঝে সেটিংস থেকে ব্যাকআপ (JSON) ডাউনলোড করে রাখা ভালো।", "studentList": "শিক্ষার্থীর তালিকা", "searchPh": "নাম / রোল / মোবাইল খোঁজো", "addStudent": "+ শিক্ষার্থী যোগ করো", "csvDownload": "CSV ডাউনলোড", "printList": "তালিকা প্রিন্ট", "studentName": "শিক্ষার্থীর নাম *", "studentPhoto": "শিক্ষার্থীর ছবি", "removePhoto": "ছবি মুছে দাও", "photoHint": "গ্যালারি থেকে বা ক্যামেরা দিয়ে ছবি দাও। ছবি ছোট করে সেভ হবে।", "classWord": "শ্রেণি *", "classPh": "যেমন: ৫", "section": "শাখা", "roll": "রোল", "guardianName": "অভিভাবকের নাম", "mobile": "মোবাইল নম্বর", "address": "ঠিকানা", "dob": "জন্ম তারিখ", "gender": "লিঙ্গ", "choose": "বাছো", "boy": "ছেলে", "girl": "মেয়ে", "monthlyFee": "মাসিক বেতন (৳)", "save": "সেভ করো", "cancel": "বাদ দাও", "attendanceTitle": "হাজিরা", "date": "তারিখ", "classPlain": "শ্রেণি", "allPresent": "সবাই উপস্থিত", "allAbsent": "সবাই অনুপস্থিত", "feesTitle": "বেতন", "month": "মাস", "enterMarks": "নম্বর বসাও", "examName": "পরীক্ষার নাম", "examPh": "যেমন: প্রথম সাময়িক", "subject": "বিষয়", "subjectPh": "বাংলা", "fullMarks": "পূর্ণমান", "saveMarks": "নম্বর সেভ করো", "resultTitle": "ফলাফল / মেধা তালিকা", "exam": "পরীক্ষা", "settings": "সেটিংস", "schoolName": "স্কুলের নাম", "schoolAddress": "স্কুলের ঠিকানা", "schoolPhone": "স্কুলের ফোন", "defaultFee": "সাধারণ মাসিক বেতন (৳)", "language": "ভাষা", "languageNote": "এই ডিভাইসে কোন ভাষায় দেখাবে বাছো।", "onlineConn": "অনলাইন সংযোগ", "connNote": "ডেটা Supabase সার্ভারে থাকে। অন্য ডিভাইসেও একই URL, key আর লগইন দিয়ে ঢুকলেই এক ডেটা দেখাবে।", "changeConnection": "সংযোগ বদলাও", "schoolLogo": "স্কুলের লোগো", "logoNote": "লোগোটা উপরে, আইডি কার্ডে আর নম্বরপত্রে দেখাবে। অন্য লোগো চাইলে এখান থেকে বদলে নাও।", "changeLogo": "লোগো বদলাও", "restoreLogo": "আগের লোগোতে ফেরত যাও", "backup": "ব্যাকআপ", "backupNote": "অনলাইন ডেটা একটা ফাইলে ডাউনলোড করে রাখো। অফলাইন অ্যাপ থেকে আনা ব্যাকআপ ফাইল এখানে বসালে সেই শিক্ষার্থীরা অনলাইনে যোগ হয়ে যাবে।", "backupDownload": "ব্যাকআপ ডাউনলোড (JSON)", "backupRestore": "ব্যাকআপ থেকে ফেরত আনো", "danger": "সাবধানে", "dangerNote": "এখানে ডেটা মুছলে সার্ভার থেকেই মুছবে — সব ডিভাইসেই মুছে যাবে। তাই আগে ব্যাকআপ রাখা জরুরি।", "wipeAll": "সব ডেটা মুছে ফেলো", "navDash": "ড্যাশবোর্ড", "navStudents": "শিক্ষার্থী", "navAtt": "হাজিরা", "navFees": "বেতন", "navResult": "ফলাফল", "navSettings": "সেটিংস", "setupTitle": "অনলাইন সংযোগ সেটআপ", "setupNote": "প্রথমবার এই ডিভাইসে Supabase-এর তথ্য বসাতে হবে। একবার বসালেই হবে, পরে আর চাইবে না।", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "এগুলো Supabase ড্যাশবোর্ডের Settings > API-তে পাবে। \"anon public\" key-টাই বসাও, service_role key নয়।", "setupBtn": "সেভ করে লগইনে যাও", "loginTitle": "লগইন করো", "loginNote": "স্কুলের ডেটা দেখতে লগইন করতে হবে।", "email": "ইমেইল", "password": "পাসওয়ার্ড", "loginBtn": "লগইন", "forgotNote": "পাসওয়ার্ড ভুলে গেলে Supabase ড্যাশবোর্ড থেকে বদলে নাও।", "appTitle": "শিক্ষার্থী ব্যবস্থাপনা", "school": "স্কুল", "allClasses": "সব শ্রেণি", "chooseClass": "শ্রেণি বাছো", "classX": "শ্রেণি {x}", "rollX": "রোল: {x}", "rollPlain": "রোল {x}", "noStudents": "কোনো শিক্ষার্থী নেই। উপর থেকে শিক্ষার্থী যোগ করো।", "name": "নাম", "guardianMobile": "অভিভাবক / মোবাইল", "edit": "সম্পাদনা", "idPrint": "আইডি প্রিন্ট", "idPdf": "আইডি PDF", "delete": "মুছো", "newStudent": "নতুন শিক্ষার্থী", "editStudent": "শিক্ষার্থী সম্পাদনা", "addPhoto": "ছবি দাও", "changePhoto": "ছবি বদলাও", "addStudentFirst": "আগে শিক্ষার্থী যোগ করো।", "present": "উপস্থিত", "absent": "অনুপস্থিত", "remaining": "বাকি", "attendanceWord": "হাজিরা", "studentWord": "শিক্ষার্থী", "collected": "আদায়", "dueWord": "বকেয়া", "feePaidDue": "বেতন / জমা / বকেয়া", "collect": "টাকা নাও", "paidOff": "পরিশোধ", "collectBtn": "জমা", "fullBtn": "পুরোটা", "chooseClassFirst": "নম্বর বসাতে আগে শ্রেণি বাছো।", "noStudentClass": "এই শ্রেণিতে শিক্ষার্থী নেই।", "marks": "নম্বর", "marksPh": "নম্বর", "noExam": "কোনো পরীক্ষা নেই", "enterMarksFirst": "আগে নম্বর বসাও, তারপর ফলাফল দেখাবে।", "noMarksExam": "এই পরীক্ষায় নম্বর নেই।", "merit": "মেধা", "total": "মোট", "grade": "গ্রেড", "marksheetPrint": "নম্বরপত্র প্রিন্ট", "marksheetPdf": "নম্বরপত্র PDF", "idCard": "শিক্ষার্থী আইডি কার্ড", "guardian": "অভিভাবক", "marksheet": "নম্বরপত্র", "percentage": "শতাংশ", "meritPosition": "মেধা স্থান", "studentListPrint": "শিক্ষার্থীর তালিকা", "noStudent": "শিক্ষার্থী নেই।", "dateWord": "তারিখ", "guardianSign": "অভিভাবকের স্বাক্ষর", "headSign": "প্রধান শিক্ষকের স্বাক্ষর", "loading": "ডেটা লোড হচ্ছে…", "somethingWrong": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করো।", "notLoggedIn": "লগইন করা নেই", "loginAs": "লগইন: {x}", "server": "সার্ভার: {x}", "loggingIn": "লগইন হচ্ছে…", "logoutConfirm": "লগআউট করবে? ডেটা সার্ভারেই থাকবে, আবার লগইন করলেই পাবে।", "resetConfirm": "সংযোগ বদলাবে? এই ডিভাইস থেকে সার্ভারের তথ্য মুছে যাবে, ডেটা সার্ভারেই থাকবে। নতুন করে URL আর key বসাতে হবে।", "loadFail": "ডেটা লোড করা যায়নি। আবার লগইন করো।", "savingLogo": "লোগো সেভ হচ্ছে…", "logoSaved": "নতুন লোগো বসানো হয়েছে। সব ডিভাইসেই দেখাবে।", "logoBadFile": "এই ফাইলটা লোগো হিসেবে নেওয়া যায়নি।", "logoRestored": "আগের স্কুল লোগোতে ফেরত যাওয়া হয়েছে।", "nameClassRequired": "নাম আর শ্রেণি দিতে হবে।", "savingStudent": "শিক্ষার্থী সেভ হচ্ছে…", "deleteConfirm": "{name}-কে মুছবে? তার হাজিরা, বেতন আর নম্বরও মুছে যাবে।", "deleting": "মোছা হচ্ছে…", "savingAtt": "হাজিরা সেভ হচ্ছে…", "savingFee": "বেতন সেভ হচ্ছে…", "enterAmount": "কত টাকা জমা, সেটা লেখো।", "examSubjectClassRequired": "পরীক্ষার নাম, বিষয় আর শ্রেণি দিতে হবে।", "noMarksEntered": "কোনো নম্বর বসানো হয়নি।", "savingMarks": "নম্বর সেভ হচ্ছে…", "marksSaved": "{n} জনের নম্বর সেভ হয়েছে।", "savingSettings": "সেটিংস সেভ হচ্ছে…", "settingsSaved": "সেটিংস সেভ হয়েছে।", "wipeConfirm1": "সত্যি সব ডেটা মুছে ফেলবে? ব্যাকআপ না থাকলে ফেরত আনা যাবে না।", "wipeConfirm2": "আরেকবার ভাবো — সার্ভার থেকে সব শিক্ষার্থী, হাজিরা, বেতন, নম্বর মুছে যাবে। সব ডিভাইসেই মুছে যাবে।", "wiping": "ডেটা মোছা হচ্ছে…", "wiped": "সব ডেটা মুছে ফেলা হয়েছে।", "badBackup": "এই ফাইলটা ঠিক ব্যাকআপ ফাইল নয়।", "importConfirm": "ব্যাকআপের {n} জন শিক্ষার্থী অনলাইনে যোগ হবে। এখনকার ডেটা মুছবে না। ঠিক আছে?", "importing": "ব্যাকআপ বসানো হচ্ছে…", "imported": "ব্যাকআপ বসানো হয়েছে। মোট শিক্ষার্থী: {n}", "photoBadFile": "এই ফাইলটা ছবি হিসেবে নেওয়া যায়নি। অন্য ছবি দাও।", "photoReadFail": "ছবিটা পড়া যায়নি। আবার চেষ্টা করো।", "marksheetNotFound": "নম্বরপত্রের ডেটা পাওয়া যায়নি।", "pdfFail": "PDF বানানো যায়নি। আবার চেষ্টা করো।", "badUrl": "Project URL-টা ঠিক নেই। দেখতে এমন হবে: https://xxxxxxxx.supabase.co", "badKey": "Anon key-টা ঠিক মনে হচ্ছে না। Supabase থেকে \"anon public\" key-টা পুরো কপি করে বসাও।", "netError": "ইন্টারনেট সংযোগ পাওয়া যায়নি, বা Project URL-টা ভুল। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "setupFirst": "আগে সংযোগ সেটআপ করো।", "badCredentials": "ইমেইল বা পাসওয়ার্ড ভুল। আবার ঠিক করে দাও।", "emailNotConfirmed": "এই ইমেইলটা এখনো নিশ্চিত করা হয়নি। Supabase ড্যাশবোর্ড থেকে ব্যবহারকারীকে নিশ্চিত করো।", "loginKeyError": "লগইন করা যায়নি। Anon key-টা ঠিক আছে কিনা দেখো, তারপর ইমেইল/পাসওয়ার্ড আবার দাও।", "loginFail": "লগইন করা যায়নি।{msg} আবার চেষ্টা করো।", "emailPasswordRequired": "ইমেইল আর পাসওয়ার্ড দাও।", "sessionExpired": "লগইনের মেয়াদ শেষ। আবার লগইন করো।", "loginFirst": "আগে লগইন করো।", "noPermission": "লগইনের মেয়াদ শেষ বা অনুমতি নেই। লগআউট করে আবার লগইন করো।", "tableNotFound": "ডাটাবেস টেবিল পাওয়া যায়নি। Supabase-এ সেটআপ SQL-টা চালানো হয়েছে কিনা দেখো।", "dataFail": "ডেটা সেভ/লোড করা যায়নি।{msg} আবার চেষ্টা করো।", "studentSaveFail": "শিক্ষার্থী সেভ করা যায়নি। আবার চেষ্টা করো।", "today": "আজ {x}", "calEnglish": "ইংরেজি", "calBangla": "বাংলা", "calHijri": "আরবি (হিজরি)", "navGallery": "ছবি গ্যালারি", "galleryTitle": "ছবি গ্যালারি", "gallerySearchPh": "নাম খোঁজো", "galleryCount": "{with} জনের ছবি আছে, {without} জনের ছবি নেই", "galleryEmpty": "এখনো কোনো শিক্ষার্থীর ছবি নেই। শিক্ষার্থী যোগ/সম্পাদনার সময় ছবি দাও।", "galleryNoMatch": "খোঁজ অনুযায়ী কাউকে পাওয়া যায়নি।", "noPhoto": "ছবি নেই", "close": "বন্ধ করো", "schoolEmail": "স্কুলের ইমেইল", "badEmail": "ইমেইলটা ঠিক মনে হচ্ছে না। ঠিক করে লেখো, বা খালি রাখো।", "emailNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইমেইল সেভ হয়নি। ইমেইল সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-email.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "schoolNameEn": "স্কুলের ইংরেজি নাম", "schoolNameEnNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইংরেজি নাম সেভ হয়নি। ইংরেজি নাম সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "schoolSlogan": "স্কুলের স্লোগান", "schoolSloganEn": "স্কুলের ইংরেজি স্লোগান", "sloganNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু স্লোগান সেভ হয়নি। স্লোগান সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "csvHeaders": ["নাম", "শ্রেণি", "শাখা", "রোল", "অভিভাবক", "মোবাইল", "ঠিকানা", "মাসিক বেতন"], "navDocs": "কাগজপত্র", "docsTitle": "কাগজপত্র", "feeReceipt": "বেতন রশিদ", "admitCard": "পরীক্ষার প্রবেশপত্র", "seatPlan": "সিট প্ল্যান", "designChoose": "ডিজাইন বাছো", "designN": "ডিজাইন {n}", "printBtn": "প্রিন্ট", "printAllBtn": "সব প্রিন্ট", "pdfDownload": "PDF ডাউনলোড", "receiptNo": "রশিদ নং", "studentNamePlain": "শিক্ষার্থীর নাম", "description": "বিবরণ", "takaWord": "টাকা", "monthlyFeePlain": "মাসিক বেতন", "paidWord": "জমা", "totalPaid": "সর্বমোট জমা", "inWords": "কথায়", "receiverSign": "আদায়কারীর স্বাক্ষর", "guardianCopyNote": "এটি অভিভাবক কপি। রশিদটি যত্নে সংরক্ষণ করুন।", "session": "সেশন", "allStudentsClass": "শ্রেণির সবাই", "routineLabel": "পরীক্ষার রুটিন (প্রতি লাইনে: তারিখ | বিষয় | সময়)", "timeWord": "সময়", "photoWord": "ছবি", "instructions": "নির্দেশনা", "admitInstructions": "পরীক্ষার হলে প্রবেশপত্র সঙ্গে আনতে হবে। পরীক্ষা শুরুর ৩০ মিনিট আগে আসন গ্রহণ করতে হবে। মোবাইল ফোন আনা যাবে না।", "roomNo": "কক্ষ নং", "columns": "কলাম", "rowsWord": "সারি", "firstClass": "প্রথম শ্রেণি", "secondClass": "দ্বিতীয় শ্রেণি (মেশানোর জন্য)", "noSecondClass": "দ্বিতীয় শ্রেণি নেই", "pageOf": "পৃষ্ঠা {a} / {b}", "classTeacherSign": "শ্রেণি শিক্ষকের স্বাক্ষর", "invigilatorSign": "পরিদর্শকের স্বাক্ষর", "obtainedMarks": "প্রাপ্ত নম্বর", "gradePoint": "গ্রেড পয়েন্ট", "gpaWord": "GPA", "remarks": "মন্তব্য", "remarkExcellent": "খুব ভালো ফলাফল। এভাবেই এগিয়ে যাও।", "remarkGood": "ভালো ফলাফল। আরো মনোযোগ দিলে আরো ভালো হবে।", "remarkAverage": "মোটামুটি ফলাফল। নিয়মিত পড়াশোনা করো।", "remarkWeak": "আরো পরিশ্রম করতে হবে। শিক্ষকের পরামর্শ নাও।", "chooseStudentFirst": "আগে শিক্ষার্থী বাছো।", "docPreviewEmpty": "তথ্য বাছলেই এখানে দেখাবে।", "receiptBtn": "রশিদ", "themeTitle": "প্রথম পেজের ডিজাইন", "themeNote": "পছন্দের ডিজাইন বাছো। এই ডিভাইসেই save থাকবে।", "theme0": "আগের ডিজাইন", "theme1": "ডিজাইন ১ — রংধনু", "theme2": "ডিজাইন ২ — নীল-বেগুনি", "theme3": "ডিজাইন ৩ — কিন্ডারগার্টেন", "theme4": "ডিজাইন ৪ — সবুজ-সোনালি", "principalSignature": "প্রধান শিক্ষকের সিগনেচার", "signatureNote": "নম্বরপত্র, প্রবেশপত্র, বেতন রশিদ, সিট প্ল্যান আর আইডি কার্ডে প্রধান শিক্ষকের স্বাক্ষরের উপরে এই সিগনেচার দেখাবে। ডিফল্ট সিগনেচার SQL ছাড়াই চলবে। নিজের আপলোড করা সিগনেচার সব ডিভাইসে সেভ করতে একবার supabase-update-v270.sql চালাতে হবে।", "changeSignature": "সিগনেচার বদলাও", "restoreSignature": "ডিফল্ট সিগনেচারে ফেরত যাও", "hideSignature": "সিগনেচার লুকিয়ে রাখো (শুধু এই ডিভাইসে)", "signatureIsDefault": "এখন ডিফল্ট সিগনেচার চলছে।", "signatureIsCustom": "এখন আপলোড করা সিগনেচার চলছে।", "savingSignature": "সিগনেচার সেভ হচ্ছে…", "signatureSaved": "নতুন সিগনেচার বসানো হয়েছে। সব ডিভাইসেই দেখাবে।", "signatureRestored": "ডিফল্ট সিগনেচারে ফেরত যাওয়া হয়েছে।", "signatureBadFile": "এই ফাইলটা সিগনেচার হিসেবে নেওয়া যায়নি।", "signatureNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু আপলোড করা সিগনেচারটা সার্ভারে সেভ হয়নি — এই ডিভাইসে এখন দেখাবে, কিন্তু অন্য ডিভাইসে যাবে না। সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v270.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সিগনেচারটা আপলোড করো। ডিফল্ট সিগনেচার SQL ছাড়াই দেখাবে।", "facebookPage": "ফেসবুক পেজ", "facebookPageLink": "ফেসবুক পেজ লিংক", "facebookNote": "ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে এই লিংকের বাটন দেখাবে। লিংক বদলে সব ডিভাইসে সেভ করতে একবার supabase-update-v2100.sql চালাতে হবে; SQL না চালালেও ডিফল্ট লিংক কাজ করবে।", "facebookNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু বদলানো ফেসবুক লিংকটা সার্ভারে সেভ হয়নি — এই ডিভাইসে এখন দেখাবে, অন্য ডিভাইসে যাবে না। সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v2100.sql ফাইলের লেখাটা চালাতে হবে, তারপর আবার সেভ করো। ডিফল্ট ফেসবুক লিংক SQL ছাড়াই কাজ করবে।", "badFacebookUrl": "ফেসবুক লিংকটা ঠিক মনে হচ্ছে না। https:// দিয়ে শুরু হওয়া পুরো লিংক দাও, বা খালি রাখলে ডিফল্ট লিংক চলবে।", "portalTitle": "শিক্ষার্থী পোর্টাল", "portalNote": "অভিভাবকরা এই লিংক খুলে মোবাইল নম্বর, শ্রেণি আর রোল দিয়ে নিজের শিক্ষার্থীর নম্বরপত্র, বেতন রশিদ আর হাজিরা দেখতে পারবে। পাসওয়ার্ড লাগবে না। লিংকটা শুধু অভিভাবকদের দাও। প্রথমবার Supabase-এ supabase-update-v290.sql চালাতে হবে আর GitHub Pages চালু করতে হবে।", "portalCopy": "পোর্টাল লিংক কপি করো", "portalShare": "লিংক শেয়ার করো", "portalCopied": "পোর্টাল লিংক কপি হয়েছে। অভিভাবকদের পাঠিয়ে দাও।", "portalNoConfig": "আগে অনলাইন সংযোগ সেটআপ করো, তারপর লিংক পাবে।", "portalCopyFail": "কপি করা যায়নি। লিংকটা নিজে সিলেক্ট করে কপি করো।", "theme5": "ডিজাইন ৫ — সবুজ ড্যাশবোর্ড", "totalClasses": "মোট শ্রেণি", "attProgress": "আজকের উপস্থিতির হার", "passRate": "পরীক্ষায় পাসের হার", "noMarksYet": "এখনো কোনো পরীক্ষার নম্বর বসানো হয়নি।", "noAttYet": "আজকের হাজিরা এখনো নেওয়া হয়নি।", "monthlyCollection": "মাসিক বেতন আদায় (গত ৬ মাস)", "classWiseStudents": "শ্রেণি ভিত্তিক শিক্ষার্থী সংখ্যা", "calendarWord": "ক্যালেন্ডার", "noticeBoard": "নোটিশ বোর্ড", "contactWord": "যোগাযোগ", "noticeNote": "ডিজাইন ৫-এর ড্যাশবোর্ডে এই নোটিশ দেখাবে। এই ডিভাইসেই সেভ থাকবে।", "noticeSave": "নোটিশ সেভ করো", "noticeSaved": "নোটিশ সেভ হয়েছে।", "noticeDefault": "সবাইকে স্বাগতম। স্কুলের নোটিশ এখানে দেখানো হবে।", "presentOf": "{p} জন উপস্থিত, মোট {n} জন", "passOf": "{p}টি বিষয়ে পাস, মোট {n}টি নম্বর বসানো হয়েছে", "noStudentsYet": "এখনো শিক্ষার্থী যোগ করা হয়নি।"}, "en": {"appUpdate": "App update", "checkUpdate": "Check for updates", "updateAvailable": "Update available", "updateNow": "Update now", "updateLater": "Later", "updateChecking": "Checking for updates…", "updateUpToDate": "The software is up to date. No new update.", "updateCheckFail": "Could not check for updates. Check your internet and try again.", "updateDownloading": "Downloading update…", "updateDone": "Update complete.", "updateFail": "Update failed. Check your internet and try again.", "updateBrowserNote": "The new file has downloaded. Open the new student-online.html from Downloads to use the update. You can delete the old file.", "currentVersion": "Current version: {v}", "newVersionNotes": "Version {v} is available.", "subtitle": "Online software — same data on every device", "logout": "Logout", "totalStudents": "Total students", "todayPresent": "Today's attendance (present)", "monthCollected": "Fees collected this month", "monthDue": "Due this month", "quickActions": "Quick actions", "newStudentBtn": "+ New student", "takeAttendance": "Take attendance", "collectFees": "Collect fees", "dashNote": "Data is saved online — the same data shows on phone, laptop and web. Still, download a backup (JSON) from Settings now and then.", "studentList": "Student list", "searchPh": "Search name / roll / mobile", "addStudent": "+ Add student", "csvDownload": "Download CSV", "printList": "Print list", "studentName": "Student name *", "studentPhoto": "Student photo", "removePhoto": "Remove photo", "photoHint": "Add a photo from the gallery or camera. It will be saved smaller.", "classWord": "Class *", "classPh": "e.g. 5", "section": "Section", "roll": "Roll", "guardianName": "Guardian name", "mobile": "Mobile number", "address": "Address", "dob": "Date of birth", "gender": "Gender", "choose": "Choose", "boy": "Boy", "girl": "Girl", "monthlyFee": "Monthly fee (৳)", "save": "Save", "cancel": "Cancel", "attendanceTitle": "Attendance", "date": "Date", "classPlain": "Class", "allPresent": "All present", "allAbsent": "All absent", "feesTitle": "Fees", "month": "Month", "enterMarks": "Enter marks", "examName": "Exam name", "examPh": "e.g. 1st Term", "subject": "Subject", "subjectPh": "Bangla", "fullMarks": "Full marks", "saveMarks": "Save marks", "resultTitle": "Result / Merit list", "exam": "Exam", "settings": "Settings", "schoolName": "School name", "schoolAddress": "School address", "schoolPhone": "School phone", "defaultFee": "Default monthly fee (৳)", "language": "Language", "languageNote": "Choose the language for this device.", "onlineConn": "Online connection", "connNote": "Data stays on the Supabase server. Log in with the same URL, key and login on another device to see the same data.", "changeConnection": "Change connection", "schoolLogo": "School logo", "logoNote": "The logo shows at the top, on the ID card and on the marksheet. Change it here if you want another logo.", "changeLogo": "Change logo", "restoreLogo": "Restore previous logo", "backup": "Backup", "backupNote": "Download the online data as a file. Restoring a backup from the offline app adds those students online.", "backupDownload": "Download backup (JSON)", "backupRestore": "Restore from backup", "danger": "Careful", "dangerNote": "Deleting data here deletes it from the server — it will be gone from every device. Keep a backup first.", "wipeAll": "Delete all data", "navDash": "Dashboard", "navStudents": "Students", "navAtt": "Attendance", "navFees": "Fees", "navResult": "Result", "navSettings": "Settings", "setupTitle": "Online connection setup", "setupNote": "First time on this device, enter the Supabase details. Once is enough; it will not ask again.", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "Find these in the Supabase dashboard under Settings > API. Use the \"anon public\" key, not the service_role key.", "setupBtn": "Save and go to login", "loginTitle": "Log in", "loginNote": "Log in to see the school data.", "email": "Email", "password": "Password", "loginBtn": "Log in", "forgotNote": "Forgot the password? Change it from the Supabase dashboard.", "appTitle": "Student Management", "school": "School", "allClasses": "All classes", "chooseClass": "Choose class", "classX": "Class {x}", "rollX": "Roll: {x}", "rollPlain": "Roll {x}", "noStudents": "No students yet. Add a student above.", "name": "Name", "guardianMobile": "Guardian / Mobile", "edit": "Edit", "idPrint": "Print ID", "idPdf": "ID PDF", "delete": "Delete", "newStudent": "New student", "editStudent": "Edit student", "addPhoto": "Add photo", "changePhoto": "Change photo", "addStudentFirst": "Add a student first.", "present": "Present", "absent": "Absent", "remaining": "Remaining", "attendanceWord": "Attendance", "studentWord": "Student", "collected": "Collected", "dueWord": "Due", "feePaidDue": "Fee / Paid / Due", "collect": "Collect money", "paidOff": "Paid", "collectBtn": "Collect", "fullBtn": "Full amount", "chooseClassFirst": "Choose a class first to enter marks.", "noStudentClass": "No students in this class.", "marks": "Marks", "marksPh": "Marks", "noExam": "No exams yet", "enterMarksFirst": "Enter marks first, then the result will show.", "noMarksExam": "No marks for this exam.", "merit": "Merit", "total": "Total", "grade": "Grade", "marksheetPrint": "Print marksheet", "marksheetPdf": "Marksheet PDF", "idCard": "Student ID Card", "guardian": "Guardian", "marksheet": "Marksheet", "percentage": "Percentage", "meritPosition": "Merit position", "studentListPrint": "Student List", "noStudent": "No students.", "dateWord": "Date", "guardianSign": "Guardian's signature", "headSign": "Principal's signature", "loading": "Loading data…", "somethingWrong": "Something went wrong. Please try again.", "notLoggedIn": "Not logged in", "loginAs": "Login: {x}", "server": "Server: {x}", "loggingIn": "Logging in…", "logoutConfirm": "Log out? Data stays on the server; log in again to get it back.", "resetConfirm": "Change the connection? The server details will be removed from this device; data stays on the server. You will need to enter the URL and key again.", "loadFail": "Could not load data. Please log in again.", "savingLogo": "Saving logo…", "logoSaved": "New logo set. It will show on every device.", "logoBadFile": "That file could not be used as a logo.", "logoRestored": "Restored the previous school logo.", "nameClassRequired": "Name and class are required.", "savingStudent": "Saving student…", "deleteConfirm": "Delete {name}? Their attendance, fees and marks will also be deleted.", "deleting": "Deleting…", "savingAtt": "Saving attendance…", "savingFee": "Saving fees…", "enterAmount": "Enter how much money was paid.", "examSubjectClassRequired": "Exam name, subject and class are required.", "noMarksEntered": "No marks were entered.", "savingMarks": "Saving marks…", "marksSaved": "Marks saved for {n} students.", "savingSettings": "Saving settings…", "settingsSaved": "Settings saved.", "wipeConfirm1": "Really delete all data? Without a backup it cannot be restored.", "wipeConfirm2": "Think again — all students, attendance, fees and marks will be deleted from the server, on every device.", "wiping": "Deleting data…", "wiped": "All data has been deleted.", "badBackup": "That file is not a valid backup file.", "importConfirm": "{n} students from the backup will be added online. Current data will not be deleted. OK?", "importing": "Restoring backup…", "imported": "Backup restored. Total students: {n}", "photoBadFile": "That file could not be used as a photo. Choose another photo.", "photoReadFail": "The photo could not be read. Please try again.", "marksheetNotFound": "Marksheet data not found.", "pdfFail": "Could not make the PDF. Please try again.", "badUrl": "The Project URL is not right. It should look like: https://xxxxxxxx.supabase.co", "badKey": "The anon key does not look right. Copy the full \"anon public\" key from Supabase and paste it.", "netError": "No internet connection, or the Project URL is wrong. Check the internet and try again.", "setupFirst": "Set up the connection first.", "badCredentials": "Wrong email or password. Please try again.", "emailNotConfirmed": "This email is not confirmed yet. Confirm the user from the Supabase dashboard.", "loginKeyError": "Could not log in. Check the anon key, then enter email/password again.", "loginFail": "Could not log in.{msg} Please try again.", "emailPasswordRequired": "Enter email and password.", "sessionExpired": "Your login has expired. Please log in again.", "loginFirst": "Please log in first.", "noPermission": "Your login has expired or you do not have permission. Log out and log in again.", "tableNotFound": "Database table not found. Check that the setup SQL was run in Supabase.", "dataFail": "Could not save/load data.{msg} Please try again.", "studentSaveFail": "Could not save the student. Please try again.", "today": "Today is {x}", "calEnglish": "English", "calBangla": "Bangla", "calHijri": "Arabic (Hijri)", "navGallery": "Photo Gallery", "galleryTitle": "Photo Gallery", "gallerySearchPh": "Search name", "galleryCount": "{with} with photo, {without} without photo", "galleryEmpty": "No student photos yet. Add a photo when adding/editing a student.", "galleryNoMatch": "No one matches the search.", "noPhoto": "No photo", "close": "Close", "schoolEmail": "School email", "badEmail": "That email does not look right. Fix it, or leave it empty.", "emailNeedsUpdate": "Other settings were saved, but the email was not. To save the email, run the supabase-update-email.sql file once in the Supabase dashboard SQL Editor, then save again.", "schoolNameEn": "School name (English)", "schoolNameEnNeedsUpdate": "Other settings were saved, but the English name was not. To save the English name, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.", "schoolSlogan": "School slogan", "schoolSloganEn": "School slogan (English)", "sloganNeedsUpdate": "Other settings were saved, but the slogan was not. To save the slogan, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.", "csvHeaders": ["Name", "Class", "Section", "Roll", "Guardian", "Mobile", "Address", "Monthly Fee"], "navDocs": "Documents", "docsTitle": "Documents", "feeReceipt": "Fee Receipt", "admitCard": "Admit Card", "seatPlan": "Seat Plan", "designChoose": "Choose design", "designN": "Design {n}", "printBtn": "Print", "printAllBtn": "Print all", "pdfDownload": "Download PDF", "receiptNo": "Receipt No.", "studentNamePlain": "Student name", "description": "Description", "takaWord": "Taka", "monthlyFeePlain": "Monthly fee", "paidWord": "Paid", "totalPaid": "Total paid", "inWords": "In words", "receiverSign": "Receiver's signature", "guardianCopyNote": "Guardian copy. Please keep this receipt safe.", "session": "Session", "allStudentsClass": "Whole class", "routineLabel": "Exam routine (each line: date | subject | time)", "timeWord": "Time", "photoWord": "Photo", "instructions": "Instructions", "admitInstructions": "Bring this admit card to the exam hall. Take your seat 30 minutes before the exam starts. Mobile phones are not allowed.", "roomNo": "Room No.", "columns": "Columns", "rowsWord": "Rows", "firstClass": "First class", "secondClass": "Second class (to mix)", "noSecondClass": "No second class", "pageOf": "Page {a} / {b}", "classTeacherSign": "Class teacher's signature", "invigilatorSign": "Invigilator's signature", "obtainedMarks": "Obtained", "gradePoint": "Grade point", "gpaWord": "GPA", "remarks": "Remarks", "remarkExcellent": "Excellent result. Keep it up.", "remarkGood": "Good result. More attention will make it even better.", "remarkAverage": "Average result. Study regularly.", "remarkWeak": "Needs more effort. Take the teacher’s advice.", "chooseStudentFirst": "Choose a student first.", "docPreviewEmpty": "Choose the details and it will show here.", "receiptBtn": "Receipt", "themeTitle": "First page design", "themeNote": "Choose a design. It will be saved on this device.", "theme0": "Original design", "theme1": "Design 1 — Rainbow", "theme2": "Design 2 — Blue-purple", "theme3": "Design 3 — Kindergarten", "theme4": "Design 4 — Green-gold", "principalSignature": "Principal signature", "signatureNote": "This signature shows above the principal's signature line on the marksheet, admit card, fee receipt, seat plan and ID card. The default signature works without any SQL. To save your own uploaded signature on every device, run supabase-update-v270.sql once.", "changeSignature": "Change signature", "restoreSignature": "Restore default signature", "hideSignature": "Hide signature (this device only)", "signatureIsDefault": "The default signature is in use.", "signatureIsCustom": "Your uploaded signature is in use.", "savingSignature": "Saving signature…", "signatureSaved": "New signature set. It will show on every device.", "signatureRestored": "Restored the default signature.", "signatureBadFile": "That file could not be used as a signature.", "signatureNeedsUpdate": "Other settings were saved, but the uploaded signature was not saved on the server — it shows on this device for now, but will not reach other devices. To save it, run the supabase-update-v270.sql file once in the Supabase dashboard SQL Editor, then upload the signature again. The default signature shows without any SQL.", "facebookPage": "Facebook Page", "facebookPageLink": "Facebook page link", "facebookNote": "This link shows as a button on the dashboard and the student portal. To save a changed link on every device, run supabase-update-v2100.sql once; the default link works even without the SQL.", "facebookNeedsUpdate": "Other settings were saved, but the changed Facebook link was not saved on the server — it shows on this device for now, but will not reach other devices. To save it, run the supabase-update-v2100.sql file once in the Supabase dashboard SQL Editor, then save again. The default Facebook link works without any SQL.", "badFacebookUrl": "That Facebook link does not look right. Enter the full link starting with https://, or leave it empty to use the default link.", "portalTitle": "Student portal", "portalNote": "Guardians open this link and enter mobile number, class and roll to see their student's marksheet, fee receipt and attendance. No password needed. Share the link only with guardians. First run supabase-update-v290.sql in Supabase once and enable GitHub Pages.", "portalCopy": "Copy portal link", "portalShare": "Share link", "portalCopied": "Portal link copied. Send it to guardians.", "portalNoConfig": "Set up the online connection first, then you will get the link.", "portalCopyFail": "Could not copy. Select the link and copy it manually.", "theme5": "Design 5 — Green dashboard", "totalClasses": "Total classes", "attProgress": "Today's attendance rate", "passRate": "Exam pass rate", "noMarksYet": "No exam marks entered yet.", "noAttYet": "Today's attendance not taken yet.", "monthlyCollection": "Monthly fee collection (last 6 months)", "classWiseStudents": "Students by class", "calendarWord": "Calendar", "noticeBoard": "Notice board", "contactWord": "Contact", "noticeNote": "This notice shows on the Design 5 dashboard. Saved on this device.", "noticeSave": "Save notice", "noticeSaved": "Notice saved.", "noticeDefault": "Welcome everyone. School notices will appear here.", "presentOf": "{p} present out of {n}", "passOf": "{p} subjects passed out of {n} marks entered", "noStudentsYet": "No students added yet."}};
+var I18N={"bn": {"appUpdate": "অ্যাপ আপডেট", "checkUpdate": "আপডেট চেক করো", "updateAvailable": "নতুন আপডেট আছে", "updateNow": "আপডেট করো", "updateLater": "পরে", "updateChecking": "আপডেট চেক হচ্ছে…", "updateUpToDate": "সফটওয়্যার আপডেট আছে। নতুন আপডেট নেই।", "updateCheckFail": "আপডেট চেক করা যায়নি। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "updateDownloading": "আপডেট ডাউনলোড হচ্ছে…", "updateDone": "আপডেট হয়ে গেছে।", "updateFail": "আপডেট করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।", "updateBrowserNote": "নতুন ফাইল ডাউনলোড হয়েছে। Downloads থেকে নতুন student-online.html ফাইলটা খুললেই আপডেট চলবে। পুরনো ফাইলটা মুছে ফেলতে পারো।", "currentVersion": "এখনকার সংস্করণ: {v}", "newVersionNotes": "নতুন সংস্করণ {v} এসেছে।", "subtitle": "অনলাইন সফটওয়্যার — সব ডিভাইসে এক ডেটা", "logout": "লগআউট", "totalStudents": "মোট শিক্ষার্থী", "todayPresent": "আজকের হাজিরা (উপস্থিত)", "monthCollected": "এই মাসে বেতন আদায়", "monthDue": "এই মাসে বকেয়া", "quickActions": "দ্রুত কাজ", "newStudentBtn": "+ নতুন শিক্ষার্থী", "takeAttendance": "হাজিরা নাও", "collectFees": "বেতন নাও", "dashNote": "ডেটা অনলাইনে সেভ থাকে — ফোন, ল্যাপটপ, ওয়েব সব জায়গায় এক ডেটা দেখাবে। তাও মাঝে মাঝে সেটিংস থেকে ব্যাকআপ (JSON) ডাউনলোড করে রাখা ভালো।", "studentList": "শিক্ষার্থীর তালিকা", "searchPh": "নাম / রোল / মোবাইল খোঁজো", "addStudent": "+ শিক্ষার্থী যোগ করো", "csvDownload": "CSV ডাউনলোড", "printList": "তালিকা প্রিন্ট", "studentName": "শিক্ষার্থীর নাম *", "studentPhoto": "শিক্ষার্থীর ছবি", "removePhoto": "ছবি মুছে দাও", "photoHint": "গ্যালারি থেকে বা ক্যামেরা দিয়ে ছবি দাও। ছবি ছোট করে সেভ হবে।", "classWord": "শ্রেণি *", "classPh": "যেমন: ৫", "section": "শাখা", "roll": "রোল", "guardianName": "অভিভাবকের নাম", "mobile": "মোবাইল নম্বর", "address": "ঠিকানা", "dob": "জন্ম তারিখ", "gender": "লিঙ্গ", "choose": "বাছো", "boy": "ছেলে", "girl": "মেয়ে", "monthlyFee": "মাসিক বেতন (৳)", "save": "সেভ করো", "cancel": "বাদ দাও", "attendanceTitle": "হাজিরা", "date": "তারিখ", "classPlain": "শ্রেণি", "allPresent": "সবাই উপস্থিত", "allAbsent": "সবাই অনুপস্থিত", "feesTitle": "বেতন", "month": "মাস", "enterMarks": "নম্বর বসাও", "examName": "পরীক্ষার নাম", "examPh": "যেমন: প্রথম সাময়িক", "subject": "বিষয়", "subjectPh": "বাংলা", "fullMarks": "পূর্ণমান", "saveMarks": "নম্বর সেভ করো", "resultTitle": "ফলাফল / মেধা তালিকা", "exam": "পরীক্ষা", "settings": "সেটিংস", "schoolName": "স্কুলের নাম", "schoolAddress": "স্কুলের ঠিকানা", "schoolPhone": "স্কুলের ফোন", "defaultFee": "সাধারণ মাসিক বেতন (৳)", "language": "ভাষা", "languageNote": "এই ডিভাইসে কোন ভাষায় দেখাবে বাছো।", "onlineConn": "অনলাইন সংযোগ", "connNote": "ডেটা Supabase সার্ভারে থাকে। অন্য ডিভাইসেও একই URL, key আর লগইন দিয়ে ঢুকলেই এক ডেটা দেখাবে।", "changeConnection": "সংযোগ বদলাও", "schoolLogo": "স্কুলের লোগো", "logoNote": "লোগোটা উপরে, আইডি কার্ডে আর নম্বরপত্রে দেখাবে। অন্য লোগো চাইলে এখান থেকে বদলে নাও।", "changeLogo": "লোগো বদলাও", "restoreLogo": "আগের লোগোতে ফেরত যাও", "backup": "ব্যাকআপ", "backupNote": "অনলাইন ডেটা একটা ফাইলে ডাউনলোড করে রাখো। অফলাইন অ্যাপ থেকে আনা ব্যাকআপ ফাইল এখানে বসালে সেই শিক্ষার্থীরা অনলাইনে যোগ হয়ে যাবে।", "backupDownload": "ব্যাকআপ ডাউনলোড (JSON)", "backupRestore": "ব্যাকআপ থেকে ফেরত আনো", "danger": "সাবধানে", "dangerNote": "এখানে ডেটা মুছলে সার্ভার থেকেই মুছবে — সব ডিভাইসেই মুছে যাবে। তাই আগে ব্যাকআপ রাখা জরুরি।", "wipeAll": "সব ডেটা মুছে ফেলো", "navDash": "ড্যাশবোর্ড", "navStudents": "শিক্ষার্থী", "navAtt": "হাজিরা", "navFees": "বেতন", "navResult": "ফলাফল", "navSettings": "সেটিংস", "setupTitle": "অনলাইন সংযোগ সেটআপ", "setupNote": "প্রথমবার এই ডিভাইসে Supabase-এর তথ্য বসাতে হবে। একবার বসালেই হবে, পরে আর চাইবে না।", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "এগুলো Supabase ড্যাশবোর্ডের Settings > API-তে পাবে। \"anon public\" key-টাই বসাও, service_role key নয়।", "setupBtn": "সেভ করে লগইনে যাও", "loginTitle": "লগইন করো", "loginNote": "স্কুলের ডেটা দেখতে লগইন করতে হবে।", "email": "ইমেইল", "password": "পাসওয়ার্ড", "loginBtn": "লগইন", "forgotNote": "পাসওয়ার্ড ভুলে গেলে Supabase ড্যাশবোর্ড থেকে বদলে নাও।", "appTitle": "শিক্ষার্থী ব্যবস্থাপনা", "school": "স্কুল", "allClasses": "সব শ্রেণি", "chooseClass": "শ্রেণি বাছো", "classX": "শ্রেণি {x}", "rollX": "রোল: {x}", "rollPlain": "রোল {x}", "noStudents": "কোনো শিক্ষার্থী নেই। উপর থেকে শিক্ষার্থী যোগ করো।", "name": "নাম", "guardianMobile": "অভিভাবক / মোবাইল", "edit": "সম্পাদনা", "idPrint": "আইডি প্রিন্ট", "idPdf": "আইডি PDF", "delete": "মুছো", "newStudent": "নতুন শিক্ষার্থী", "editStudent": "শিক্ষার্থী সম্পাদনা", "addPhoto": "ছবি দাও", "changePhoto": "ছবি বদলাও", "addStudentFirst": "আগে শিক্ষার্থী যোগ করো।", "present": "উপস্থিত", "absent": "অনুপস্থিত", "remaining": "বাকি", "attendanceWord": "হাজিরা", "studentWord": "শিক্ষার্থী", "collected": "আদায়", "dueWord": "বকেয়া", "feePaidDue": "বেতন / জমা / বকেয়া", "collect": "টাকা নাও", "paidOff": "পরিশোধ", "collectBtn": "জমা", "fullBtn": "পুরোটা", "chooseClassFirst": "নম্বর বসাতে আগে শ্রেণি বাছো।", "noStudentClass": "এই শ্রেণিতে শিক্ষার্থী নেই।", "marks": "নম্বর", "marksPh": "নম্বর", "noExam": "কোনো পরীক্ষা নেই", "enterMarksFirst": "আগে নম্বর বসাও, তারপর ফলাফল দেখাবে।", "noMarksExam": "এই পরীক্ষায় নম্বর নেই।", "merit": "মেধা", "total": "মোট", "grade": "গ্রেড", "marksheetPrint": "নম্বরপত্র প্রিন্ট", "marksheetPdf": "নম্বরপত্র PDF", "idCard": "শিক্ষার্থী আইডি কার্ড", "guardian": "অভিভাবক", "marksheet": "নম্বরপত্র", "percentage": "শতাংশ", "meritPosition": "মেধা স্থান", "studentListPrint": "শিক্ষার্থীর তালিকা", "noStudent": "শিক্ষার্থী নেই।", "dateWord": "তারিখ", "guardianSign": "অভিভাবকের স্বাক্ষর", "headSign": "প্রধান শিক্ষকের স্বাক্ষর", "loading": "ডেটা লোড হচ্ছে…", "somethingWrong": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করো।", "notLoggedIn": "লগইন করা নেই", "loginAs": "লগইন: {x}", "server": "সার্ভার: {x}", "loggingIn": "লগইন হচ্ছে…", "logoutConfirm": "লগআউট করবে? ডেটা সার্ভারেই থাকবে, আবার লগইন করলেই পাবে।", "resetConfirm": "সংযোগ বদলাবে? এই ডিভাইস থেকে সার্ভারের তথ্য মুছে যাবে, ডেটা সার্ভারেই থাকবে। নতুন করে URL আর key বসাতে হবে।", "loadFail": "ডেটা লোড করা যায়নি। আবার লগইন করো।", "savingLogo": "লোগো সেভ হচ্ছে…", "logoSaved": "নতুন লোগো বসানো হয়েছে। সব ডিভাইসেই দেখাবে।", "logoBadFile": "এই ফাইলটা লোগো হিসেবে নেওয়া যায়নি।", "logoRestored": "আগের স্কুল লোগোতে ফেরত যাওয়া হয়েছে।", "nameClassRequired": "নাম আর শ্রেণি দিতে হবে।", "savingStudent": "শিক্ষার্থী সেভ হচ্ছে…", "deleteConfirm": "{name}-কে মুছবে? তার হাজিরা, বেতন আর নম্বরও মুছে যাবে।", "deleting": "মোছা হচ্ছে…", "savingAtt": "হাজিরা সেভ হচ্ছে…", "savingFee": "বেতন সেভ হচ্ছে…", "enterAmount": "কত টাকা জমা, সেটা লেখো।", "examSubjectClassRequired": "পরীক্ষার নাম, বিষয় আর শ্রেণি দিতে হবে।", "noMarksEntered": "কোনো নম্বর বসানো হয়নি।", "savingMarks": "নম্বর সেভ হচ্ছে…", "marksSaved": "{n} জনের নম্বর সেভ হয়েছে।", "savingSettings": "সেটিংস সেভ হচ্ছে…", "settingsSaved": "সেটিংস সেভ হয়েছে।", "wipeConfirm1": "সত্যি সব ডেটা মুছে ফেলবে? ব্যাকআপ না থাকলে ফেরত আনা যাবে না।", "wipeConfirm2": "আরেকবার ভাবো — সার্ভার থেকে সব শিক্ষার্থী, হাজিরা, বেতন, নম্বর মুছে যাবে। সব ডিভাইসেই মুছে যাবে।", "wiping": "ডেটা মোছা হচ্ছে…", "wiped": "সব ডেটা মুছে ফেলা হয়েছে।", "badBackup": "এই ফাইলটা ঠিক ব্যাকআপ ফাইল নয়।", "importConfirm": "ব্যাকআপের {n} জন শিক্ষার্থী অনলাইনে যোগ হবে। এখনকার ডেটা মুছবে না। ঠিক আছে?", "importing": "ব্যাকআপ বসানো হচ্ছে…", "imported": "ব্যাকআপ বসানো হয়েছে। মোট শিক্ষার্থী: {n}", "photoBadFile": "এই ফাইলটা ছবি হিসেবে নেওয়া যায়নি। অন্য ছবি দাও।", "photoReadFail": "ছবিটা পড়া যায়নি। আবার চেষ্টা করো।", "marksheetNotFound": "নম্বরপত্রের ডেটা পাওয়া যায়নি।", "pdfFail": "PDF বানানো যায়নি। আবার চেষ্টা করো।", "badUrl": "Project URL-টা ঠিক নেই। দেখতে এমন হবে: https://xxxxxxxx.supabase.co", "badKey": "Anon key-টা ঠিক মনে হচ্ছে না। Supabase থেকে \"anon public\" key-টা পুরো কপি করে বসাও।", "netError": "ইন্টারনেট সংযোগ পাওয়া যায়নি, বা Project URL-টা ভুল। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "setupFirst": "আগে সংযোগ সেটআপ করো।", "badCredentials": "ইমেইল বা পাসওয়ার্ড ভুল। আবার ঠিক করে দাও।", "emailNotConfirmed": "এই ইমেইলটা এখনো নিশ্চিত করা হয়নি। Supabase ড্যাশবোর্ড থেকে ব্যবহারকারীকে নিশ্চিত করো।", "loginKeyError": "লগইন করা যায়নি। Anon key-টা ঠিক আছে কিনা দেখো, তারপর ইমেইল/পাসওয়ার্ড আবার দাও।", "loginFail": "লগইন করা যায়নি।{msg} আবার চেষ্টা করো।", "emailPasswordRequired": "ইমেইল আর পাসওয়ার্ড দাও।", "sessionExpired": "লগইনের মেয়াদ শেষ। আবার লগইন করো।", "loginFirst": "আগে লগইন করো।", "noPermission": "লগইনের মেয়াদ শেষ বা অনুমতি নেই। লগআউট করে আবার লগইন করো।", "tableNotFound": "ডাটাবেস টেবিল পাওয়া যায়নি। Supabase-এ সেটআপ SQL-টা চালানো হয়েছে কিনা দেখো।", "dataFail": "ডেটা সেভ/লোড করা যায়নি।{msg} আবার চেষ্টা করো।", "studentSaveFail": "শিক্ষার্থী সেভ করা যায়নি। আবার চেষ্টা করো।", "today": "আজ {x}", "calEnglish": "ইংরেজি", "calBangla": "বাংলা", "calHijri": "আরবি (হিজরি)", "navGallery": "ছবি গ্যালারি", "galleryTitle": "ছবি গ্যালারি", "gallerySearchPh": "নাম খোঁজো", "galleryCount": "{with} জনের ছবি আছে, {without} জনের ছবি নেই", "galleryEmpty": "এখনো কোনো শিক্ষার্থীর ছবি নেই। শিক্ষার্থী যোগ/সম্পাদনার সময় ছবি দাও।", "galleryNoMatch": "খোঁজ অনুযায়ী কাউকে পাওয়া যায়নি।", "noPhoto": "ছবি নেই", "close": "বন্ধ করো", "schoolEmail": "স্কুলের ইমেইল", "badEmail": "ইমেইলটা ঠিক মনে হচ্ছে না। ঠিক করে লেখো, বা খালি রাখো।", "emailNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইমেইল সেভ হয়নি। ইমেইল সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-email.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "schoolNameEn": "স্কুলের ইংরেজি নাম", "schoolNameEnNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইংরেজি নাম সেভ হয়নি। ইংরেজি নাম সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "schoolSlogan": "স্কুলের স্লোগান", "schoolSloganEn": "স্কুলের ইংরেজি স্লোগান", "sloganNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু স্লোগান সেভ হয়নি। স্লোগান সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "csvHeaders": ["নাম", "শ্রেণি", "শাখা", "রোল", "অভিভাবক", "মোবাইল", "ঠিকানা", "মাসিক বেতন"], "navDocs": "কাগজপত্র", "docsTitle": "কাগজপত্র", "feeReceipt": "বেতন রশিদ", "admitCard": "পরীক্ষার প্রবেশপত্র", "seatPlan": "সিট প্ল্যান", "designChoose": "ডিজাইন বাছো", "designN": "ডিজাইন {n}", "printBtn": "প্রিন্ট", "printAllBtn": "সব প্রিন্ট", "pdfDownload": "PDF ডাউনলোড", "receiptNo": "রশিদ নং", "studentNamePlain": "শিক্ষার্থীর নাম", "description": "বিবরণ", "takaWord": "টাকা", "monthlyFeePlain": "মাসিক বেতন", "paidWord": "জমা", "totalPaid": "সর্বমোট জমা", "inWords": "কথায়", "receiverSign": "আদায়কারীর স্বাক্ষর", "guardianCopyNote": "এটি অভিভাবক কপি। রশিদটি যত্নে সংরক্ষণ করুন।", "session": "সেশন", "allStudentsClass": "শ্রেণির সবাই", "routineLabel": "পরীক্ষার রুটিন (প্রতি লাইনে: তারিখ | বিষয় | সময়)", "timeWord": "সময়", "photoWord": "ছবি", "instructions": "নির্দেশনা", "admitInstructions": "পরীক্ষার হলে প্রবেশপত্র সঙ্গে আনতে হবে। পরীক্ষা শুরুর ৩০ মিনিট আগে আসন গ্রহণ করতে হবে। মোবাইল ফোন আনা যাবে না।", "roomNo": "কক্ষ নং", "columns": "কলাম", "rowsWord": "সারি", "firstClass": "প্রথম শ্রেণি", "secondClass": "দ্বিতীয় শ্রেণি (মেশানোর জন্য)", "noSecondClass": "দ্বিতীয় শ্রেণি নেই", "pageOf": "পৃষ্ঠা {a} / {b}", "classTeacherSign": "শ্রেণি শিক্ষকের স্বাক্ষর", "invigilatorSign": "পরিদর্শকের স্বাক্ষর", "obtainedMarks": "প্রাপ্ত নম্বর", "gradePoint": "গ্রেড পয়েন্ট", "gpaWord": "GPA", "remarks": "মন্তব্য", "remarkExcellent": "খুব ভালো ফলাফল। এভাবেই এগিয়ে যাও।", "remarkGood": "ভালো ফলাফল। আরো মনোযোগ দিলে আরো ভালো হবে।", "remarkAverage": "মোটামুটি ফলাফল। নিয়মিত পড়াশোনা করো।", "remarkWeak": "আরো পরিশ্রম করতে হবে। শিক্ষকের পরামর্শ নাও।", "chooseStudentFirst": "আগে শিক্ষার্থী বাছো।", "docPreviewEmpty": "তথ্য বাছলেই এখানে দেখাবে।", "receiptBtn": "রশিদ", "themeTitle": "প্রথম পেজের ডিজাইন", "themeNote": "পছন্দের ডিজাইন বাছো। এই ডিভাইসেই save থাকবে।", "theme0": "আগের ডিজাইন", "theme1": "ডিজাইন ১ — রংধনু", "theme2": "ডিজাইন ২ — নীল-বেগুনি", "theme3": "ডিজাইন ৩ — কিন্ডারগার্টেন", "theme4": "ডিজাইন ৪ — সবুজ-সোনালি", "principalSignature": "প্রধান শিক্ষকের সিগনেচার", "signatureNote": "নম্বরপত্র, প্রবেশপত্র, বেতন রশিদ, সিট প্ল্যান আর আইডি কার্ডে প্রধান শিক্ষকের স্বাক্ষরের উপরে এই সিগনেচার দেখাবে। ডিফল্ট সিগনেচার SQL ছাড়াই চলবে। নিজের আপলোড করা সিগনেচার সব ডিভাইসে সেভ করতে একবার supabase-update-v270.sql চালাতে হবে।", "changeSignature": "সিগনেচার বদলাও", "restoreSignature": "ডিফল্ট সিগনেচারে ফেরত যাও", "hideSignature": "সিগনেচার লুকিয়ে রাখো (শুধু এই ডিভাইসে)", "signatureIsDefault": "এখন ডিফল্ট সিগনেচার চলছে।", "signatureIsCustom": "এখন আপলোড করা সিগনেচার চলছে।", "savingSignature": "সিগনেচার সেভ হচ্ছে…", "signatureSaved": "নতুন সিগনেচার বসানো হয়েছে। সব ডিভাইসেই দেখাবে।", "signatureRestored": "ডিফল্ট সিগনেচারে ফেরত যাওয়া হয়েছে।", "signatureBadFile": "এই ফাইলটা সিগনেচার হিসেবে নেওয়া যায়নি।", "signatureNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু আপলোড করা সিগনেচারটা সার্ভারে সেভ হয়নি — এই ডিভাইসে এখন দেখাবে, কিন্তু অন্য ডিভাইসে যাবে না। সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v270.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সিগনেচারটা আপলোড করো। ডিফল্ট সিগনেচার SQL ছাড়াই দেখাবে।", "facebookPage": "ফেসবুক পেজ", "facebookPageLink": "ফেসবুক পেজ লিংক", "facebookNote": "ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে এই লিংকের বাটন দেখাবে। লিংক বদলে সব ডিভাইসে সেভ করতে একবার supabase-update-v2100.sql চালাতে হবে; SQL না চালালেও ডিফল্ট লিংক কাজ করবে।", "facebookNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু বদলানো ফেসবুক লিংকটা সার্ভারে সেভ হয়নি — এই ডিভাইসে এখন দেখাবে, অন্য ডিভাইসে যাবে না। সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v2100.sql ফাইলের লেখাটা চালাতে হবে, তারপর আবার সেভ করো। ডিফল্ট ফেসবুক লিংক SQL ছাড়াই কাজ করবে।", "badFacebookUrl": "ফেসবুক লিংকটা ঠিক মনে হচ্ছে না। https:// দিয়ে শুরু হওয়া পুরো লিংক দাও, বা খালি রাখলে ডিফল্ট লিংক চলবে।", "portalTitle": "শিক্ষার্থী পোর্টাল", "portalNote": "অভিভাবকরা এই লিংক খুলে মোবাইল নম্বর, শ্রেণি আর রোল দিয়ে নিজের শিক্ষার্থীর নম্বরপত্র, বেতন রশিদ আর হাজিরা দেখতে পারবে। পাসওয়ার্ড লাগবে না। লিংকটা শুধু অভিভাবকদের দাও। প্রথমবার Supabase-এ supabase-update-v290.sql চালাতে হবে আর GitHub Pages চালু করতে হবে।", "portalCopy": "পোর্টাল লিংক কপি করো", "portalShare": "লিংক শেয়ার করো", "portalCopied": "পোর্টাল লিংক কপি হয়েছে। অভিভাবকদের পাঠিয়ে দাও।", "portalNoConfig": "আগে অনলাইন সংযোগ সেটআপ করো, তারপর লিংক পাবে।", "portalCopyFail": "কপি করা যায়নি। লিংকটা নিজে সিলেক্ট করে কপি করো।", "theme5": "ডিজাইন ৫ — সবুজ ড্যাশবোর্ড", "totalClasses": "মোট শ্রেণি", "attProgress": "আজকের উপস্থিতির হার", "passRate": "পরীক্ষায় পাসের হার", "noMarksYet": "এখনো কোনো পরীক্ষার নম্বর বসানো হয়নি।", "noAttYet": "আজকের হাজিরা এখনো নেওয়া হয়নি।", "monthlyCollection": "মাসিক বেতন আদায় (গত ৬ মাস)", "classWiseStudents": "শ্রেণি ভিত্তিক শিক্ষার্থী সংখ্যা", "calendarWord": "ক্যালেন্ডার", "noticeBoard": "নোটিশ বোর্ড", "contactWord": "যোগাযোগ", "noticeNote": "ডিজাইন ৫-এর ড্যাশবোর্ডে এই নোটিশ দেখাবে। এই ডিভাইসেই সেভ থাকবে।", "noticeSave": "নোটিশ সেভ করো", "noticeSaved": "নোটিশ সেভ হয়েছে।", "noticeDefault": "সবাইকে স্বাগতম। স্কুলের নোটিশ এখানে দেখানো হবে।", "presentOf": "{p} জন উপস্থিত, মোট {n} জন", "passOf": "{p}টি বিষয়ে পাস, মোট {n}টি নম্বর বসানো হয়েছে", "noStudentsYet": "এখনো শিক্ষার্থী যোগ করা হয়নি।", "navTeachers": "শিক্ষক", "navMigration": "শ্রেণি মাইগ্রেশন", "migrationTitle": "শ্রেণি মাইগ্রেশন", "migNote": "এক শ্রেণির শিক্ষার্থীদের পরের শ্রেণিতে তুলে দাও। যাদের তুলবে না, তাদের টিক তুলে দাও। কোনো ডেটা মুছবে না।", "migFrom": "কোন শ্রেণি থেকে", "migTo": "কোন শ্রেণিতে", "migToCustom": "অথবা নতুন শ্রেণির নাম লেখো", "migAutoRoll": "নতুন রোল ১, ২, ৩… করে সাজিয়ে দাও", "migSelectAll": "সবাইকে বাছো", "migSelectNone": "কারো টিক রাখো না", "migBtn": "মাইগ্রেশন করো", "migChooseFrom": "আগে কোন শ্রেণি থেকে তুলবে বাছো।", "migChooseBoth": "দুই শ্রেণিই বাছো।", "migSameClass": "দুই শ্রেণি একই হয়ে গেছে। আলাদা শ্রেণি বাছো।", "migNoneSelected": "কাউকে বাছা হয়নি।", "migPreviewText": "{n} জন শিক্ষার্থী শ্রেণি {from} থেকে শ্রেণি {to}-তে যাবে।", "migPreviewEmpty": "শ্রেণি আর শিক্ষার্থী বাছলেই এখানে দেখাবে কারা যাবে।", "migConfirm1": "{n} জন শিক্ষার্থীকে শ্রেণি {from} থেকে শ্রেণি {to}-তে তোলা হবে। ঠিক আছে?", "migConfirm2": "আবার নিশ্চিত করো: {n} জনকে শ্রেণি {to}-তে তোলা হবে।", "migWorking": "মাইগ্রেশন হচ্ছে…", "migDone": "মাইগ্রেশন শেষ। {ok} জন শ্রেণি {to}-তে উঠেছে। ব্যর্থ: {fail} জন।", "testimonial": "প্রত্যয়নপত্র", "transferCert": "ছাড়পত্র", "admissionForm": "ভর্তি ফরম", "conduct": "আচরণ", "conductGood": "ভালো", "certDate": "তারিখ", "customText": "নিজের লেখা (খালি রাখলে তৈরি লেখা বসবে)", "customTextHint": "লেখায় {name} {class} {roll} {guardian} {school} {conduct} বসালে নিজে নিজে তথ্য বসে যাবে।", "testimonialBody": "এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, {name}, অভিভাবক: {guardian}, {school}-এর শ্রেণি {class}, রোল {roll}-এর একজন নিয়মিত শিক্ষার্থী। তার আচরণ {conduct} এবং সে বিদ্যালয়ের নিয়ম-শৃঙ্খলা মেনে চলে।", "testimonialWish": "আমি তার সর্বাঙ্গীণ সাফল্য ও উজ্জ্বল ভবিষ্যৎ কামনা করি।", "transferBody": "এই মর্মে ছাড়পত্র দেওয়া যাচ্ছে যে, {name}, অভিভাবক: {guardian}, {school}-এর শ্রেণি {class}, রোল {roll}-এর শিক্ষার্থী ছিল। {date} তারিখে তাকে এই বিদ্যালয় থেকে ছাড়পত্র দেওয়া হলো। তার আচরণ সন্তোষজনক ছিল।", "leavingDate": "ছাড়ার তারিখ", "leaveReason": "ছাড়ার কারণ", "duesCleared": "বকেয়া পরিশোধ", "yesWord": "হ্যাঁ", "noWord": "না", "admissionDate": "ভর্তির তারিখ", "classSought": "যে শ্রেণিতে ভর্তি হতে চায়", "prevSchool": "আগের স্কুল", "blankForm": "খালি ফরম", "filledForm": "শিক্ষার্থী বাছলে তথ্য বসে যাবে", "officeUse": "অফিসের জন্য", "admissionNo": "ভর্তি নং", "transferNote": "ছাড়পত্র দিলে শিক্ষার্থীর ডেটা মুছবে না। দরকার হলে শিক্ষার্থীর তালিকা থেকে নিজে মুছে দিও।", "whatsappNumber": "WhatsApp নম্বর", "whatsappBtn": "WhatsApp", "whatsappNote": "নম্বর বসালে ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে WhatsApp বাটন দেখাবে।", "whatsappNeedsUpdate": "WhatsApp নম্বর এই ডিভাইসে সেভ হয়েছে, কিন্তু সব ডিভাইসে সেভ করতে একবার supabase-update-v2120.sql চালাতে হবে।", "badWhatsapp": "WhatsApp নম্বরটা ঠিক করে দাও।", "noticeTitle": "নোটিশের শিরোনাম", "noticeBody": "নোটিশের লেখা", "noticeAdd": "নোটিশ যোগ করো", "noNotices": "এখনো কোনো নোটিশ নেই।", "noticeTitleRequired": "নোটিশের শিরোনাম দাও।", "eventsTitle": "ইভেন্ট / অনুষ্ঠান", "eventTitle": "অনুষ্ঠানের নাম", "eventTime": "সময়", "eventPlace": "জায়গা", "eventDesc": "বিস্তারিত", "eventAdd": "অনুষ্ঠান যোগ করো", "eventSaved": "অনুষ্ঠান সেভ হয়েছে।", "eventTitleRequired": "অনুষ্ঠানের নাম দাও।", "noEvents": "আসন্ন কোনো অনুষ্ঠান নেই।", "upcomingEvents": "আসন্ন অনুষ্ঠান", "neNeedsSql": "নোটিশ/অনুষ্ঠান সব ডিভাইসে সেভ করতে একবার supabase-update-v2120.sql চালাও। তারপর আবার চেষ্টা করো।", "neDeleteConfirm": "এটা মুছে ফেলবে?", "noticeNote2": "এখানে নোটিশ যোগ করলে ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে দেখাবে।", "eventsNote": "অনুষ্ঠান যোগ করলে ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে আসন্ন অনুষ্ঠান দেখাবে।", "teachersTitle": "শিক্ষক ব্যবস্থাপনা", "teacherWord": "শিক্ষক", "totalTeachers": "মোট শিক্ষক", "addTeacher": "+ শিক্ষক যোগ করো", "newTeacher": "নতুন শিক্ষক", "editTeacher": "শিক্ষক বদলাও", "teacherName": "শিক্ষকের নাম *", "designation": "পদবি", "classTeacherOf": "শ্রেণি শিক্ষক (শ্রেণি)", "joiningDate": "যোগদানের তারিখ", "salary": "বেতন (৳)", "statusWord": "অবস্থা", "active": "কর্মরত", "inactive": "কর্মরত নয়", "teacherPhoto": "শিক্ষকের ছবি", "teacherSearchPh": "নাম / পদবি / বিষয় / মোবাইল খোঁজো", "noTeachers": "এখনো কোনো শিক্ষক যোগ করা হয়নি।", "teacherNameRequired": "শিক্ষকের নাম দাও।", "savingTeacher": "শিক্ষক সেভ হচ্ছে…", "teacherCountText": "মোট {n} জন শিক্ষক, কর্মরত {a} জন।", "teachersNeedsSql": "শিক্ষক ব্যবস্থাপনা চালু করতে একবার supabase-update-v2120.sql চালাও। তারপর আবার চেষ্টা করো।", "teacherAtt": "শিক্ষক হাজিরা", "teacherIdCard": "শিক্ষক আইডি কার্ড", "teacherSign": "শিক্ষকের স্বাক্ষর", "driveTitle": "Google Drive auto save", "driveNote": "PDF ar backup file auto Google Drive e save hobe. Age google-drive-setup-bangla.txt dekhe Apps Script setup koro.", "driveUrl": "Apps Script Web App URL", "driveToken": "Token (gopon word)", "driveEnable": "Auto save chalu", "driveSave": "Save koro", "driveTest": "Test koro", "driveBackupBtn": "Drive e backup pathao", "driveSaved": "Drive setting save hoyeche (ei device ei thakbe).", "driveOk": "Drive connected. File save hoyeche.", "driveTestOk": "Drive connected.", "driveFail": "Drive e save hoy ni. URL/token check koro.", "driveNeedSetup": "Age Drive URL ar token bosiye save koro.", "driveUploading": "Drive e pathano hocche…"}, "en": {"appUpdate": "App update", "checkUpdate": "Check for updates", "updateAvailable": "Update available", "updateNow": "Update now", "updateLater": "Later", "updateChecking": "Checking for updates…", "updateUpToDate": "The software is up to date. No new update.", "updateCheckFail": "Could not check for updates. Check your internet and try again.", "updateDownloading": "Downloading update…", "updateDone": "Update complete.", "updateFail": "Update failed. Check your internet and try again.", "updateBrowserNote": "The new file has downloaded. Open the new student-online.html from Downloads to use the update. You can delete the old file.", "currentVersion": "Current version: {v}", "newVersionNotes": "Version {v} is available.", "subtitle": "Online software — same data on every device", "logout": "Logout", "totalStudents": "Total students", "todayPresent": "Today's attendance (present)", "monthCollected": "Fees collected this month", "monthDue": "Due this month", "quickActions": "Quick actions", "newStudentBtn": "+ New student", "takeAttendance": "Take attendance", "collectFees": "Collect fees", "dashNote": "Data is saved online — the same data shows on phone, laptop and web. Still, download a backup (JSON) from Settings now and then.", "studentList": "Student list", "searchPh": "Search name / roll / mobile", "addStudent": "+ Add student", "csvDownload": "Download CSV", "printList": "Print list", "studentName": "Student name *", "studentPhoto": "Student photo", "removePhoto": "Remove photo", "photoHint": "Add a photo from the gallery or camera. It will be saved smaller.", "classWord": "Class *", "classPh": "e.g. 5", "section": "Section", "roll": "Roll", "guardianName": "Guardian name", "mobile": "Mobile number", "address": "Address", "dob": "Date of birth", "gender": "Gender", "choose": "Choose", "boy": "Boy", "girl": "Girl", "monthlyFee": "Monthly fee (৳)", "save": "Save", "cancel": "Cancel", "attendanceTitle": "Attendance", "date": "Date", "classPlain": "Class", "allPresent": "All present", "allAbsent": "All absent", "feesTitle": "Fees", "month": "Month", "enterMarks": "Enter marks", "examName": "Exam name", "examPh": "e.g. 1st Term", "subject": "Subject", "subjectPh": "Bangla", "fullMarks": "Full marks", "saveMarks": "Save marks", "resultTitle": "Result / Merit list", "exam": "Exam", "settings": "Settings", "schoolName": "School name", "schoolAddress": "School address", "schoolPhone": "School phone", "defaultFee": "Default monthly fee (৳)", "language": "Language", "languageNote": "Choose the language for this device.", "onlineConn": "Online connection", "connNote": "Data stays on the Supabase server. Log in with the same URL, key and login on another device to see the same data.", "changeConnection": "Change connection", "schoolLogo": "School logo", "logoNote": "The logo shows at the top, on the ID card and on the marksheet. Change it here if you want another logo.", "changeLogo": "Change logo", "restoreLogo": "Restore previous logo", "backup": "Backup", "backupNote": "Download the online data as a file. Restoring a backup from the offline app adds those students online.", "backupDownload": "Download backup (JSON)", "backupRestore": "Restore from backup", "danger": "Careful", "dangerNote": "Deleting data here deletes it from the server — it will be gone from every device. Keep a backup first.", "wipeAll": "Delete all data", "navDash": "Dashboard", "navStudents": "Students", "navAtt": "Attendance", "navFees": "Fees", "navResult": "Result", "navSettings": "Settings", "setupTitle": "Online connection setup", "setupNote": "First time on this device, enter the Supabase details. Once is enough; it will not ask again.", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "Find these in the Supabase dashboard under Settings > API. Use the \"anon public\" key, not the service_role key.", "setupBtn": "Save and go to login", "loginTitle": "Log in", "loginNote": "Log in to see the school data.", "email": "Email", "password": "Password", "loginBtn": "Log in", "forgotNote": "Forgot the password? Change it from the Supabase dashboard.", "appTitle": "Student Management", "school": "School", "allClasses": "All classes", "chooseClass": "Choose class", "classX": "Class {x}", "rollX": "Roll: {x}", "rollPlain": "Roll {x}", "noStudents": "No students yet. Add a student above.", "name": "Name", "guardianMobile": "Guardian / Mobile", "edit": "Edit", "idPrint": "Print ID", "idPdf": "ID PDF", "delete": "Delete", "newStudent": "New student", "editStudent": "Edit student", "addPhoto": "Add photo", "changePhoto": "Change photo", "addStudentFirst": "Add a student first.", "present": "Present", "absent": "Absent", "remaining": "Remaining", "attendanceWord": "Attendance", "studentWord": "Student", "collected": "Collected", "dueWord": "Due", "feePaidDue": "Fee / Paid / Due", "collect": "Collect money", "paidOff": "Paid", "collectBtn": "Collect", "fullBtn": "Full amount", "chooseClassFirst": "Choose a class first to enter marks.", "noStudentClass": "No students in this class.", "marks": "Marks", "marksPh": "Marks", "noExam": "No exams yet", "enterMarksFirst": "Enter marks first, then the result will show.", "noMarksExam": "No marks for this exam.", "merit": "Merit", "total": "Total", "grade": "Grade", "marksheetPrint": "Print marksheet", "marksheetPdf": "Marksheet PDF", "idCard": "Student ID Card", "guardian": "Guardian", "marksheet": "Marksheet", "percentage": "Percentage", "meritPosition": "Merit position", "studentListPrint": "Student List", "noStudent": "No students.", "dateWord": "Date", "guardianSign": "Guardian's signature", "headSign": "Principal's signature", "loading": "Loading data…", "somethingWrong": "Something went wrong. Please try again.", "notLoggedIn": "Not logged in", "loginAs": "Login: {x}", "server": "Server: {x}", "loggingIn": "Logging in…", "logoutConfirm": "Log out? Data stays on the server; log in again to get it back.", "resetConfirm": "Change the connection? The server details will be removed from this device; data stays on the server. You will need to enter the URL and key again.", "loadFail": "Could not load data. Please log in again.", "savingLogo": "Saving logo…", "logoSaved": "New logo set. It will show on every device.", "logoBadFile": "That file could not be used as a logo.", "logoRestored": "Restored the previous school logo.", "nameClassRequired": "Name and class are required.", "savingStudent": "Saving student…", "deleteConfirm": "Delete {name}? Their attendance, fees and marks will also be deleted.", "deleting": "Deleting…", "savingAtt": "Saving attendance…", "savingFee": "Saving fees…", "enterAmount": "Enter how much money was paid.", "examSubjectClassRequired": "Exam name, subject and class are required.", "noMarksEntered": "No marks were entered.", "savingMarks": "Saving marks…", "marksSaved": "Marks saved for {n} students.", "savingSettings": "Saving settings…", "settingsSaved": "Settings saved.", "wipeConfirm1": "Really delete all data? Without a backup it cannot be restored.", "wipeConfirm2": "Think again — all students, attendance, fees and marks will be deleted from the server, on every device.", "wiping": "Deleting data…", "wiped": "All data has been deleted.", "badBackup": "That file is not a valid backup file.", "importConfirm": "{n} students from the backup will be added online. Current data will not be deleted. OK?", "importing": "Restoring backup…", "imported": "Backup restored. Total students: {n}", "photoBadFile": "That file could not be used as a photo. Choose another photo.", "photoReadFail": "The photo could not be read. Please try again.", "marksheetNotFound": "Marksheet data not found.", "pdfFail": "Could not make the PDF. Please try again.", "badUrl": "The Project URL is not right. It should look like: https://xxxxxxxx.supabase.co", "badKey": "The anon key does not look right. Copy the full \"anon public\" key from Supabase and paste it.", "netError": "No internet connection, or the Project URL is wrong. Check the internet and try again.", "setupFirst": "Set up the connection first.", "badCredentials": "Wrong email or password. Please try again.", "emailNotConfirmed": "This email is not confirmed yet. Confirm the user from the Supabase dashboard.", "loginKeyError": "Could not log in. Check the anon key, then enter email/password again.", "loginFail": "Could not log in.{msg} Please try again.", "emailPasswordRequired": "Enter email and password.", "sessionExpired": "Your login has expired. Please log in again.", "loginFirst": "Please log in first.", "noPermission": "Your login has expired or you do not have permission. Log out and log in again.", "tableNotFound": "Database table not found. Check that the setup SQL was run in Supabase.", "dataFail": "Could not save/load data.{msg} Please try again.", "studentSaveFail": "Could not save the student. Please try again.", "today": "Today is {x}", "calEnglish": "English", "calBangla": "Bangla", "calHijri": "Arabic (Hijri)", "navGallery": "Photo Gallery", "galleryTitle": "Photo Gallery", "gallerySearchPh": "Search name", "galleryCount": "{with} with photo, {without} without photo", "galleryEmpty": "No student photos yet. Add a photo when adding/editing a student.", "galleryNoMatch": "No one matches the search.", "noPhoto": "No photo", "close": "Close", "schoolEmail": "School email", "badEmail": "That email does not look right. Fix it, or leave it empty.", "emailNeedsUpdate": "Other settings were saved, but the email was not. To save the email, run the supabase-update-email.sql file once in the Supabase dashboard SQL Editor, then save again.", "schoolNameEn": "School name (English)", "schoolNameEnNeedsUpdate": "Other settings were saved, but the English name was not. To save the English name, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.", "schoolSlogan": "School slogan", "schoolSloganEn": "School slogan (English)", "sloganNeedsUpdate": "Other settings were saved, but the slogan was not. To save the slogan, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.", "csvHeaders": ["Name", "Class", "Section", "Roll", "Guardian", "Mobile", "Address", "Monthly Fee"], "navDocs": "Documents", "docsTitle": "Documents", "feeReceipt": "Fee Receipt", "admitCard": "Admit Card", "seatPlan": "Seat Plan", "designChoose": "Choose design", "designN": "Design {n}", "printBtn": "Print", "printAllBtn": "Print all", "pdfDownload": "Download PDF", "receiptNo": "Receipt No.", "studentNamePlain": "Student name", "description": "Description", "takaWord": "Taka", "monthlyFeePlain": "Monthly fee", "paidWord": "Paid", "totalPaid": "Total paid", "inWords": "In words", "receiverSign": "Receiver's signature", "guardianCopyNote": "Guardian copy. Please keep this receipt safe.", "session": "Session", "allStudentsClass": "Whole class", "routineLabel": "Exam routine (each line: date | subject | time)", "timeWord": "Time", "photoWord": "Photo", "instructions": "Instructions", "admitInstructions": "Bring this admit card to the exam hall. Take your seat 30 minutes before the exam starts. Mobile phones are not allowed.", "roomNo": "Room No.", "columns": "Columns", "rowsWord": "Rows", "firstClass": "First class", "secondClass": "Second class (to mix)", "noSecondClass": "No second class", "pageOf": "Page {a} / {b}", "classTeacherSign": "Class teacher's signature", "invigilatorSign": "Invigilator's signature", "obtainedMarks": "Obtained", "gradePoint": "Grade point", "gpaWord": "GPA", "remarks": "Remarks", "remarkExcellent": "Excellent result. Keep it up.", "remarkGood": "Good result. More attention will make it even better.", "remarkAverage": "Average result. Study regularly.", "remarkWeak": "Needs more effort. Take the teacher’s advice.", "chooseStudentFirst": "Choose a student first.", "docPreviewEmpty": "Choose the details and it will show here.", "receiptBtn": "Receipt", "themeTitle": "First page design", "themeNote": "Choose a design. It will be saved on this device.", "theme0": "Original design", "theme1": "Design 1 — Rainbow", "theme2": "Design 2 — Blue-purple", "theme3": "Design 3 — Kindergarten", "theme4": "Design 4 — Green-gold", "principalSignature": "Principal signature", "signatureNote": "This signature shows above the principal's signature line on the marksheet, admit card, fee receipt, seat plan and ID card. The default signature works without any SQL. To save your own uploaded signature on every device, run supabase-update-v270.sql once.", "changeSignature": "Change signature", "restoreSignature": "Restore default signature", "hideSignature": "Hide signature (this device only)", "signatureIsDefault": "The default signature is in use.", "signatureIsCustom": "Your uploaded signature is in use.", "savingSignature": "Saving signature…", "signatureSaved": "New signature set. It will show on every device.", "signatureRestored": "Restored the default signature.", "signatureBadFile": "That file could not be used as a signature.", "signatureNeedsUpdate": "Other settings were saved, but the uploaded signature was not saved on the server — it shows on this device for now, but will not reach other devices. To save it, run the supabase-update-v270.sql file once in the Supabase dashboard SQL Editor, then upload the signature again. The default signature shows without any SQL.", "facebookPage": "Facebook Page", "facebookPageLink": "Facebook page link", "facebookNote": "This link shows as a button on the dashboard and the student portal. To save a changed link on every device, run supabase-update-v2100.sql once; the default link works even without the SQL.", "facebookNeedsUpdate": "Other settings were saved, but the changed Facebook link was not saved on the server — it shows on this device for now, but will not reach other devices. To save it, run the supabase-update-v2100.sql file once in the Supabase dashboard SQL Editor, then save again. The default Facebook link works without any SQL.", "badFacebookUrl": "That Facebook link does not look right. Enter the full link starting with https://, or leave it empty to use the default link.", "portalTitle": "Student portal", "portalNote": "Guardians open this link and enter mobile number, class and roll to see their student's marksheet, fee receipt and attendance. No password needed. Share the link only with guardians. First run supabase-update-v290.sql in Supabase once and enable GitHub Pages.", "portalCopy": "Copy portal link", "portalShare": "Share link", "portalCopied": "Portal link copied. Send it to guardians.", "portalNoConfig": "Set up the online connection first, then you will get the link.", "portalCopyFail": "Could not copy. Select the link and copy it manually.", "theme5": "Design 5 — Green dashboard", "totalClasses": "Total classes", "attProgress": "Today's attendance rate", "passRate": "Exam pass rate", "noMarksYet": "No exam marks entered yet.", "noAttYet": "Today's attendance not taken yet.", "monthlyCollection": "Monthly fee collection (last 6 months)", "classWiseStudents": "Students by class", "calendarWord": "Calendar", "noticeBoard": "Notice board", "contactWord": "Contact", "noticeNote": "This notice shows on the Design 5 dashboard. Saved on this device.", "noticeSave": "Save notice", "noticeSaved": "Notice saved.", "noticeDefault": "Welcome everyone. School notices will appear here.", "presentOf": "{p} present out of {n}", "passOf": "{p} subjects passed out of {n} marks entered", "noStudentsYet": "No students added yet.", "navTeachers": "Teachers", "navMigration": "Class migration", "migrationTitle": "Class migration", "migNote": "Promote students from one class to the next. Untick anyone who should not move. Nothing is deleted.", "migFrom": "From class", "migTo": "To class", "migToCustom": "Or type a new class name", "migAutoRoll": "Assign new rolls 1, 2, 3… in order", "migSelectAll": "Select all", "migSelectNone": "Select none", "migBtn": "Run migration", "migChooseFrom": "First choose the class to promote from.", "migChooseBoth": "Choose both classes.", "migSameClass": "Both classes are the same. Choose a different class.", "migNoneSelected": "No student selected.", "migPreviewText": "{n} students will move from class {from} to class {to}.", "migPreviewEmpty": "Choose classes and students to preview who will move.", "migConfirm1": "{n} students will be promoted from class {from} to class {to}. OK?", "migConfirm2": "Confirm again: {n} students will move to class {to}.", "migWorking": "Migrating…", "migDone": "Migration done. {ok} students moved to class {to}. Failed: {fail}.", "testimonial": "Testimonial", "transferCert": "Transfer Certificate", "admissionForm": "Admission Form", "conduct": "Conduct", "conductGood": "good", "certDate": "Date", "customText": "Your own text (leave empty for the ready text)", "customTextHint": "Use {name} {class} {roll} {guardian} {school} {conduct} in the text and details fill in automatically.", "testimonialBody": "This is to certify that {name}, guardian: {guardian}, is a regular student of class {class}, roll {roll}, at {school}. His/Her conduct is {conduct} and he/she follows the rules of the school.", "testimonialWish": "I wish him/her every success and a bright future.", "transferBody": "This is to certify that {name}, guardian: {guardian}, was a student of class {class}, roll {roll}, at {school}. He/She is granted this transfer certificate on {date}. His/Her conduct was satisfactory.", "leavingDate": "Leaving date", "leaveReason": "Reason for leaving", "duesCleared": "Dues cleared", "yesWord": "Yes", "noWord": "No", "admissionDate": "Admission date", "classSought": "Class sought", "prevSchool": "Previous school", "blankForm": "Blank form", "filledForm": "Pick a student to fill the form", "officeUse": "For office use", "admissionNo": "Admission no.", "transferNote": "Issuing a transfer certificate does not delete the student. Delete from the student list yourself if needed.", "whatsappNumber": "WhatsApp number", "whatsappBtn": "WhatsApp", "whatsappNote": "Set a number and a WhatsApp button appears on the dashboard and student portal.", "whatsappNeedsUpdate": "WhatsApp number saved on this device, but run supabase-update-v2120.sql once to save it on every device.", "badWhatsapp": "Please enter a valid WhatsApp number.", "noticeTitle": "Notice title", "noticeBody": "Notice text", "noticeAdd": "Add notice", "noNotices": "No notices yet.", "noticeTitleRequired": "Enter a notice title.", "eventsTitle": "Events", "eventTitle": "Event name", "eventTime": "Time", "eventPlace": "Place", "eventDesc": "Details", "eventAdd": "Add event", "eventSaved": "Event saved.", "eventTitleRequired": "Enter an event name.", "noEvents": "No upcoming events.", "upcomingEvents": "Upcoming events", "neNeedsSql": "Run supabase-update-v2120.sql once to save notices/events on every device, then try again.", "neDeleteConfirm": "Delete this?", "noticeNote2": "Notices added here show on the dashboard and student portal.", "eventsNote": "Events added here show as upcoming events on the dashboard and student portal.", "teachersTitle": "Teacher Management", "teacherWord": "Teacher", "totalTeachers": "Total teachers", "addTeacher": "+ Add teacher", "newTeacher": "New teacher", "editTeacher": "Edit teacher", "teacherName": "Teacher name *", "designation": "Designation", "classTeacherOf": "Class teacher of", "joiningDate": "Joining date", "salary": "Salary (৳)", "statusWord": "Status", "active": "Active", "inactive": "Inactive", "teacherPhoto": "Teacher photo", "teacherSearchPh": "Search name / designation / subject / mobile", "noTeachers": "No teachers added yet.", "teacherNameRequired": "Enter the teacher name.", "savingTeacher": "Saving teacher…", "teacherCountText": "{n} teachers in total, {a} active.", "teachersNeedsSql": "Run supabase-update-v2120.sql once to enable teacher management, then try again.", "teacherAtt": "Teacher attendance", "teacherIdCard": "Teacher ID Card", "teacherSign": "Teacher's signature", "driveTitle": "Google Drive auto save", "driveNote": "PDFs and backup files auto-save to Google Drive. First set up the Apps Script using google-drive-setup-bangla.txt.", "driveUrl": "Apps Script Web App URL", "driveToken": "Token (secret word)", "driveEnable": "Enable auto save", "driveSave": "Save", "driveTest": "Test", "driveBackupBtn": "Send backup to Drive", "driveSaved": "Drive settings saved (on this device only).", "driveOk": "Drive connected. File saved.", "driveTestOk": "Drive connected.", "driveFail": "Could not save to Drive. Check the URL/token.", "driveNeedSetup": "Enter the Drive URL and token first, then save.", "driveUploading": "Sending to Drive…"}};
 var LANG_KEY='schoolOnlineLangV1';
 var LANG='bn';
 try{var _savedLang=localStorage.getItem(LANG_KEY);if(_savedLang==='en'||_savedLang==='bn')LANG=_savedLang;}catch(e){}
@@ -791,7 +988,7 @@ function applyLang(){
  document.querySelectorAll('.langSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===LANG);});
  /* preserve unsaved inputs that refreshAll/renderers would wipe */
  var keep={};
- ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sFee','sNotice','galSearch','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
+ ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sWhatsapp','sFee','galSearch','teacherSearch','nTitle','nBody','eTitle','eTime','ePlace','eDesc','migToCustom','driveUrl','driveToken','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows','tsConduct','tsText','trReason','trConduct','trText','admClass','admSession','admPrevSchool'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
  document.querySelectorAll('input[id^="mk-"],input[id^="pay-"]').forEach(function(el){keep[el.id]=el.value;});
  var formOpen=document.getElementById('studentFormCard').style.display!=='none';
  var editing=!!document.getElementById('fId').value;
@@ -840,7 +1037,7 @@ function applyFacebook(){['dashFacebookBtn','sideFacebookBtn','d5FacebookBtn'].f
 function openFacebook(ev){if(window.Android){if(ev)ev.preventDefault();window.location.href=facebookUrl();return false;}return true;}
 var DEFAULT_SLOGAN_BN='বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।';
 var DEFAULT_SLOGAN_EN='Practical and creative education is our main goal.';
-function blank(){return {settings:{schoolName:'',schoolNameEn:'',slogan:DEFAULT_SLOGAN_BN,sloganEn:DEFAULT_SLOGAN_EN,address:'',email:'',phone:'',facebookUrl:'',defaultFee:500,logo:'',signature:''},students:[],attendance:{},fees:{},feeDue:{},marks:[]};}
+function blank(){return {settings:{schoolName:'',schoolNameEn:'',slogan:DEFAULT_SLOGAN_BN,sloganEn:DEFAULT_SLOGAN_EN,address:'',email:'',phone:'',facebookUrl:'',whatsapp:'',defaultFee:500,logo:'',signature:''},students:[],teachers:[],teacherAttendance:{},notices:[],events:[],attendance:{},fees:{},feeDue:{},marks:[]};}
 function schoolDisplayName(fb){var st=DB.settings||{};var n=(LANG==='en')?(st.schoolNameEn||st.schoolName):(st.schoolName||st.schoolNameEn);return n||t(fb||'appTitle');}
 function schoolSlogan(){var st=DB.settings||{};return (LANG==='en')?(st.sloganEn||st.slogan||DEFAULT_SLOGAN_EN):(st.slogan||st.sloganEn||DEFAULT_SLOGAN_BN);}
 function sloganHtml(){var g=schoolSlogan();return g?'<div style="font-size:13px;font-style:italic;color:#43544a;margin-bottom:2px">'+esc(g)+'</div>':'';}
@@ -907,7 +1104,7 @@ function refreshAll(){
  var _sc=document.getElementById('schoolContact');
  _sc.textContent=_contact;_sc.style.display=_contact?'':'none';
  applyLogo();applySignature();
- fillClassSelects();renderDash();renderStudents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();
+ fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();
  document.getElementById('sSchool').value=DB.settings.schoolName||'';
  document.getElementById('sSchoolEn').value=DB.settings.schoolNameEn||'';
  document.getElementById('sSlogan').value=DB.settings.slogan||DEFAULT_SLOGAN_BN;
@@ -916,8 +1113,9 @@ function refreshAll(){
  document.getElementById('sEmail').value=DB.settings.email||'';
  document.getElementById('sPhone').value=DB.settings.phone||'';
  document.getElementById('sFacebook').value=facebookUrl();applyFacebook();
+ document.getElementById('sWhatsapp').value=DB.settings.whatsapp||'';applyWhatsapp();
  document.getElementById('sFee').value=DB.settings.defaultFee||'';
- updateConnInfo();renderPortalLink();
+ updateConnInfo();renderPortalLink();renderDriveSettings();
 }
 
 /* STUDENT PORTAL LINK */
@@ -945,6 +1143,7 @@ function feeOf(st){return Number(st.fee!=null&&st.fee!==''?st.fee:DB.settings.de
 function paidOf(month,id){return Number((DB.fees[month]||{})[id])||0;}
 function renderDash(){
  document.getElementById('stTotal').textContent=num(DB.students.length);
+ var _stT=document.getElementById('stTeachers');if(_stT)_stT.textContent=num((DB.teachers||[]).length);
  var att=DB.attendance[today()]||{};
  var present=Object.keys(att).filter(function(k){return att[k]==='P'&&byId(k);}).length;
  var marked=Object.keys(att).filter(function(k){return byId(k);}).length;
@@ -1023,8 +1222,7 @@ function renderDash5(){
  cal+='</tr></table>';
  el('d5Calendar').innerHTML=cal;
  /* notice + contact */
- el('d5Notice').textContent=noticeText()||t('noticeDefault');
- var sn=el('sNotice');if(sn&&document.activeElement!==sn)sn.value=noticeText();
+ if(typeof renderDashNoticeEvents==='function')renderDashNoticeEvents();
  el('d5Phone').textContent=DB.settings.phone?(LANG==='bn'?bnNum(DB.settings.phone):DB.settings.phone):'';
  el('d5Address').textContent=[DB.settings.address,DB.settings.email].filter(Boolean).join(' • ');
 }
@@ -1198,9 +1396,10 @@ function sbSettingsFromRow(r){
   if('slogan_en' in r)sbSloganEnColumnKnown=true;
   if('signature' in r)sbSignatureColumnKnown=true;
   if('facebook_url' in r)sbFacebookColumnKnown=true;
+  if('whatsapp_number' in r)sbWhatsappColumnKnown=true;
  return {
   schoolName:r.school_name||'',schoolNameEn:r.school_name_en||'',slogan:r.slogan||DEFAULT_SLOGAN_BN,sloganEn:r.slogan_en||DEFAULT_SLOGAN_EN,address:r.address||'',email:r.email||'',phone:r.phone||'',
-  defaultFee:(r.default_fee==null?500:Number(r.default_fee)),logo:r.logo||'',signature:r.signature||'',facebookUrl:r.facebook_url||''
+  defaultFee:(r.default_fee==null?500:Number(r.default_fee)),logo:r.logo||'',signature:r.signature||'',facebookUrl:r.facebook_url||'',whatsapp:r.whatsapp_number||''
  };
 }
 async function sbLoadAll(){
@@ -1228,6 +1427,30 @@ async function sbLoadAll(){
   return {id:r.id,exam:r.exam,subject:r.subject,studentId:r.student_id,
    marks:Number(r.marks)||0,full:Number(r.full_marks)||100};
  });
+ db.teachers=[];db.teacherAttendance={};db.notices=[];db.events=[];
+ db.teachersMissing=false;db.noticesMissing=false;db.eventsMissing=false;
+ try{
+  var trows=await sbApi('teachers?select=*&order=created_at.asc');
+  db.teachers=(trows||[]).map(function(r){
+   return {id:r.id,name:r.name||'',designation:r.designation||'',subject:r.subject||'',
+    classTeacherOf:r.class_teacher_of||'',mobile:r.mobile||'',email:r.email||'',
+    address:r.address||'',joiningDate:r.joining_date||'',
+    salary:(r.salary==null?'':Number(r.salary)),photo:r.photo||'',status:r.status||'active'};
+  });
+  var tarows=await sbApi('teacher_attendance?select=teacher_id,date,present&order=date.asc');
+  (tarows||[]).forEach(function(r){
+   if(!db.teacherAttendance[r.date])db.teacherAttendance[r.date]={};
+   db.teacherAttendance[r.date][r.teacher_id]=r.present?'P':'A';
+  });
+ }catch(e){db.teachersMissing=true;}
+ try{
+  var nrows=await sbApi('notices?select=*&order=date.desc');
+  db.notices=(nrows||[]).map(function(r){return {id:r.id,title:r.title||'',body:r.body||'',date:r.date||''};});
+ }catch(e){db.noticesMissing=true;}
+ try{
+  var erows=await sbApi('events?select=*&order=date.asc');
+  db.events=(erows||[]).map(function(r){return {id:r.id,title:r.title||'',date:r.date||'',time:r.time||'',place:r.place||'',description:r.description||''};});
+ }catch(e){db.eventsMissing=true;}
  return db;
 }
 async function sbSaveStudent(st,id){
@@ -1268,9 +1491,10 @@ var sbOptCols={
  slogan:{known:false,missing:false,field:'slogan',flag:'sloganNotSaved'},
  slogan_en:{known:false,missing:false,field:'sloganEn',flag:'sloganNotSaved'},
  signature:{known:false,missing:false,field:'signature',flag:'signatureNotSaved'},
-  facebook_url:{known:false,missing:false,field:'facebookUrl',flag:'facebookNotSaved',defaultValue:DEFAULT_FACEBOOK_URL}
+  facebook_url:{known:false,missing:false,field:'facebookUrl',flag:'facebookNotSaved',defaultValue:DEFAULT_FACEBOOK_URL},
+ whatsapp_number:{known:false,missing:false,field:'whatsapp',flag:'whatsappNotSaved'}
 };
-var sbEmailColumnKnown=false,sbSchoolNameEnColumnKnown=false,sbSloganColumnKnown=false,sbSloganEnColumnKnown=false,sbSignatureColumnKnown=false,sbFacebookColumnKnown=false;
+var sbEmailColumnKnown=false,sbSchoolNameEnColumnKnown=false,sbSloganColumnKnown=false,sbSloganEnColumnKnown=false,sbSignatureColumnKnown=false,sbFacebookColumnKnown=false,sbWhatsappColumnKnown=false;
 function sbSyncOptKnown(){
  sbOptCols.email.known=sbOptCols.email.known||sbEmailColumnKnown;
  sbOptCols.school_name_en.known=sbOptCols.school_name_en.known||sbSchoolNameEnColumnKnown;
@@ -1278,6 +1502,7 @@ function sbSyncOptKnown(){
  sbOptCols.slogan_en.known=sbOptCols.slogan_en.known||sbSloganEnColumnKnown;
  sbOptCols.signature.known=sbOptCols.signature.known||sbSignatureColumnKnown;
   sbOptCols.facebook_url.known=sbOptCols.facebook_url.known||sbFacebookColumnKnown;
+ sbOptCols.whatsapp_number.known=sbOptCols.whatsapp_number.known||sbWhatsappColumnKnown;
 }
 async function sbSaveSettings(s){
  sbSyncOptKnown();
@@ -1320,7 +1545,7 @@ async function sbSaveSettings(s){
 async function sbWipeAll(){
  /* deleting students cascades attendance/fees/marks */
  await sbApi('students?id=not.is.null',{method:'DELETE'});
- await sbSaveSettings({schoolName:'',schoolNameEn:'',slogan:DEFAULT_SLOGAN_BN,sloganEn:DEFAULT_SLOGAN_EN,address:'',email:'',phone:'',facebookUrl:DEFAULT_FACEBOOK_URL,defaultFee:500,logo:'',signature:''});
+ await sbSaveSettings({schoolName:'',schoolNameEn:'',slogan:DEFAULT_SLOGAN_BN,sloganEn:DEFAULT_SLOGAN_EN,address:'',email:'',phone:'',facebookUrl:DEFAULT_FACEBOOK_URL,whatsapp:'',defaultFee:500,logo:'',signature:''});
 }
 /* SUPABASE LAYER END */
 
@@ -1613,6 +1838,8 @@ async function saveSettings(){
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert(t('badEmail'));return;}
  var fbUrl=document.getElementById('sFacebook').value.trim();
  if(fbUrl&&!/^https?:\/\/[^\s]+$/i.test(fbUrl)){alert(t('badFacebookUrl'));return;}
+ var waNum=document.getElementById('sWhatsapp').value.trim();
+ if(waNum&&waNum.replace(/\D/g,'').length<7){alert(t('badWhatsapp'));return;}
  DB.settings.schoolName=document.getElementById('sSchool').value.trim();
  DB.settings.schoolNameEn=document.getElementById('sSchoolEn').value.trim();
  DB.settings.slogan=document.getElementById('sSlogan').value.trim();
@@ -1621,6 +1848,7 @@ async function saveSettings(){
  DB.settings.email=email;
  DB.settings.phone=document.getElementById('sPhone').value.trim();
   DB.settings.facebookUrl=fbUrl||DEFAULT_FACEBOOK_URL;
+ DB.settings.whatsapp=waNum;
  DB.settings.defaultFee=Number(document.getElementById('sFee').value)||0;
  var warn=[];
  try{
@@ -1631,6 +1859,7 @@ async function saveSettings(){
    if(DB.settings.sloganNotSaved)warn.push(t('sloganNeedsUpdate'));
    if(DB.settings.signatureNotSaved)warn.push(t('signatureNeedsUpdate'));
     if(DB.settings.facebookNotSaved)warn.push(t('facebookNeedsUpdate'));
+    if(DB.settings.whatsappNotSaved)warn.push(t('whatsappNeedsUpdate'));
    refreshAll();
   });
   alert(warn.length?warn.join('\n\n'):t('settingsSaved'));
@@ -1727,9 +1956,18 @@ function importBackup(ev){
       defaultFee:(d.settings.defaultFee!=null?d.settings.defaultFee:DB.settings.defaultFee),
       logo:d.settings.logo||DB.settings.logo,
       signature:d.settings.signature||DB.settings.signature||'',
-       facebookUrl:d.settings.facebookUrl||d.settings.facebook_url||DB.settings.facebookUrl||DEFAULT_FACEBOOK_URL
+       facebookUrl:d.settings.facebookUrl||d.settings.facebook_url||DB.settings.facebookUrl||DEFAULT_FACEBOOK_URL,
+       whatsapp:d.settings.whatsapp||d.settings.whatsapp_number||DB.settings.whatsapp||''
      });
      sigNotSaved=!!DB.settings.signatureNotSaved;fbNotSaved=!!DB.settings.facebookNotSaved;
+    }
+    if(Array.isArray(d.teachers)&&d.teachers.length&&!DB.teachersMissing){
+     try{await sbBulk('teachers',d.teachers.map(function(tc){
+      return teacherToRow({name:tc.name,designation:tc.designation,subject:tc.subject,
+       classTeacherOf:tc.classTeacherOf||tc.class_teacher_of,mobile:tc.mobile,email:tc.email,
+       address:tc.address,joiningDate:tc.joiningDate||tc.joining_date,salary:tc.salary,
+       photo:tc.photo||'',status:tc.status||'active'});
+     }));}catch(e){}
     }
     await refreshData();
    });
@@ -2125,6 +2363,7 @@ function jpegToPdfBase64(jpegB64,pageW,pageH,imgW,imgH){
 }
 /* PDF CORE END */
 function saveBase64File(name,b64,mime){
+ if(typeof uploadToDrive==='function')uploadToDrive(name,b64,mime);
  if(window.Android&&window.Android.saveFile){window.Android.saveFile(name,b64,mime);return;}
  var bin=atob(b64),bytes=new Uint8Array(bin.length);
  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
@@ -2230,6 +2469,656 @@ async function downloadMarksheetPdf(id){
  }
 }
 
+
+/* ===== v2.12: migration / notices / events / whatsapp / certificates ===== */
+function whatsappNumber(){return String((DB.settings&&DB.settings.whatsapp)||'').trim();}
+function whatsappLink(){
+ var d=whatsappNumber().replace(/\D/g,'');
+ if(!d)return '';
+ if(d.indexOf('880')===0){}
+ else if(d.charAt(0)==='0')d='880'+d.slice(1);
+ return 'https://wa.me/'+d;
+}
+function applyWhatsapp(){
+ var link=whatsappLink();
+ ['dashWhatsappBtn','sideWhatsappBtn','d5WhatsappBtn'].forEach(function(id){
+  var el=document.getElementById(id);if(!el)return;
+  el.href=link||'#';el.style.display=link?'':'none';
+ });
+}
+function openWhatsapp(ev){
+ var link=whatsappLink();if(!link){if(ev)ev.preventDefault();return false;}
+ if(window.Android){if(ev)ev.preventDefault();window.location.href=link;return false;}
+ return true;
+}
+/* ---- class migration ---- */
+var migChecked=null,migFromVal='';
+function migStudents(){
+ var from=document.getElementById('migFrom')?document.getElementById('migFrom').value:'';
+ return sortedStudents(DB.students.filter(function(st){return from&&st.cls===from;}));
+}
+function migToClass(){
+ var custom=document.getElementById('migToCustom');
+ if(custom&&custom.value.trim())return custom.value.trim();
+ var sel=document.getElementById('migTo');
+ return sel?sel.value:'';
+}
+function renderMigration(){
+ var fromEl=document.getElementById('migFrom');if(!fromEl)return;
+ var cs=classes(),fv=fromEl.value;
+ fromEl.innerHTML='<option value="">'+esc(t('chooseClass'))+'</option>'+cs.map(function(c){return '<option value="'+esc(c)+'">'+esc(t('classX',{x:c}))+'</option>';}).join('');
+ if(cs.indexOf(fv)>=0)fromEl.value=fv;
+ var toEl=document.getElementById('migTo'),tv=toEl.value;
+ toEl.innerHTML='<option value="">'+esc(t('chooseClass'))+'</option>'+cs.map(function(c){return '<option value="'+esc(c)+'">'+esc(t('classX',{x:c}))+'</option>';}).join('');
+ if(cs.indexOf(tv)>=0)toEl.value=tv;
+ var from=fromEl.value;
+ if(from!==migFromVal){migFromVal=from;migChecked=null;}
+ var list=migStudents();
+ if(migChecked===null){migChecked={};list.forEach(function(st){migChecked[st.id]=true;});}
+ var box=document.getElementById('migList');
+ if(!from){box.innerHTML='<p class="muted">'+esc(t('migChooseFrom'))+'</p>';}
+ else if(!list.length){box.innerHTML='<div class="empty">'+esc(t('noStudentClass'))+'</div>';}
+ else{
+  box.innerHTML='<table><tr><th></th><th>'+esc(t('studentWord'))+'</th><th>'+esc(t('roll'))+'</th></tr>'+list.map(function(st){
+   return '<tr><td><input type="checkbox" class="migCheck" data-id="'+esc(st.id)+'" '+(migChecked[st.id]?'checked':'')+' onchange="migToggle(this)" style="width:22px;height:22px"></td>'+
+   '<td><b>'+esc(st.name)+'</b>'+(st.section?' <span class="muted">('+esc(st.section)+')</span>':'')+'</td><td>'+esc(num(st.roll||'-'))+'</td></tr>';
+  }).join('')+'</table>';
+ }
+ migPreview();
+}
+function migToggle(el){if(!migChecked)migChecked={};migChecked[el.getAttribute('data-id')]=el.checked;migPreview();}
+function migSelectAll(v){
+ migChecked={};migStudents().forEach(function(st){migChecked[st.id]=!!v;});
+ renderMigration();
+}
+function migSelected(){
+ return migStudents().filter(function(st){return migChecked&&migChecked[st.id];});
+}
+function migPreview(){
+ var el=document.getElementById('migPreview');if(!el)return;
+ var from=document.getElementById('migFrom').value,to=migToClass(),n=migSelected().length;
+ el.textContent=(from&&to&&n)?t('migPreviewText',{n:num(n),from:from,to:to}):t('migPreviewEmpty');
+}
+async function doMigration(){
+ var from=document.getElementById('migFrom').value,to=migToClass();
+ var list=migSelected();
+ if(!from||!to){alert(t('migChooseBoth'));return;}
+ if(from===to){alert(t('migSameClass'));return;}
+ if(!list.length){alert(t('migNoneSelected'));return;}
+ var autoRoll=document.getElementById('migAutoRoll').checked;
+ if(!confirm(t('migConfirm1',{n:num(list.length),from:from,to:to})))return;
+ if(!confirm(t('migConfirm2',{n:num(list.length),to:to})))return;
+ var ok=0,fail=0;
+ try{
+  await withBusy(t('migWorking'),async function(){
+   for(var i=0;i<list.length;i++){
+    var st=list[i],body={class_name:to};
+    if(autoRoll)body.roll=String(i+1);
+    try{
+     await sbApi('students?id=eq.'+encodeURIComponent(st.id),{method:'PATCH',body:body,prefer:'return=minimal'});
+     ok++;
+    }catch(e){fail++;}
+   }
+   migChecked=null;migFromVal='';
+   await refreshData();
+  });
+  alert(t('migDone',{ok:num(ok),fail:num(fail),to:to}));
+ }catch(e){}
+}
+/* ---- notices & events ---- */
+function noticesList(){return (DB.notices||[]).slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));});}
+function eventsList(){return (DB.events||[]).slice().sort(function(a,b){return String(a.date||'').localeCompare(String(b.date||''));});}
+function upcomingEvents(){var td=today();return eventsList().filter(function(e){return !e.date||e.date>=td;});}
+function noticeItemHtml(n){
+ return '<div class="neItem"><b>'+esc(n.title||'')+'</b>'+(n.date?' <span class="muted">'+esc(fmtDocDate(n.date))+'</span>':'')+
+ (n.body?'<div>'+esc(n.body)+'</div>':'')+'</div>';
+}
+function eventItemHtml(e){
+ var when=[e.date?fmtDocDate(e.date):'',e.time?num(e.time):'',e.place||''].filter(Boolean).join(' • ');
+ return '<div class="neItem"><b>'+esc(e.title||'')+'</b>'+(when?'<div class="muted">'+esc(when)+'</div>':'')+
+ (e.description?'<div>'+esc(e.description)+'</div>':'')+'</div>';
+}
+function renderDashNoticeEvents(){
+ var nb=document.getElementById('dashNotices'),eb=document.getElementById('dashEvents');
+ var ns=noticesList(),evs=upcomingEvents();
+ if(nb)nb.innerHTML=ns.length?ns.slice(0,5).map(noticeItemHtml).join(''):'<p class="muted">'+esc(noticeText()||t('noticeDefault'))+'</p>';
+ if(eb)eb.innerHTML=evs.length?evs.slice(0,5).map(eventItemHtml).join(''):'<p class="muted">'+esc(t('noEvents'))+'</p>';
+ var d5n=document.getElementById('d5Notice');
+ if(d5n)d5n.innerHTML=ns.length?ns.slice(0,5).map(noticeItemHtml).join(''):esc(noticeText()||t('noticeDefault'));
+ var d5e=document.getElementById('d5Events');
+ if(d5e)d5e.innerHTML=evs.length?evs.slice(0,5).map(eventItemHtml).join(''):'<p class="muted">'+esc(t('noEvents'))+'</p>';
+}
+function renderNoticeEventAdmin(){
+ var nb=document.getElementById('noticeAdminList'),eb=document.getElementById('eventAdminList');
+ if(nb){
+  var ns=noticesList();
+  nb.innerHTML=(DB.noticesMissing?'<p class="muted">'+esc(t('neNeedsSql'))+'</p>':'')+
+   (ns.length?ns.map(function(n){
+    return '<div class="neItem"><b>'+esc(n.title||'')+'</b> <span class="muted">'+esc(n.date?fmtDocDate(n.date):'')+'</span>'+
+    (n.body?'<div>'+esc(n.body)+'</div>':'')+
+    '<div class="btnrow" style="margin-top:6px"><button class="small sec" onclick="editNotice(\''+n.id+'\')">'+esc(t('edit'))+'</button>'+
+    '<button class="small danger" onclick="deleteNotice(\''+n.id+'\')">'+esc(t('delete'))+'</button></div></div>';
+   }).join(''):'<p class="muted">'+esc(t('noNotices'))+'</p>');
+ }
+ if(eb){
+  var evs=eventsList();
+  eb.innerHTML=(DB.eventsMissing?'<p class="muted">'+esc(t('neNeedsSql'))+'</p>':'')+
+   (evs.length?evs.map(function(e){
+    return '<div class="neItem"><b>'+esc(e.title||'')+'</b> <span class="muted">'+esc([e.date?fmtDocDate(e.date):'',e.time||'',e.place||''].filter(Boolean).join(' • '))+'</span>'+
+    (e.description?'<div>'+esc(e.description)+'</div>':'')+
+    '<div class="btnrow" style="margin-top:6px"><button class="small sec" onclick="editEvent(\''+e.id+'\')">'+esc(t('edit'))+'</button>'+
+    '<button class="small danger" onclick="deleteEvent(\''+e.id+'\')">'+esc(t('delete'))+'</button></div></div>';
+   }).join(''):'<p class="muted">'+esc(t('noEvents'))+'</p>');
+ }
+ var nd=document.getElementById('nDate');if(nd&&!nd.value)nd.value=today();
+ var ed=document.getElementById('eDate');if(ed&&!ed.value)ed.value=today();
+}
+function clearNoticeForm(){
+ ['nId','nTitle','nBody'].forEach(function(id){document.getElementById(id).value='';});
+ document.getElementById('nDate').value=today();
+}
+function editNotice(id){
+ var n=(DB.notices||[]).find(function(x){return x.id===id;});if(!n)return;
+ document.getElementById('nId').value=n.id;
+ document.getElementById('nTitle').value=n.title||'';
+ document.getElementById('nDate').value=n.date||today();
+ document.getElementById('nBody').value=n.body||'';
+ document.getElementById('nTitle').focus();
+}
+async function saveNoticeItem(){
+ var title=document.getElementById('nTitle').value.trim();
+ if(!title){alert(t('noticeTitleRequired'));return;}
+ var row={title:title,body:document.getElementById('nBody').value.trim(),date:document.getElementById('nDate').value||today()};
+ var id=document.getElementById('nId').value;
+ try{
+  await withBusy(t('savingSettings'),async function(){
+   if(id)await sbApi('notices?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:row,prefer:'return=minimal'});
+   else await sbApi('notices',{method:'POST',body:row,prefer:'return=minimal'});
+   clearNoticeForm();await refreshData();
+  });
+  alert(t('noticeSaved'));
+ }catch(e){if(DB.noticesMissing)alert(t('neNeedsSql'));}
+}
+async function deleteNotice(id){
+ if(!confirm(t('neDeleteConfirm')))return;
+ try{await withBusy(t('deleting'),async function(){
+  await sbApi('notices?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await refreshData();
+ });}catch(e){}
+}
+function clearEventForm(){
+ ['eId','eTitle','eTime','ePlace','eDesc'].forEach(function(id){document.getElementById(id).value='';});
+ document.getElementById('eDate').value=today();
+}
+function editEvent(id){
+ var e=(DB.events||[]).find(function(x){return x.id===id;});if(!e)return;
+ document.getElementById('eId').value=e.id;
+ document.getElementById('eTitle').value=e.title||'';
+ document.getElementById('eDate').value=e.date||today();
+ document.getElementById('eTime').value=e.time||'';
+ document.getElementById('ePlace').value=e.place||'';
+ document.getElementById('eDesc').value=e.description||'';
+ document.getElementById('eTitle').focus();
+}
+async function saveEventItem(){
+ var title=document.getElementById('eTitle').value.trim();
+ if(!title){alert(t('eventTitleRequired'));return;}
+ var row={title:title,date:document.getElementById('eDate').value||today(),
+  time:document.getElementById('eTime').value.trim(),place:document.getElementById('ePlace').value.trim(),
+  description:document.getElementById('eDesc').value.trim()};
+ var id=document.getElementById('eId').value;
+ try{
+  await withBusy(t('savingSettings'),async function(){
+   if(id)await sbApi('events?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:row,prefer:'return=minimal'});
+   else await sbApi('events',{method:'POST',body:row,prefer:'return=minimal'});
+   clearEventForm();await refreshData();
+  });
+  alert(t('eventSaved'));
+ }catch(e){if(DB.eventsMissing)alert(t('neNeedsSql'));}
+}
+async function deleteEvent(id){
+ if(!confirm(t('neDeleteConfirm')))return;
+ try{await withBusy(t('deleting'),async function(){
+  await sbApi('events?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await refreshData();
+ });}catch(e){}
+}
+/* ---- testimonial / transfer / admission documents ---- */
+function fillTemplate(text,st,extra){
+ var map={'{name}':st?st.name:'','{class}':st?st.cls:'','{section}':st?(st.section||''):'',
+  '{roll}':st?(st.roll||''):'','{guardian}':st?(st.guardian||''):'',
+  '{school}':schoolDisplayName('school'),'{date}':fmtDocDate(today())};
+ if(extra)Object.keys(extra).forEach(function(k){map[k]=extra[k];});
+ var out=String(text||'');
+ Object.keys(map).forEach(function(k){out=out.split(k).join(map[k]==null?'':map[k]);});
+ return out;
+}
+function certInfoPairs(st){
+ return [[t('studentNamePlain'),st.name],[t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('guardian'),st.guardian||'-']];
+}
+function testimonialData(){
+ var st=byId(document.getElementById('tsStudent').value);if(!st)return null;
+ var date=document.getElementById('tsDate').value||today();
+ var conduct=document.getElementById('tsConduct').value.trim()||t('conductGood');
+ var custom=document.getElementById('tsText').value.trim();
+ var text=custom?fillTemplate(custom,st,{'{conduct}':conduct,'{date}':fmtDocDate(date)})
+  :t('testimonialBody',{name:st.name,cls:num(st.cls),roll:num(st.roll||'-'),guardian:st.guardian||'-',school:schoolDisplayName('school'),conduct:conduct});
+ return {st:st,date:date,conduct:conduct,text:text};
+}
+function testimonialHtml(d){
+ var design=docDesign('testimonial');
+ var body=docInfoHtml(certInfoPairs(d.st).concat([[t('dateWord'),fmtDocDate(d.date)],[t('conduct'),d.conduct]]));
+ body+='<p style="margin-top:22px;font-size:18px;line-height:1.9;text-align:justify">'+esc(d.text)+'</p>';
+ body+='<p style="margin-top:14px;font-size:16px;line-height:1.8">'+esc(t('testimonialWish'))+'</p>';
+ body+=docSignHtml(design,[{label:t('classTeacherSign')},{label:t('headSign'),sign:true}]);
+ return docSheetHtml('testimonial',t('testimonial'),'',body,900);
+}
+function transferData(){
+ var st=byId(document.getElementById('trStudent').value);if(!st)return null;
+ var leave=document.getElementById('trLeaveDate').value||today();
+ var reason=document.getElementById('trReason').value.trim();
+ var dues=document.getElementById('trDues').value;
+ var conduct=document.getElementById('trConduct').value.trim()||t('conductGood');
+ var adm=document.getElementById('trAdmissionDate').value;
+ var custom=document.getElementById('trText').value.trim();
+ var text=custom?fillTemplate(custom,st,{'{conduct}':conduct,'{date}':fmtDocDate(leave),'{reason}':reason})
+  :t('transferBody',{name:st.name,cls:num(st.cls),roll:num(st.roll||'-'),guardian:st.guardian||'-',school:schoolDisplayName('school'),date:fmtDocDate(leave)});
+ return {st:st,leave:leave,reason:reason,dues:dues,conduct:conduct,adm:adm,text:text};
+}
+function transferHtml(d){
+ var design=docDesign('transfer');
+ var body=docInfoHtml(certInfoPairs(d.st).concat([
+  [t('admissionDate'),d.adm?fmtDocDate(d.adm):'-'],[t('leavingDate'),fmtDocDate(d.leave)],
+  [t('leaveReason'),d.reason||'-'],[t('duesCleared'),d.dues==='yes'?t('yesWord'):t('noWord')],
+  [t('conduct'),d.conduct],[t('dateWord'),fmtDocDate(today())]]));
+ body+='<p style="margin-top:22px;font-size:18px;line-height:1.9;text-align:justify">'+esc(d.text)+'</p>';
+ body+=docSignHtml(design,[{label:t('guardianSign')},{label:t('headSign'),sign:true}]);
+ return docSheetHtml('transfer',t('transferCert'),'',body,900);
+}
+function admissionData(){
+ var sid=document.getElementById('admStudent').value;
+ var st=sid?byId(sid):null;
+ return {st:st,cls:document.getElementById('admClass').value.trim()||(st?st.cls:''),
+  session:document.getElementById('admSession').value.trim(),
+  prev:document.getElementById('admPrevSchool').value.trim()};
+}
+function admissionFields(d){
+ var st=d.st;
+ var gender=st?(st.gender==='boy'?t('boy'):st.gender==='girl'?t('girl'):st.gender||''):'' ;
+ return [
+  [t('studentNamePlain'),st?st.name:''],[t('dob'),st&&st.dob?fmtDocDate(st.dob):''],
+  [t('gender'),gender],[t('classSought'),d.cls?num(d.cls):''],
+  [t('guardianName'),st?st.guardian:''],[t('mobile'),st?st.mobile:''],
+  [t('address'),st?st.address:''],[t('prevSchool'),d.prev],
+  [t('session'),d.session?num(d.session):''],[t('dateWord'),fmtDocDate(today())]];
+}
+function admissionHtml(d){
+ var design=docDesign('admission'),st=d.st;
+ var photo=st&&st.photo?'<img src="'+esc(st.photo)+'" alt="" style="width:104px;height:122px;object-fit:cover;border:2px solid '+design.primary+';border-radius:10px">':
+  '<div style="width:104px;height:122px;border:2px dashed '+design.primary+';border-radius:10px;display:flex;align-items:center;justify-content:center;color:'+design.primary+';font-weight:700;font-size:15px;text-align:center">'+esc(t('photoWord'))+'</div>';
+ var rows=admissionFields(d).map(function(p){
+  return '<div style="display:flex;gap:10px;align-items:flex-end;margin-top:17px;font-size:16px"><b style="flex:none;min-width:190px">'+esc(p[0])+':</b>'+
+  '<span style="flex:1;border-bottom:1.5px dotted #777;min-height:24px;padding:0 6px">'+esc(p[1]||'')+'</span></div>';
+ }).join('');
+ var body='<div style="display:flex;gap:18px;align-items:flex-start"><div style="flex:1">'+rows+'</div>'+photo+'</div>';
+ body+='<div style="margin-top:26px;border:2px solid '+design.primary+';border-radius:12px;padding:14px;background:'+design.soft+'">'+
+  '<b style="color:'+design.dark+'">'+esc(t('officeUse'))+'</b>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin-top:10px;font-size:15px">'+
+  '<div>'+esc(t('admissionNo'))+': ________________</div><div>'+esc(t('roll'))+': ________________</div>'+
+  '<div>'+esc(t('section'))+': ________________</div><div>'+esc(t('monthlyFeePlain'))+': ________________</div></div></div>';
+ body+=docSignHtml(design,[{label:t('guardianSign')},{label:t('headSign'),sign:true}]);
+ return docSheetHtml('admission',t('admissionForm'),'',body,980);
+}
+async function certCanvas(type,d){
+ var design=docDesign(type),logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var title=type==='testimonial'?t('testimonial'):t('transferCert');
+ var y=drawDocHeader(x,design,logo,W,title,'');
+ var pairs=certInfoPairs(d.st);
+ if(type==='testimonial')pairs=pairs.concat([[t('dateWord'),fmtDocDate(d.date)],[t('conduct'),d.conduct]]);
+ else pairs=pairs.concat([[t('admissionDate'),d.adm?fmtDocDate(d.adm):'-'],[t('leavingDate'),fmtDocDate(d.leave)],
+  [t('leaveReason'),d.reason||'-'],[t('duesCleared'),d.dues==='yes'?t('yesWord'):t('noWord')],
+  [t('conduct'),d.conduct],[t('dateWord'),fmtDocDate(today())]]);
+ y=drawDocInfo(x,design,pairs,W,y);
+ x.textAlign='left';x.fillStyle='#1c2b21';x.font=docFont(design,400,34);
+ var lines=wrapLines(x,d.text,W-160,14);
+ lines.forEach(function(l,i){x.fillText(l,80,y+56+i*56);});
+ y=y+56+lines.length*56;
+ if(type==='testimonial'){
+  x.font=docFont(design,400,32);
+  wrapLines(x,t('testimonialWish'),W-160,4).forEach(function(l,i){x.fillText(l,80,y+30+i*50);});
+ }
+ drawDocSigns(x,design,type==='testimonial'?
+  [{label:t('classTeacherSign')},{label:t('headSign'),sign:true}]:
+  [{label:t('guardianSign')},{label:t('headSign'),sign:true}],W,H-170,sig);
+ finishDocFrame(x,design,W,H);
+ return o.c;
+}
+async function admissionCanvas(d){
+ var design=docDesign('admission'),logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var photo=d.st&&d.st.photo?await loadImg(d.st.photo):null;
+ var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,design,logo,W,t('admissionForm'),'');
+ drawPhotoBox(x,photo,d.st?d.st.name:'',W-64-190,y-30,190,222);
+ var fields=admissionFields(d);
+ x.textAlign='left';
+ fields.forEach(function(p,i){
+  var fy=y+40+i*76;
+  x.font=docFont(design,700,30);x.fillStyle='#33463a';
+  x.fillText(p[0]+':',64,fy);
+  var lw=Math.max(330,x.measureText(p[0]+':').width+20);
+  var endX=i<3?W-300:W-64;
+  x.font=docFont(design,400,30);x.fillStyle='#1c2b21';
+  if(p[1])x.fillText(wrapLines(x,String(p[1]),endX-64-lw-10,1)[0],64+lw,fy-6);
+  x.strokeStyle='#777';x.lineWidth=2;x.setLineDash([4,5]);
+  x.beginPath();x.moveTo(64+lw,fy+8);x.lineTo(endX,fy+8);x.stroke();x.setLineDash([]);
+ });
+ var oy=y+40+fields.length*76+30;
+ x.fillStyle=design.soft;rr(x,64,oy,W-128,220,18);x.fill();
+ x.strokeStyle=design.primary;x.lineWidth=3;rr(x,64,oy,W-128,220,18);x.stroke();
+ x.fillStyle=design.dark;x.font=docFont(design,700,32);x.textAlign='left';
+ x.fillText(t('officeUse'),92,oy+52);
+ x.font=docFont(design,400,29);x.fillStyle='#1c2b21';
+ x.fillText(t('admissionNo')+': ________________',92,oy+118);
+ x.fillText(t('roll')+': ________________',W/2+20,oy+118);
+ x.fillText(t('section')+': ________________',92,oy+178);
+ x.fillText(t('monthlyFeePlain')+': ________________',W/2+20,oy+178);
+ drawDocSigns(x,design,[{label:t('guardianSign')},{label:t('headSign'),sign:true}],W,H-170,sig);
+ finishDocFrame(x,design,W,H);
+ return o.c;
+}
+
+/* ---- teacher management ---- */
+var teacherFormPhoto='';
+function sortedTeachers(list){
+ return (list||DB.teachers||[]).slice().sort(function(a,b){
+  return String(a.status||'active').localeCompare(String(b.status||'active'))||String(a.name||'').localeCompare(String(b.name||''));
+ });
+}
+function teacherById(id){return (DB.teachers||[]).find(function(x){return x.id===id;});}
+function renderTeachers(){
+ var box=document.getElementById('teacherList');if(!box)return;
+ var q=(document.getElementById('teacherSearch').value||'').toLowerCase();
+ var list=sortedTeachers().filter(function(tc){
+  return !q||(tc.name+' '+tc.designation+' '+tc.subject+' '+tc.mobile).toLowerCase().indexOf(q)>=0;
+ });
+ var cnt=document.getElementById('teacherCount');
+ if(cnt)cnt.textContent=t('teacherCountText',{n:num((DB.teachers||[]).length),
+  a:num((DB.teachers||[]).filter(function(x){return x.status!=='inactive';}).length)});
+ if(DB.teachersMissing){
+  box.innerHTML='<div class="empty">'+esc(t('teachersNeedsSql'))+'</div>';
+ }else if(!list.length){
+  box.innerHTML='<div class="empty">'+esc(t('noTeachers'))+'</div>';
+ }else{
+  box.innerHTML='<table><tr><th>'+esc(t('name'))+'</th><th>'+esc(t('designation'))+'</th><th>'+esc(t('mobile'))+'</th><th></th></tr>'+list.map(function(tc){
+   var thumb=tc.photo?'<img class="thumb" src="'+esc(tc.photo)+'" alt="">':'<div class="thumbPh">'+esc(initialOf(tc.name))+'</div>';
+   return '<tr><td><div class="studentCell">'+thumb+'<div><b>'+esc(tc.name)+'</b><br><span class="muted">'+esc(tc.subject||'')+
+   (tc.classTeacherOf?' • '+esc(t('classTeacherOf'))+': '+esc(tc.classTeacherOf):'')+'</span></div></div></td>'+
+   '<td>'+esc(tc.designation||'-')+'<br><span class="badge">'+esc(tc.status==='inactive'?t('inactive'):t('active'))+'</span></td>'+
+   '<td>'+esc(tc.mobile||'-')+(tc.email?'<br><span class="muted">'+esc(tc.email)+'</span>':'')+'</td>'+
+   '<td class="actbtns"><button class="small sec" onclick="editTeacher(\''+tc.id+'\')">'+esc(t('edit'))+'</button> '+
+   '<button class="small sec" onclick="printTeacherId(\''+tc.id+'\')">'+esc(t('idPrint'))+'</button> '+
+   '<button class="small" onclick="downloadTeacherIdPdf(\''+tc.id+'\')">'+esc(t('idPdf'))+'</button> '+
+   '<button class="small danger" onclick="deleteTeacher(\''+tc.id+'\')">'+esc(t('delete'))+'</button></td></tr>';
+  }).join('')+'</table>';
+ }
+ var ds=document.getElementById('designSel-teacherId');
+ if(ds)ds.innerHTML=designSelectorHtml('teacherId');
+ renderTeacherAtt();
+}
+function renderTeacherFormPhoto(){
+ var name=document.getElementById('tfName').value;
+ document.getElementById('tfPhotoPreview').innerHTML=teacherFormPhoto?
+  '<img class="photoPreview" src="'+esc(teacherFormPhoto)+'" alt="">':
+  '<div class="photoPreviewPh">'+esc(initialOf(name))+'</div>';
+ document.getElementById('tfPhotoRemove').style.display=teacherFormPhoto?'':'none';
+}
+function openTeacherForm(){
+ document.getElementById('teacherFormCard').style.display='block';
+ document.getElementById('teacherFormTitle').textContent=t('newTeacher');
+ ['tfId','tfName','tfDesignation','tfSubject','tfClassOf','tfMobile','tfEmail','tfAddress','tfJoining','tfSalary'].forEach(function(id){document.getElementById(id).value='';});
+ document.getElementById('tfStatus').value='active';
+ teacherFormPhoto='';renderTeacherFormPhoto();
+ document.getElementById('tfName').focus();
+}
+function closeTeacherForm(){document.getElementById('teacherFormCard').style.display='none';}
+function editTeacher(id){
+ var tc=teacherById(id);if(!tc)return;
+ openTeacherForm();
+ document.getElementById('teacherFormTitle').textContent=t('editTeacher');
+ document.getElementById('tfId').value=tc.id;
+ document.getElementById('tfName').value=tc.name||'';
+ document.getElementById('tfDesignation').value=tc.designation||'';
+ document.getElementById('tfSubject').value=tc.subject||'';
+ document.getElementById('tfClassOf').value=tc.classTeacherOf||'';
+ document.getElementById('tfMobile').value=tc.mobile||'';
+ document.getElementById('tfEmail').value=tc.email||'';
+ document.getElementById('tfAddress').value=tc.address||'';
+ document.getElementById('tfJoining').value=tc.joiningDate||'';
+ document.getElementById('tfSalary').value=tc.salary!=null?tc.salary:'';
+ document.getElementById('tfStatus').value=tc.status||'active';
+ teacherFormPhoto=tc.photo||'';renderTeacherFormPhoto();
+ window.scrollTo(0,0);
+}
+function changeTeacherPhoto(ev){
+ var file=ev.target.files[0];if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var steps=[[512,0.82],[384,0.75],[320,0.7],[256,0.65]],dataUrl='';
+   for(var i=0;i<steps.length;i++){
+    var max=steps[i][0],scale=Math.min(1,max/Math.max(img.width,img.height));
+    var canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    var ctx=canvas.getContext('2d');
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    dataUrl=canvas.toDataURL('image/jpeg',steps[i][1]);
+    if(dataUrl.length<=160000)break;
+   }
+   teacherFormPhoto=dataUrl;renderTeacherFormPhoto();ev.target.value='';
+  };
+  img.onerror=function(){alert(t('photoBadFile'));ev.target.value='';};
+  img.src=reader.result;
+ };
+ reader.onerror=function(){alert(t('photoReadFail'));ev.target.value='';};
+ reader.readAsDataURL(file);
+}
+function removeTeacherPhoto(){teacherFormPhoto='';renderTeacherFormPhoto();}
+function teacherToRow(tc){
+ return {name:tc.name,designation:tc.designation||'',subject:tc.subject||'',
+  class_teacher_of:tc.classTeacherOf||'',mobile:tc.mobile||'',email:tc.email||'',
+  address:tc.address||'',joining_date:tc.joiningDate||null,
+  salary:Number(tc.salary)||0,photo:tc.photo||null,status:tc.status||'active'};
+}
+async function saveTeacher(){
+ var name=document.getElementById('tfName').value.trim();
+ if(!name){alert(t('teacherNameRequired'));return;}
+ var id=document.getElementById('tfId').value;
+ var row=teacherToRow({name:name,
+  designation:document.getElementById('tfDesignation').value.trim(),
+  subject:document.getElementById('tfSubject').value.trim(),
+  classTeacherOf:document.getElementById('tfClassOf').value.trim(),
+  mobile:document.getElementById('tfMobile').value.trim(),
+  email:document.getElementById('tfEmail').value.trim(),
+  address:document.getElementById('tfAddress').value.trim(),
+  joiningDate:document.getElementById('tfJoining').value,
+  salary:Number(document.getElementById('tfSalary').value)||0,
+  status:document.getElementById('tfStatus').value,photo:teacherFormPhoto});
+ try{
+  await withBusy(t('savingTeacher'),async function(){
+   if(id)await sbApi('teachers?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:row,prefer:'return=minimal'});
+   else await sbApi('teachers',{method:'POST',body:row,prefer:'return=minimal'});
+   await refreshData();
+  });
+  closeTeacherForm();
+ }catch(e){if(DB.teachersMissing)alert(t('teachersNeedsSql'));}
+}
+async function deleteTeacher(id){
+ var tc=teacherById(id);if(!tc)return;
+ if(!confirm(t('deleteConfirm',{name:tc.name})))return;
+ try{await withBusy(t('deleting'),async function(){
+  await sbApi('teachers?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await refreshData();
+ });}catch(e){}
+}
+function renderTeacherAtt(){
+ var el=document.getElementById('teacherAttList');if(!el)return;
+ var dateEl=document.getElementById('tAttDate');
+ if(dateEl&&!dateEl.value)dateEl.value=today();
+ var date=dateEl?dateEl.value:today();
+ var day=(DB.teacherAttendance||{})[date]||{};
+ var list=sortedTeachers().filter(function(tc){return tc.status!=='inactive';});
+ var sum=document.getElementById('teacherAttSummary');
+ if(DB.teachersMissing){el.innerHTML='<p class="muted">'+esc(t('teachersNeedsSql'))+'</p>';if(sum)sum.textContent='';return;}
+ if(!list.length){el.innerHTML='<div class="empty">'+esc(t('noTeachers'))+'</div>';if(sum)sum.textContent='';return;}
+ var p=list.filter(function(tc){return day[tc.id]==='P';}).length;
+ var a=list.filter(function(tc){return day[tc.id]==='A';}).length;
+ if(sum)sum.textContent=num(date)+' — '+t('present')+': '+num(p)+', '+t('absent')+': '+num(a)+', '+t('remaining')+': '+num(list.length-p-a);
+ el.innerHTML='<table><tr><th>'+esc(t('teacherWord'))+'</th><th>'+esc(t('attendanceWord'))+'</th></tr>'+list.map(function(tc){
+  var v=day[tc.id];
+  return '<tr><td><b>'+esc(tc.name)+'</b><br><span class="muted">'+esc(tc.designation||'')+'</span></td>'+
+  '<td style="white-space:nowrap"><button class="small attbtn '+(v==='P'?'p':'off')+'" onclick="setTeacherAtt(\''+tc.id+'\',\'P\')">'+esc(t('present'))+'</button> '+
+  '<button class="small attbtn '+(v==='A'?'a':'off')+'" onclick="setTeacherAtt(\''+tc.id+'\',\'A\')">'+esc(t('absent'))+'</button></td></tr>';
+ }).join('')+'</table>';
+}
+async function setTeacherAtt(id,v){
+ var date=document.getElementById('tAttDate').value||today();
+ if(!DB.teacherAttendance)DB.teacherAttendance={};
+ if(!DB.teacherAttendance[date])DB.teacherAttendance[date]={};
+ DB.teacherAttendance[date][id]=v;renderTeacherAtt();
+ try{
+  await sbApi('teacher_attendance?on_conflict=teacher_id,date',
+   {method:'POST',body:[{teacher_id:id,date:date,present:v==='P'}],
+    prefer:'resolution=merge-duplicates,return=minimal'});
+ }catch(e){alert(DB.teachersMissing?t('teachersNeedsSql'):e.message);queueRefresh();}
+}
+function teacherIdHtml(tc){
+ var d=docDesign('teacherId');
+ var photo=tc.photo?'<img src="'+esc(tc.photo)+'" alt="" style="width:130px;height:150px;object-fit:cover;border:3px solid '+d.primary+';border-radius:14px">':
+  '<div style="width:130px;height:150px;border:3px dashed '+d.primary+';border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;color:'+d.primary+';background:'+d.soft+'">'+esc(initialOf(tc.name))+'</div>';
+ var body='<div style="text-align:center">'+photo+
+  '<div style="font-size:27px;font-weight:800;color:'+d.dark+';margin-top:12px">'+esc(tc.name)+'</div>'+
+  '<div style="display:inline-block;background:'+d.primary+';color:#fff;border-radius:18px;padding:4px 20px;font-weight:700;margin-top:6px">'+esc(tc.designation||t('teacherWord'))+'</div></div>';
+ body+='<div style="margin-top:18px">'+docInfoHtml([
+  [t('subject'),tc.subject||'-'],[t('classTeacherOf'),tc.classTeacherOf||'-'],
+  [t('mobile'),tc.mobile||'-'],[t('joiningDate'),tc.joiningDate?fmtDocDate(tc.joiningDate):'-']])+'</div>';
+ body+=docSignHtml(d,[{label:t('teacherSign')},{label:t('headSign'),sign:true}]);
+ return docSheetHtml('teacherId',t('teacherIdCard'),'',body,900);
+}
+function printTeacherId(id){
+ var tc=teacherById(id);if(!tc)return;
+ doPrint(teacherIdHtml(tc));
+}
+async function teacherIdCanvas(tc){
+ var d=docDesign('teacherId'),logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var photo=tc.photo?await loadImg(tc.photo):null;
+ var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,d,logo,W,t('teacherIdCard'),'');
+ drawPhotoBox(x,photo,tc.name,W/2-150,y+10,300,350);
+ y+=400;
+ x.textAlign='center';x.fillStyle=d.dark;x.font=docFont(d,800,54);
+ x.fillText(wrapLines(x,tc.name,W-200,1)[0],W/2,y+60);
+ var des=tc.designation||t('teacherWord');
+ x.font=docFont(d,700,36);
+ var pw=Math.min(W-300,x.measureText(des).width+110);
+ x.fillStyle=d.primary;rr(x,(W-pw)/2,y+92,pw,64,32);x.fill();
+ x.fillStyle='#fff';x.fillText(des,W/2,y+136);
+ y+=210;
+ y=drawDocInfo(x,d,[[t('subject'),tc.subject||'-'],[t('classTeacherOf'),tc.classTeacherOf||'-'],
+  [t('mobile'),tc.mobile||'-'],[t('joiningDate'),tc.joiningDate?fmtDocDate(tc.joiningDate):'-']],W,y);
+ drawDocSigns(x,d,[{label:t('teacherSign')},{label:t('headSign'),sign:true}],W,H-170,sig);
+ finishDocFrame(x,d,W,H);
+ return o.c;
+}
+async function downloadTeacherIdPdf(id){
+ var tc=teacherById(id);if(!tc)return;
+ try{
+  var c=await teacherIdCanvas(tc);
+  canvasesToPdf([{canvas:c,pageW:595,pageH:842}],'teacher-id-'+rollSlug({roll:tc.name})+'.pdf');
+ }catch(e){alert(t('pdfFail'));}
+}
+
+
+/* ---- Google Drive auto save (Apps Script web app) ---- */
+var DRIVE_KEY='schoolDriveSaveV1';
+function driveSettings(){
+ try{return JSON.parse(localStorage.getItem(DRIVE_KEY)||'{}');}catch(e){return {};}
+}
+function renderDriveSettings(){
+ var cfg=driveSettings();
+ var u=document.getElementById('driveUrl'),tk=document.getElementById('driveToken'),en=document.getElementById('driveEnabled');
+ if(u&&document.activeElement!==u)u.value=cfg.url||'';
+ if(tk&&document.activeElement!==tk)tk.value=cfg.token||'';
+ if(en)en.checked=!!cfg.enabled;
+}
+function saveDriveSettings(){
+ var cfg={url:document.getElementById('driveUrl').value.trim(),
+  token:document.getElementById('driveToken').value.trim(),
+  enabled:document.getElementById('driveEnabled').checked};
+ try{localStorage.setItem(DRIVE_KEY,JSON.stringify(cfg));}catch(e){}
+ alert(t('driveSaved'));
+}
+var driveToastTimer=null;
+function showDriveToast(msg){
+ var el=document.getElementById('driveToast');if(!el)return;
+ el.textContent=msg;el.style.display='block';
+ if(driveToastTimer)clearTimeout(driveToastTimer);
+ driveToastTimer=setTimeout(function(){el.style.display='none';},3500);
+}
+async function drivePost(payload){
+ var cfg=driveSettings();
+ if(!cfg.url||!cfg.token)throw new Error(t('driveNeedSetup'));
+ payload.token=cfg.token;
+ var res=await fetch(cfg.url,{method:'POST',
+  headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify(payload)});
+ var data=null;
+ try{data=await res.json();}catch(e){}
+ if(!res.ok||!data||!data.ok)throw new Error(t('driveFail'));
+ return data;
+}
+async function uploadToDrive(name,b64,mime,force){
+ var cfg=driveSettings();
+ if(!force&&!cfg.enabled)return;
+ if(!cfg.url||!cfg.token){if(force)alert(t('driveNeedSetup'));return;}
+ showDriveToast(t('driveUploading'));
+ try{
+  await drivePost({filename:name,mimeType:mime||'application/octet-stream',base64:b64});
+  showDriveToast(t('driveOk'));
+ }catch(e){showDriveToast(t('driveFail'));}
+}
+async function testDrive(){
+ saveDriveSettingsSilent();
+ try{
+  await drivePost({action:'test'});
+  alert(t('driveTestOk'));
+ }catch(e){alert(e.message||t('driveFail'));}
+}
+function saveDriveSettingsSilent(){
+ var u=document.getElementById('driveUrl'),tk=document.getElementById('driveToken'),en=document.getElementById('driveEnabled');
+ if(!u||!tk)return;
+ var cfg={url:u.value.trim(),token:tk.value.trim(),enabled:en?en.checked:false};
+ try{localStorage.setItem(DRIVE_KEY,JSON.stringify(cfg));}catch(e){}
+}
+function backupJsonString(){
+ var out=JSON.parse(JSON.stringify(DB));
+ out.settings=out.settings||{};
+ out.settings.facebookUrl=facebookUrl();
+ out.settings.facebook_url=out.settings.facebookUrl;
+ out.settings.whatsapp_number=out.settings.whatsapp||'';
+ return JSON.stringify(out,null,2);
+}
+async function sendBackupToDrive(){
+ saveDriveSettingsSilent();
+ var content=backupJsonString();
+ var b64=btoa(unescape(encodeURIComponent(content)));
+ await uploadToDrive('student-backup-'+today()+'.json',b64,'application/json',true);
+}
+
 /* DOCUMENTS: fee receipt / admit card / seat plan / marksheet, 4 designs each */
 var DOC_DESIGNS={
  1:{primary:'#0b7a3e',dark:'#075c2e',accent:'#f58220',soft:'#e7f4ec',header:'white',serif:false},
@@ -2238,8 +3127,8 @@ var DOC_DESIGNS={
  4:{primary:'#6d28a8',dark:'#521d80',accent:'#f58220',soft:'#f1eafd',header:'stripe',serif:false}
 };
 var DOC_DESIGN_KEY='schoolDocDesignV1';
-var docDesigns={receipt:1,admit:1,seat:1,marksheet:1};
-try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','marksheet'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});}catch(e){}
+var docDesigns={receipt:1,admit:1,seat:1,marksheet:1,testimonial:1,transfer:1,admission:1,teacherId:1};
+try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','marksheet','testimonial','transfer','admission','teacherId'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});}catch(e){}
 var docTab='receipt';
 function docDesign(type){return DOC_DESIGNS[docDesigns[type]]||DOC_DESIGNS[1];}
 function setDocDesign(type,n){
@@ -2251,7 +3140,7 @@ function setDocDesign(type,n){
 function showDocTab(tab){
  docTab=tab;
  document.querySelectorAll('.docTabBtn').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});
- ['receipt','admit','seat','marksheet'].forEach(function(k){
+ ['receipt','admit','seat','marksheet','testimonial','transfer','admission'].forEach(function(k){
   var el=document.getElementById('doc-'+k);if(el)el.style.display=(k===tab)?'':'none';
  });
  renderDocs();
@@ -2599,7 +3488,7 @@ function currentMarksheet(){
 }
 function renderDocs(){
  if(!document.getElementById('pg-docs'))return;
- ['receipt','admit','seat','marksheet'].forEach(function(k){
+ ['receipt','admit','seat','marksheet','testimonial','transfer','admission'].forEach(function(k){
   var el=document.getElementById('designSel-'+k);
   if(el)el.innerHTML=designSelectorHtml(k);
  });
@@ -2634,6 +3523,15 @@ function renderDocs(){
  setPreview('seatPreview',seat.clsA?seatHtml(pages[0],seat.exam,seat.room,seat.session,seat.cols,seat.rows,1,pages.length):'');
  var ms=currentMarksheet();
  setPreview('msPreview',ms?marksheetHtml(ms.r,ms.exam):'');
+ fillDocSelect('tsStudent',studentOptions(docStudentsOfClass('')));
+ fillDocSelect('trStudent',studentOptions(docStudentsOfClass('')));
+ fillDocSelect('admStudent',[['',t('blankForm')]].concat(studentOptions(docStudentsOfClass(''))));
+ ['tsDate','trLeaveDate'].forEach(function(id){var el=document.getElementById(id);if(el&&!el.value)el.value=today();});
+ var ts=testimonialData();
+ setPreview('tsPreview',ts?testimonialHtml(ts):'');
+ var tr=transferData();
+ setPreview('trPreview',tr?transferHtml(tr):'');
+ setPreview('admPreview',admissionHtml(admissionData()));
 }
 function openReceiptFor(id){
  showPage('docs');showDocTab('receipt');
@@ -2661,6 +3559,14 @@ function printDoc(type){
  }else if(type==='marksheet'){
   var ms=currentMarksheet();if(!ms){alert(t('marksheetNotFound'));return;}
   html=marksheetHtml(ms.r,ms.exam);
+ }else if(type==='testimonial'){
+  var ts=testimonialData();if(!ts){alert(t('chooseStudentFirst'));return;}
+  html=testimonialHtml(ts);
+ }else if(type==='transfer'){
+  var tr=transferData();if(!tr){alert(t('chooseStudentFirst'));return;}
+  html=transferHtml(tr);
+ }else if(type==='admission'){
+  html=admissionHtml(admissionData());
  }
  doPrint(html);
 }
@@ -3073,6 +3979,14 @@ async function downloadDocPdf(type){
    var ms=currentMarksheet();if(!ms){alert(t('marksheetNotFound'));return;}
    var mc=await marksheetCanvas(ms.r,ms.exam);
    canvasesToPdf([{canvas:mc,pageW:595,pageH:842}],'marksheet-'+rollSlug(ms.r.st)+'.pdf');
+  }else if(type==='testimonial'||type==='transfer'){
+   var cd=type==='testimonial'?testimonialData():transferData();
+   if(!cd){alert(t('chooseStudentFirst'));return;}
+   var cc=await certCanvas(type,cd);
+   canvasesToPdf([{canvas:cc,pageW:595,pageH:842}],type+'-'+rollSlug(cd.st)+'.pdf');
+  }else if(type==='admission'){
+   var ac=await admissionCanvas(admissionData());
+   canvasesToPdf([{canvas:ac,pageW:595,pageH:842}],'admission-form.pdf');
   }
  }catch(e){
   alert(t('pdfFail'));
@@ -3081,6 +3995,7 @@ async function downloadDocPdf(type){
 
 /* EXPORT / BACKUP */
 function saveFile(name,content,mime){
+ if(typeof uploadToDrive==='function')uploadToDrive(name,btoa(unescape(encodeURIComponent(content))),mime);
  if(window.Android&&Android.saveFile){
   Android.saveFile(name,btoa(unescape(encodeURIComponent(content))),mime);
   return;
@@ -3100,11 +4015,7 @@ function exportCSV(){
  saveFile('student-list-'+today()+'.csv','\ufeff'+lines.join('\n'),'text/csv');
 }
 function exportBackup(){
- var out=JSON.parse(JSON.stringify(DB));
- out.settings=out.settings||{};
- out.settings.facebookUrl=facebookUrl();
- out.settings.facebook_url=out.settings.facebookUrl;
- saveFile('student-backup-'+today()+'.json',JSON.stringify(out,null,2),'application/json');
+ saveFile('student-backup-'+today()+'.json',backupJsonString(),'application/json');
 }
 
 /* SETTINGS */
@@ -3197,7 +4108,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.11.0';
+var APP_VERSION='2.12.0';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 function cmpVersion(a,b){

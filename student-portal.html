@@ -63,6 +63,9 @@ tr:nth-child(even) td{background:#f0fdf4}
 .fbBtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#1877f2,#0d5fd6);color:#fff!important;text-decoration:none;border-radius:999px;padding:10px 20px 10px 11px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(24,119,242,.45);margin-top:14px}
 .fbBtn .fbIcon{width:30px;height:30px;border-radius:50%;background:#fff;color:#1877f2;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;line-height:1;flex:none;font-family:Arial,sans-serif}
 .fbBtn:active{transform:scale(.98)}
+.waBtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#25d366,#128c7e);color:#fff!important;text-decoration:none;border-radius:999px;padding:10px 20px 10px 11px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(37,211,102,.45);margin-top:14px}
+.waBtn .waIcon{width:30px;height:30px;border-radius:50%;background:#fff;color:#128c7e;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;line-height:1;flex:none}
+.neItem{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fbfdfb;line-height:1.55}
 </style>
 </head>
 <body>
@@ -72,13 +75,15 @@ tr:nth-child(even) td{background:#f0fdf4}
 <div class="slogan" id="hSlogan"></div>
 <div class="school" id="hSchool"></div>
 <div class="contact" id="hContact"></div>
-<a class="fbBtn" id="fbBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer"><span class="fbIcon">f</span><span id="fbLabel">ফেসবুক পেজ</span></a>
+<a class="waBtn" id="waBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span class="waIcon">✆</span><span id="waLabel">WhatsApp</span></a> <a class="fbBtn" id="fbBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer"><span class="fbIcon">f</span><span id="fbLabel">ফেসবুক পেজ</span></a>
 </header>
 <div class="langRow"><div class="langSwitch">
 <button type="button" data-lang="bn" onclick="setLang('bn')">বাংলা</button>
 <button type="button" data-lang="en" onclick="setLang('en')">English</button>
 </div></div>
 
+<div class="card" id="noticeCard" style="display:none"><h2 id="tNotices"></h2><div id="noticeList"></div></div>
+<div class="card" id="eventCard" style="display:none"><h2 id="tEvents"></h2><div id="eventList"></div></div>
 <div class="card" id="loginCard">
 <h2 id="tTitle"></h2>
 <p class="muted" id="tNote"></p>
@@ -135,6 +140,7 @@ tr:nth-child(even) td{background:#f0fdf4}
 <p class="muted" id="examNote" style="margin-top:14px"></p>
 </div>
 </div>
+<p style="text-align:center;font-size:12px;color:#94a3b8;margin-top:18px">Developed by Arif Sarkar</p>
 </div>
 <div id="printArea"></div>
 
@@ -154,7 +160,7 @@ classTeacher:'শ্রেণি শিক্ষকের স্বাক্ষ�
 errGeneric:'তথ্য মিলছে না। মোবাইল নম্বর, শ্রেণি আর রোল ঠিক করে আবার দাও।',
 errNet:'ইন্টারনেট পাওয়া যাচ্ছে না, আবার চেষ্টা করো।',errSetup:'লিংকটা ঠিক নেই। স্কুল অফিস থেকে নতুন লিংক নাও।',
 loading:'খোঁজা হচ্ছে…',examNote:'প্রবেশপত্র ও সিট প্ল্যান পরীক্ষার আগে স্কুল থেকে দেওয়া হবে। এখানে নম্বরপত্র, বেতন রশিদ আর হাজিরা দেখা যাবে।',
-schoolDefault:'শিক্ষার্থী পোর্টাল',taka:'টাকা মাত্র',facebookPage:'ফেসবুক পেজ'},
+schoolDefault:'শিক্ষার্থী পোর্টাল',taka:'টাকা মাত্র',facebookPage:'ফেসবুক পেজ',whatsapp:'WhatsApp',notices:'নোটিশ বোর্ড',events:'আসন্ন অনুষ্ঠান',noNotices:'এখনো কোনো নোটিশ নেই।',noEvents:'আসন্ন কোনো অনুষ্ঠান নেই।'},
 en:{title:'View student information',note:'Enter the guardian mobile number, class and roll to see the marksheet, fee receipt and attendance. No password needed. If one mobile number has several students, class and roll tell them apart.',
 mobile:'Guardian mobile number',cls:'Class (as written in school records)',roll:'Roll',view:'View information',
 setupSummary:'Tap here if the link does not work',setupNote:'Use the link given by the school. If you lost it, ask the school office for a new one.',
@@ -167,7 +173,7 @@ classTeacher:'Class Teacher',receiver:'Received by',date:'Date',amountWords:'In 
 errGeneric:'Information does not match. Check the mobile number, class and roll, then try again.',
 errNet:'No internet connection. Please try again.',errSetup:'This link is not valid. Please get a new link from the school office.',
 loading:'Searching…',examNote:'Admit card and seat plan will be given by the school before the exam. Here you can see the marksheet, fee receipt and attendance.',
-schoolDefault:'Student Portal',taka:'taka only',facebookPage:'Facebook Page'}};
+schoolDefault:'Student Portal',taka:'taka only',facebookPage:'Facebook Page',whatsapp:'WhatsApp',notices:'Notice Board',events:'Upcoming Events',noNotices:'No notices yet.',noEvents:'No upcoming events.'}};
 var LANG='bn';try{var _l=localStorage.getItem('portalLang');if(_l==='en'||_l==='bn')LANG=_l;}catch(e){}
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.bn[k]||k;}
 var BN_DIGITS='০১২৩৪৫৬৭৮৯';
@@ -175,7 +181,48 @@ function num(n){return LANG==='bn'?String(n).replace(/[0-9]/g,function(c){return
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var CFG=null,DATA=null;
 var DEFAULT_FACEBOOK_URL='https://www.facebook.com/profile.php?id=100057608522432';
-function facebookUrl(){var u=String((DATA&&DATA.school&&DATA.school.facebook_url)||'').trim();return /^https?:\/\//i.test(u)?u:DEFAULT_FACEBOOK_URL;}
+function facebookUrl(){var u=String((DATA&&DATA.school&&DATA.school.facebook_url)||(PUBLIC&&PUBLIC.school&&PUBLIC.school.facebook_url)||'').trim();return /^https?:\/\//i.test(u)?u:DEFAULT_FACEBOOK_URL;}
+var PUBLIC=null;
+function whatsappLink(){
+ var raw=String((DATA&&DATA.school&&DATA.school.whatsapp_number)||(PUBLIC&&PUBLIC.school&&PUBLIC.school.whatsapp_number)||'').trim();
+ var d=raw.replace(/\D/g,'');if(!d)return '';
+ if(d.indexOf('880')!==0&&d.charAt(0)==='0')d='880'+d.slice(1);
+ return 'https://wa.me/'+d;
+}
+function fmtDate(ds){
+ if(!ds)return '';
+ var p=String(ds).split('-');if(p.length!==3)return num(ds);
+ var months=LANG==='bn'?['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+ return num(Number(p[2]))+' '+months[Number(p[1])-1]+' '+num(p[0]);
+}
+function renderPublic(){
+ var ns=(PUBLIC&&PUBLIC.notices)||(DATA&&DATA.notices)||[];
+ var evs=(PUBLIC&&PUBLIC.events)||(DATA&&DATA.events)||[];
+ var nc=document.getElementById('noticeCard'),ec=document.getElementById('eventCard');
+ if(nc){nc.style.display='block';
+  document.getElementById('tNotices').textContent=t('notices');
+  document.getElementById('noticeList').innerHTML=ns.length?ns.slice(0,5).map(function(n){
+   return '<div class="neItem"><b>'+esc(n.title||'')+'</b>'+(n.date?' <span class="muted">'+esc(fmtDate(n.date))+'</span>':'')+(n.body?'<div>'+esc(n.body)+'</div>':'')+'</div>';
+  }).join(''):'<p class="muted">'+esc(t('noNotices'))+'</p>';}
+ if(ec){ec.style.display='block';
+  document.getElementById('tEvents').textContent=t('events');
+  document.getElementById('eventList').innerHTML=evs.length?evs.slice(0,5).map(function(e){
+   var when=[e.date?fmtDate(e.date):'',e.time?num(e.time):'',e.place||''].filter(Boolean).join(' • ');
+   return '<div class="neItem"><b>'+esc(e.title||'')+'</b>'+(when?'<div class="muted">'+esc(when)+'</div>':'')+(e.description?'<div>'+esc(e.description)+'</div>':'')+'</div>';
+  }).join(''):'<p class="muted">'+esc(t('noEvents'))+'</p>';}
+}
+async function loadPublic(){
+ if(!CFG)return;
+ try{
+  var res=await fetch(CFG.url+'/rest/v1/rpc/get_school_public',{
+   method:'POST',
+   headers:{'apikey':CFG.key,'Authorization':'Bearer '+CFG.key,'Content-Type':'application/json'},
+   body:'{}'});
+  if(!res.ok)return;
+  var data=await res.json();
+  if(data){PUBLIC=data;applyHeader();renderPublic();}
+ }catch(e){}
+}
 function loadCfg(){
  var h=location.hash.replace(/^#/,'');
  if(h){var p=new URLSearchParams(h);
@@ -193,20 +240,24 @@ function saveCfg(){
 }
 function showErr(m){var e=document.getElementById('errBox');e.textContent=m;e.style.display='block';}
 function hideErr(){document.getElementById('errBox').style.display='none';}
-function schoolName(){if(!DATA||!DATA.school)return t('schoolDefault');
- return LANG==='en'?(DATA.school.school_name_en||DATA.school.school_name||t('schoolDefault')):(DATA.school.school_name||DATA.school.school_name_en||t('schoolDefault'));}
-function slogan(){if(!DATA||!DATA.school)return LANG==='en'?'Practical and creative education is our main goal.':'বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।';
- return LANG==='en'?(DATA.school.slogan_en||DATA.school.slogan||'Practical and creative education is our main goal.'):(DATA.school.slogan||DATA.school.slogan_en||'বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।');}
-function logoSrc(){return (DATA&&DATA.school&&DATA.school.logo)||DEFAULT_LOGO;}
+function schoolObj(){return (DATA&&DATA.school)||(PUBLIC&&PUBLIC.school)||null;}
+function schoolName(){var sc=schoolObj();if(!sc)return t('schoolDefault');
+ return LANG==='en'?(sc.school_name_en||sc.school_name||t('schoolDefault')):(sc.school_name||sc.school_name_en||t('schoolDefault'));}
+function slogan(){var _sc=schoolObj();if(!_sc)return LANG==='en'?'Practical and creative education is our main goal.':'বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।';
+ return LANG==='en'?(_sc.slogan_en||_sc.slogan||'Practical and creative education is our main goal.'):(_sc.slogan||_sc.slogan_en||'বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।');}
+function logoSrc(){var sc=schoolObj();return (sc&&sc.logo)||DEFAULT_LOGO;}
 function sigSrc(){return (DATA&&DATA.school&&DATA.school.signature)||DEFAULT_SIGNATURE;}
 function applyHeader(){
  document.getElementById('hLogo').src=logoSrc();
  document.getElementById('hSlogan').textContent=slogan();
  document.getElementById('hSchool').textContent=schoolName();
- var c=DATA&&DATA.school?[DATA.school.address,DATA.school.phone,DATA.school.email].filter(Boolean).join(' • '):'';
+ var _sc2=schoolObj();var c=_sc2?[_sc2.address,_sc2.phone,_sc2.email].filter(Boolean).join(' • '):'';
  document.getElementById('hContact').textContent=c;
  var fb=document.getElementById('fbBtn');if(fb)fb.href=facebookUrl();
  var fl=document.getElementById('fbLabel');if(fl)fl.textContent=t('facebookPage');
+ var wa=document.getElementById('waBtn');
+ if(wa){var wl=whatsappLink();wa.href=wl||'#';wa.style.display=wl?'':'none';}
+ var wal=document.getElementById('waLabel');if(wal)wal.textContent=t('whatsapp');
 }
 function applyLang(){
  document.documentElement.lang=LANG;
@@ -216,7 +267,7 @@ function applyLang(){
  lAttAbsent:'attAbsent',btnPrintMs:'print',btnPdfMs:'pdf',btnPrintRc:'print',btnPdfRc:'pdf',examNote:'examNote'};
  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=t(map[id]);});
  document.querySelectorAll('.langSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===LANG);});
- applyHeader();if(DATA)renderAll();
+ applyHeader();renderPublic();if(DATA)renderAll();
 }
 function setLang(l){LANG=l;try{localStorage.setItem('portalLang',l);}catch(e){}applyLang();}
 function gradeOf(p){if(p>=80)return'A+';if(p>=70)return'A';if(p>=60)return'A-';if(p>=50)return'B';if(p>=40)return'C';if(p>=33)return'D';return'F';}
@@ -236,7 +287,7 @@ async function lookup(){
   if(!res.ok)throw new Error('http '+res.status);
   var data=await res.json();
   if(!data||!data.student){showErr(t('errGeneric'));return;}
-  DATA=data;renderAll();
+  DATA=data;renderAll();renderPublic();
   document.getElementById('result').style.display='block';
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
  }catch(e){
@@ -394,14 +445,14 @@ function downloadPdf(jpegDataUrl,w,h,name){
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
 }
-loadCfg();applyLang();
+loadCfg();applyLang();loadPublic();
 if(/[?&]demo=1/.test(location.search)){
  DATA={student:{name:'মোঃ আরিফ হোসেন',class_name:'পঞ্চম',section:'ক',roll:'৫',guardian_name:'মোঃ আব্দুল করিম',mobile_masked:'01******789',monthly_fee:800,photo:''},
- school:{school_name:'ইউরিকা কিন্ডারগার্টেন এ্যান্ড স্কুল',school_name_en:'Eureka Kindergarten & School',slogan:'',slogan_en:'',address:'সরিষাবাড়ী, জামালপুর',phone:'',email:'',default_fee:800,logo:'',signature:'',facebook_url:''},
+ school:{school_name:'ইউরিকা কিন্ডারগার্টেন এ্যান্ড স্কুল',school_name_en:'Eureka Kindergarten & School',slogan:'',slogan_en:'',address:'সরিষাবাড়ী, জামালপুর',phone:'',email:'',default_fee:800,logo:'',signature:'',facebook_url:'',whatsapp_number:'01712345678'},
  marks:[{exam:'বার্ষিক পরীক্ষা ২০২৬',subject:'বাংলা',marks:85,full_marks:100},{exam:'বার্ষিক পরীক্ষা ২০২৬',subject:'ইংরেজি',marks:78,full_marks:100},{exam:'বার্ষিক পরীক্ষা ২০২৬',subject:'গণিত',marks:92,full_marks:100}],
  fees:[{month:'2026-12',due:800,paid:800},{month:'2026-11',due:800,paid:500}],
- attendance:{total:220,present:210,absent:10}};
- renderAll();document.getElementById('result').style.display='block';
+ attendance:{total:220,present:210,absent:10},notices:[{title:'ভর্তি চলছে',body:'নতুন শিক্ষাবর্ষে ভর্তি চলছে।',date:'2027-01-01'}],events:[{title:'বার্ষিক ক্রীড়া প্রতিযোগিতা',date:'2027-01-15',time:'10:00 AM',place:'স্কুল মাঠ',description:''}]};
+ renderAll();renderPublic();document.getElementById('result').style.display='block';
 }
 </script>
 </body>

@@ -1,9 +1,9 @@
 {
-  "version": "2.11.0",
-  "versionCode": 13,
+  "version": "2.12.0",
+  "versionCode": 14,
   "shellVersionCode": 5,
-  "notes_bn": "নতুন ডিজাইন ৫ — সবুজ ড্যাশবোর্ড এসেছে! নমুনার মতো বাম পাশে সবুজ মেনু, রঙিন কার্ড, চার্ট, ক্যালেন্ডার আর নোটিশ বোর্ড। সেটিংস > প্রথম পেজের ডিজাইন থেকে ডিজাইন ৫ বাছো, অথবা ড্যাশবোর্ডের রঙের গোল বাটনে চাপ দাও। আগের সব ডিজাইনও আছে। নোটিশ বদলাতে সেটিংস > নোটিশ বোর্ড।",
-  "notes_en": "New Design 5 — Green dashboard is here! Like the sample: green sidebar menu, colourful cards, charts, calendar and notice board. Choose Design 5 in Settings > First page design, or tap the colour dot on the dashboard. All previous designs remain. Edit the notice in Settings > Notice board.",
+  "notes_bn": "নতুন অনেক কিছু এসেছে! শিক্ষক ব্যবস্থাপনা (শিক্ষক হাজিরা ও আইডি কার্ডসহ), শ্রেণি মাইগ্রেশন, প্রত্যয়নপত্র, ছাড়পত্র, ভর্তি ফরম, WhatsApp বাটন, নোটিশ বোর্ড, ইভেন্ট/অনুষ্ঠান, আর Google Drive auto save। নতুন ফিচার চালু করতে একবার supabase-update-v2120.sql চালাতে হবে। Settings-এ WhatsApp নম্বর বসাও।",
+  "notes_en": "Lots of new features! Teacher management (with teacher attendance and ID card), class migration, testimonial, transfer certificate, admission form, WhatsApp button, notice board, events, and Google Drive auto save. Run supabase-update-v2120.sql once to enable the new features. Set the WhatsApp number in Settings.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
