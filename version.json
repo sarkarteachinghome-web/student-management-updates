@@ -1,12 +1,13 @@
 {
-  "version": "2.8.0",
-  "versionCode": 10,
+  "version": "2.9.0",
+  "versionCode": 11,
   "shellVersionCode": 5,
-  "notes_bn": "সিট প্ল্যানে এখন প্রতিটি শিক্ষার্থীর ছবি, নাম, শ্রেণি/শাখা আর রোল একসাথে দেখাবে। ছবি না থাকলে নামের প্রথম অক্ষর দেখাবে। প্রিন্ট আর PDF-তেও ছবি থাকবে।",
-  "notes_en": "The seat plan now shows each student's photo, name, class/section and roll together. Students without a photo show their initial. Photos also appear in print and PDF.",
+  "notes_bn": "শিক্ষার্থী পোর্টাল এসেছে। সেটিংস থেকে পোর্টাল লিংক কপি করে অভিভাবকদের দাও — তারা মোবাইল নম্বর, শ্রেণি আর রোল দিয়ে নম্বরপত্র, বেতন রশিদ আর হাজিরা দেখতে পারবে, পাসওয়ার্ড লাগবে না। প্রথমবার Supabase-এ supabase-update-v290.sql চালাতে হবে আর GitHub Pages চালু করতে হবে।",
+  "notes_en": "Student portal is here. Copy the portal link from Settings and give it to guardians — they can view marksheet, fee receipt and attendance with mobile number, class and roll, no password needed. First run supabase-update-v290.sql in Supabase once and enable GitHub Pages.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
+    "portal": "https://sarkarteachinghome-web.github.io/student-management-updates/student-portal.html",
     "setup": null
   }
 }
