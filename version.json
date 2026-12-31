@@ -1,9 +1,9 @@
 {
-  "version": "2.13.2",
-  "versionCode": 19,
+  "version": "2.13.3",
+  "versionCode": 20,
   "shellVersionCode": 5,
-  "notes_bn": "Upore sobuj header bar e ekhon Bangladesh somoy er live ghori ache — somoy, tarikh ar bar proti second e update hobe.",
-  "notes_en": "Live Bangladesh time clock added to the top green header bar — time, date and weekday update every second.",
+  "notes_bn": "Ghorir somossa thik kora hoyeche — ekhon upore Bangladesh somoy, school er naam ar login thikmoto cholbe. Update koro chap dao.",
+  "notes_en": "Clock bug fixed — Bangladesh time, school name and login now load correctly. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",

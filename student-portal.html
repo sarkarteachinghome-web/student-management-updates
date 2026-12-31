@@ -186,19 +186,19 @@ var LANG='bn';try{var _l=localStorage.getItem('portalLang');if(_l==='en'||_l==='
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.bn[k]||k;}
 var BN_DIGITS='০১২৩৪৫৬৭৮৯';
 function num(n){return LANG==='bn'?String(n).replace(/[0-9]/g,function(c){return BN_DIGITS[Number(c)];}):String(n);}
-var BN_WEEKDAYS={Sun:'রবিবার',Mon:'সোমবার',Tue:'মঙ্গলবার',Wed:'বুধবার',Thu:'বৃহস্পতিবার',Fri:'শুক্রবার',Sat:'শনিবার'};
-var BN_MONTHS={Jan:'জানুয়ারি',Feb:'ফেব্রুয়ারি',Mar:'মার্চ',Apr:'এপ্রিল',May:'মে',Jun:'জুন',Jul:'জুলাই',Aug:'আগস্ট',Sep:'সেপ্টেম্বর',Oct:'অক্টোবর',Nov:'নভেম্বর',Dec:'ডিসেম্বর'};
+var CLOCK_BN_WEEKDAYS={Sun:'রবিবার',Mon:'সোমবার',Tue:'মঙ্গলবার',Wed:'বুধবার',Thu:'বৃহস্পতিবার',Fri:'শুক্রবার',Sat:'শনিবার'};
+var CLOCK_BN_MONTHS={Jan:'জানুয়ারি',Feb:'ফেব্রুয়ারি',Mar:'মার্চ',Apr:'এপ্রিল',May:'মে',Jun:'জুন',Jul:'জুলাই',Aug:'আগস্ট',Sep:'সেপ্টেম্বর',Oct:'অক্টোবর',Nov:'নভেম্বর',Dec:'ডিসেম্বর'};
 function dhakaClockParts(now){
  var parts={};
  try{new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).formatToParts(now||new Date()).forEach(function(p){parts[p.type]=p.value;});}
  catch(e){var d=now||new Date();parts={hour:String(d.getHours()%12||12),minute:String(d.getMinutes()).padStart(2,'0'),second:String(d.getSeconds()).padStart(2,'0'),dayPeriod:d.getHours()<12?'am':'pm',weekday:'',day:String(d.getDate()),month:'',year:String(d.getFullYear())};}
  var period=String(parts.dayPeriod||'').toLowerCase().indexOf('p')===0?'pm':'am';
  var time=parts.hour+':'+parts.minute+':'+parts.second+' '+(LANG==='bn'?(period==='am'?'পূর্বাহ্ণ':'অপরাহ্ণ'):period.toUpperCase());
- var date=LANG==='bn'?((BN_WEEKDAYS[parts.weekday]||parts.weekday)+', '+parts.day+' '+(BN_MONTHS[parts.month]||parts.month)+' '+parts.year):(parts.weekday+', '+parts.day+' '+parts.month+' '+parts.year);
+ var date=LANG==='bn'?((CLOCK_BN_WEEKDAYS[parts.weekday]||parts.weekday)+', '+parts.day+' '+(CLOCK_BN_MONTHS[parts.month]||parts.month)+' '+parts.year):(parts.weekday+', '+parts.day+' '+parts.month+' '+parts.year);
  return {time:num(time),date:num(date)};
 }
-function tickHeadClock(){var c=document.getElementById('headClock'),d=document.getElementById('headClockDate'),l=document.getElementById('clockLabel');if(!c)return;var p=dhakaClockParts(new Date());c.textContent=p.time;if(d)d.textContent=p.date;if(l)l.textContent=LANG==='bn'?'বাংলাদেশ সময়':'Bangladesh time';}
-tickHeadClock();setInterval(tickHeadClock,1000);
+function tickHeadClock(){try{var c=document.getElementById('headClock'),d=document.getElementById('headClockDate'),l=document.getElementById('clockLabel');if(!c)return;var p=dhakaClockParts(new Date());c.textContent=p.time;if(d)d.textContent=p.date;if(l)l.textContent=LANG==='bn'?'বাংলাদেশ সময়':'Bangladesh time';}catch(e){}}
+try{tickHeadClock();setInterval(tickHeadClock,1000);}catch(e){}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var CFG=null,DATA=null;
