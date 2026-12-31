@@ -1,9 +1,9 @@
 {
-  "version": "2.5.0",
-  "versionCode": 7,
+  "version": "2.6.0",
+  "versionCode": 8,
   "shellVersionCode": 5,
-  "notes_bn": "নতুন কাগজপত্র section এসেছে: বেতন রশিদ, পরীক্ষার প্রবেশপত্র, সিট প্ল্যান আর নতুন নম্বরপত্র। প্রতিটিতে ৪টি করে colourful ডিজাইন আছে, পছন্দমতো select করে প্রিন্ট বা PDF করা যাবে। সব কাগজে স্কুল লোগোর জলছাপ থাকবে।",
-  "notes_en": "New Documents section: fee receipt, admit card, seat plan and upgraded marksheet. Each has 4 colourful designs to select, print or download as PDF, with the school logo watermark.",
+  "notes_bn": "প্রথম পেজ এখন আরও রঙিন! ৪টি colourful ডিজাইন আছে — ড্যাশবোর্ডের নিচে বা সেটিংস থেকে পছন্দের ডিজাইন select করা যাবে। স্কুলের ঠিকানা (সরিষাবাড়ী, জামালপুর) এখন নামের নিচে মাঝখানে দেখাবে।",
+  "notes_en": "The first page is now more colourful! 4 colourful designs are available — select your favourite from the dashboard or Settings. The school address now shows centered under the school name.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
