@@ -1,9 +1,9 @@
 {
-  "version": "2.13.3",
-  "versionCode": 20,
+  "version": "2.14.0",
+  "versionCode": 21,
   "shellVersionCode": 20,
-  "notes_bn": "Ghorir somossa thik kora hoyeche — ekhon upore Bangladesh somoy, school er naam ar login thikmoto cholbe. Update koro chap dao.",
-  "notes_en": "Clock bug fixed — Bangladesh time, school name and login now load correctly. Tap Update now.",
+  "notes_bn": "Notun 3ta design (6 rajkiyo nil-komola, 7 beguni-golapi-sonali, 8 teal-coral-holud), ovivabokder WhatsApp/SMS barta pathanor section, ar somoy onujayi shuvechha (shuvo sokal/oporanno/sondha/ratri) jog hoyeche. Update koro chap dao.",
+  "notes_en": "Three new designs (6 royal blue-orange, 7 purple-pink-gold, 8 teal-coral-yellow), guardian WhatsApp/SMS messaging section, and time-based greeting with scene icon. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
