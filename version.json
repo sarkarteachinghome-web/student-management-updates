@@ -1,9 +1,9 @@
 {
-  "version": "2.9.0",
-  "versionCode": 11,
+  "version": "2.10.0",
+  "versionCode": 12,
   "shellVersionCode": 5,
-  "notes_bn": "শিক্ষার্থী পোর্টাল এসেছে। সেটিংস থেকে পোর্টাল লিংক কপি করে অভিভাবকদের দাও — তারা মোবাইল নম্বর, শ্রেণি আর রোল দিয়ে নম্বরপত্র, বেতন রশিদ আর হাজিরা দেখতে পারবে, পাসওয়ার্ড লাগবে না। প্রথমবার Supabase-এ supabase-update-v290.sql চালাতে হবে আর GitHub Pages চালু করতে হবে।",
-  "notes_en": "Student portal is here. Copy the portal link from Settings and give it to guardians — they can view marksheet, fee receipt and attendance with mobile number, class and roll, no password needed. First run supabase-update-v290.sql in Supabase once and enable GitHub Pages.",
+  "notes_bn": "স্কুলের ফেসবুক পেজের বাটন এসেছে — ড্যাশবোর্ড আর শিক্ষার্থী পোর্টালে নীল ‘ফেসবুক পেজ’ বাটনে চাপ দিলেই স্কুলের পেজ খুলবে। লিংক বদলাতে চাইলে সেটিংস থেকে বদলানো যাবে; বদলানো লিংক সব ডিভাইসে সেভ করতে একবার Supabase-এ supabase-update-v2100.sql চালাতে হবে। SQL না চালালেও ডিফল্ট লিংক কাজ করবে।",
+  "notes_en": "School Facebook Page button is here — tap the blue 'Facebook Page' button on the dashboard and the student portal to open the school page. The link can be changed in Settings; to save a changed link on every device, run supabase-update-v2100.sql in Supabase once. The default link works even without the SQL.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
