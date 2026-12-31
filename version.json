@@ -1,9 +1,9 @@
 {
-  "version": "2.12.0",
-  "versionCode": 14,
+  "version": "2.12.1",
+  "versionCode": 15,
   "shellVersionCode": 5,
-  "notes_bn": "নতুন অনেক কিছু এসেছে! শিক্ষক ব্যবস্থাপনা (শিক্ষক হাজিরা ও আইডি কার্ডসহ), শ্রেণি মাইগ্রেশন, প্রত্যয়নপত্র, ছাড়পত্র, ভর্তি ফরম, WhatsApp বাটন, নোটিশ বোর্ড, ইভেন্ট/অনুষ্ঠান, আর Google Drive auto save। নতুন ফিচার চালু করতে একবার supabase-update-v2120.sql চালাতে হবে। Settings-এ WhatsApp নম্বর বসাও।",
-  "notes_en": "Lots of new features! Teacher management (with teacher attendance and ID card), class migration, testimonial, transfer certificate, admission form, WhatsApp button, notice board, events, and Google Drive auto save. Run supabase-update-v2120.sql once to enable the new features. Set the WhatsApp number in Settings.",
+  "notes_bn": "Google Drive auto save fix: ekhon Test e asol karon dekhabe — token mile nai, Google login page (access 'Anyone' korte hobe), server error code, ba internet/URL problem. /dev URL dile /exec URL bosate bolbe. Script abar deploy kora lagbe na.",
+  "notes_en": "Google Drive auto save fix: Test now shows the real reason — token mismatch, Google login page (access must be 'Anyone'), server error code, or internet/URL problem. A /dev URL now prompts for the /exec URL. No need to redeploy the script.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
