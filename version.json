@@ -1,9 +1,9 @@
 {
-  "version": "2.4.0",
-  "versionCode": 6,
+  "version": "2.5.0",
+  "versionCode": 7,
   "shellVersionCode": 5,
-  "notes_bn": "স্কুলের ইংরেজি নাম আর স্লোগান যোগ হয়েছে। ভাষা English করলে ইংরেজি নাম আর ইংরেজি স্লোগান দেখাবে। স্লোগান স্কুলের নামের উপরে থাকবে।",
-  "notes_en": "English school name and slogan added. In English mode the English name and slogan show, with the slogan above the school name.",
+  "notes_bn": "নতুন কাগজপত্র section এসেছে: বেতন রশিদ, পরীক্ষার প্রবেশপত্র, সিট প্ল্যান আর নতুন নম্বরপত্র। প্রতিটিতে ৪টি করে colourful ডিজাইন আছে, পছন্দমতো select করে প্রিন্ট বা PDF করা যাবে। সব কাগজে স্কুল লোগোর জলছাপ থাকবে।",
+  "notes_en": "New Documents section: fee receipt, admit card, seat plan and upgraded marksheet. Each has 4 colourful designs to select, print or download as PDF, with the school logo watermark.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",

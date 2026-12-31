@@ -94,9 +94,23 @@ header .langSwitch button.on{background:#fff;color:#14713c}
 #galModal img{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;background:#f1f5f2}
 #galModal .galPh{height:220px;font-size:72px}
 #galModal table td{border:0;padding:4px;text-align:left}
+
+.docTabs{display:flex;gap:8px;flex-wrap:wrap}
+.docTabBtn{background:#e4efe7;color:#14713c;flex:1;min-width:120px}
+.docTabBtn.on{background:#14713c;color:#fff;font-weight:700}
+.designRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.designBtn{background:#fff;border:2px solid #14713c;display:flex;align-items:center;gap:8px;padding:9px 13px}
+.designBtn.on{font-weight:700}
+.designChip{width:22px;height:22px;border-radius:6px;display:inline-block;flex:none;border:1px solid rgba(0,0,0,.15)}
+.docPreviewWrap{overflow:hidden;background:#e9efeb;border-radius:10px;padding:6px}
+.docSheet{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+nav{overflow-x:auto}
+nav button{font-size:11px;white-space:nowrap}
 @media print{
  body>*{display:none!important}
  #printArea{display:block!important}
+ #printArea .docSheet{width:100%!important;transform:none!important;box-shadow:none;margin:0 auto}
+ .docPrintPage{page-break-inside:avoid;margin-bottom:18px}
 }
 
 #updateBanner{display:none;margin:12px auto 0;max-width:1100px;background:#fff7e0;border:2px solid #e6a817;border-radius:14px;padding:14px 16px}
@@ -259,6 +273,95 @@ header .langSwitch button.on{background:#fff;color:#14713c}
 </div>
 </section>
 
+<!-- DOCUMENTS -->
+<section class="page" id="pg-docs">
+<div class="card">
+<h2 data-i18n="docsTitle">কাগজপত্র</h2>
+<div class="docTabs">
+<button type="button" class="docTabBtn on" data-tab="receipt" data-i18n="feeReceipt" onclick="showDocTab('receipt')">বেতন রশিদ</button>
+<button type="button" class="docTabBtn" data-tab="admit" data-i18n="admitCard" onclick="showDocTab('admit')">প্রবেশপত্র</button>
+<button type="button" class="docTabBtn" data-tab="seat" data-i18n="seatPlan" onclick="showDocTab('seat')">সিট প্ল্যান</button>
+<button type="button" class="docTabBtn" data-tab="marksheet" data-i18n="marksheet" onclick="showDocTab('marksheet')">নম্বরপত্র</button>
+</div>
+</div>
+
+<div id="doc-receipt">
+<div class="card">
+<div class="row">
+<div><label data-i18n="studentWord">শিক্ষার্থী</label><select id="rcStudent" onchange="renderDocs()"></select></div>
+<div><label data-i18n="month">মাস</label><input type="month" id="rcMonth" onchange="renderDocs()"></div>
+</div>
+<div id="designSel-receipt"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('receipt')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('receipt')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="rcPreview"></div></div>
+</div>
+
+<div id="doc-admit" style="display:none">
+<div class="card">
+<div class="row">
+<div><label data-i18n="examName">পরীক্ষার নাম</label><input id="adExam" data-i18n-ph="examPh" placeholder="যেমন: বার্ষিক পরীক্ষা" oninput="renderDocs()"></div>
+<div><label data-i18n="session">সেশন</label><input id="adSession" placeholder="2026" oninput="renderDocs()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="classPlain">শ্রেণি</label><select id="adClass" onchange="renderDocs()"></select></div>
+<div><label data-i18n="studentWord">শিক্ষার্থী</label><select id="adStudent" onchange="renderDocs()"></select></div>
+</div>
+<label data-i18n="routineLabel">পরীক্ষার রুটিন (প্রতি লাইনে: তারিখ | বিষয় | সময়)</label>
+<textarea id="admitRoutine" rows="4" oninput="renderDocs()"></textarea>
+<div id="designSel-admit"></div>
+<div class="btnrow">
+<button data-i18n="printAllBtn" onclick="printDoc('admit')">সব প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('admit')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="adPreview"></div></div>
+</div>
+
+<div id="doc-seat" style="display:none">
+<div class="card">
+<div class="row">
+<div><label data-i18n="examName">পরীক্ষার নাম</label><input id="seatExam" data-i18n-ph="examPh" placeholder="যেমন: বার্ষিক পরীক্ষা" oninput="renderDocs()"></div>
+<div><label data-i18n="session">সেশন</label><input id="seatSession" placeholder="2026" oninput="renderDocs()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="roomNo">কক্ষ নং</label><input id="seatRoom" placeholder="101" oninput="renderDocs()"></div>
+<div><label data-i18n="columns">কলাম</label><input id="seatCols" type="number" min="1" max="8" value="4" onchange="renderDocs()"></div>
+<div><label data-i18n="rowsWord">সারি</label><input id="seatRows" type="number" min="1" max="12" value="6" onchange="renderDocs()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="firstClass">প্রথম শ্রেণি</label><select id="seatClassA" onchange="renderDocs()"></select></div>
+<div><label data-i18n="secondClass">দ্বিতীয় শ্রেণি (মেশানোর জন্য)</label><select id="seatClassB" onchange="renderDocs()"></select></div>
+</div>
+<div id="designSel-seat"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('seat')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('seat')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="seatPreview"></div></div>
+</div>
+
+<div id="doc-marksheet" style="display:none">
+<div class="card">
+<div class="row">
+<div><label data-i18n="exam">পরীক্ষা</label><select id="msExam" onchange="renderDocs()"></select></div>
+<div><label data-i18n="classPlain">শ্রেণি</label><select id="msClass" onchange="renderDocs()"></select></div>
+</div>
+<label data-i18n="studentWord">শিক্ষার্থী</label><select id="msStudent" onchange="renderDocs()"></select>
+<div id="designSel-marksheet"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('marksheet')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('marksheet')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="msPreview"></div></div>
+</div>
+</section>
+
 <!-- SETTINGS -->
 <section class="page" id="pg-settings">
 <div class="card">
@@ -326,6 +429,7 @@ header .langSwitch button.on{background:#fff;color:#14713c}
 <button data-i18n="navAtt" data-pg="att" onclick="showPage('att')">হাজিরা</button>
 <button data-i18n="navFees" data-pg="fees" onclick="showPage('fees')">বেতন</button>
 <button data-i18n="navResult" data-pg="result" onclick="showPage('result')">ফলাফল</button>
+<button data-i18n="navDocs" data-pg="docs" onclick="showPage('docs')">কাগজপত্র</button>
 <button data-i18n="navSettings" data-pg="settings" onclick="showPage('settings')">সেটিংস</button>
 </nav>
 <div id="galModal" onclick="if(event.target===this)closeGallery()"><div class="box" id="galModalBox"></div></div>
@@ -366,7 +470,7 @@ var BN_DIGITS_EARLY='০১২৩৪৫৬৭৮৯';
 function bnNum(n){return String(n).replace(/[0-9]/g,function(c){return BN_DIGITS_EARLY[Number(c)];});}
 var DB=blank();
 /* I18N START */
-var I18N={bn:{"appUpdate": "অ্যাপ আপডেট", "checkUpdate": "আপডেট চেক করো", "updateAvailable": "নতুন আপডেট আছে", "updateNow": "আপডেট করো", "updateLater": "পরে", "updateChecking": "আপডেট চেক হচ্ছে…", "updateUpToDate": "সফটওয়্যার আপডেট আছে। নতুন আপডেট নেই।", "updateCheckFail": "আপডেট চেক করা যায়নি। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "updateDownloading": "আপডেট ডাউনলোড হচ্ছে…", "updateDone": "আপডেট হয়ে গেছে।", "updateFail": "আপডেট করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।", "updateBrowserNote": "নতুন ফাইল ডাউনলোড হয়েছে। Downloads থেকে নতুন student-online.html ফাইলটা খুললেই আপডেট চলবে। পুরনো ফাইলটা মুছে ফেলতে পারো।", "currentVersion": "এখনকার সংস্করণ: {v}", "newVersionNotes": "নতুন সংস্করণ {v} এসেছে।", "subtitle": "অনলাইন সফটওয়্যার — সব ডিভাইসে এক ডেটা", "logout": "লগআউট", "totalStudents": "মোট শিক্ষার্থী", "todayPresent": "আজকের হাজিরা (উপস্থিত)", "monthCollected": "এই মাসে বেতন আদায়", "monthDue": "এই মাসে বকেয়া", "quickActions": "দ্রুত কাজ", "newStudentBtn": "+ নতুন শিক্ষার্থী", "takeAttendance": "হাজিরা নাও", "collectFees": "বেতন নাও", "dashNote": "ডেটা অনলাইনে সেভ থাকে — ফোন, ল্যাপটপ, ওয়েব সব জায়গায় এক ডেটা দেখাবে। তাও মাঝে মাঝে সেটিংস থেকে ব্যাকআপ (JSON) ডাউনলোড করে রাখা ভালো।", "studentList": "শিক্ষার্থীর তালিকা", "searchPh": "নাম / রোল / মোবাইল খোঁজো", "addStudent": "+ শিক্ষার্থী যোগ করো", "csvDownload": "CSV ডাউনলোড", "printList": "তালিকা প্রিন্ট", "studentName": "শিক্ষার্থীর নাম *", "studentPhoto": "শিক্ষার্থীর ছবি", "removePhoto": "ছবি মুছে দাও", "photoHint": "গ্যালারি থেকে বা ক্যামেরা দিয়ে ছবি দাও। ছবি ছোট করে সেভ হবে।", "classWord": "শ্রেণি *", "classPh": "যেমন: ৫", "section": "শাখা", "roll": "রোল", "guardianName": "অভিভাবকের নাম", "mobile": "মোবাইল নম্বর", "address": "ঠিকানা", "dob": "জন্ম তারিখ", "gender": "লিঙ্গ", "choose": "বাছো", "boy": "ছেলে", "girl": "মেয়ে", "monthlyFee": "মাসিক বেতন (৳)", "save": "সেভ করো", "cancel": "বাদ দাও", "attendanceTitle": "হাজিরা", "date": "তারিখ", "classPlain": "শ্রেণি", "allPresent": "সবাই উপস্থিত", "allAbsent": "সবাই অনুপস্থিত", "feesTitle": "বেতন", "month": "মাস", "enterMarks": "নম্বর বসাও", "examName": "পরীক্ষার নাম", "examPh": "যেমন: প্রথম সাময়িক", "subject": "বিষয়", "subjectPh": "বাংলা", "fullMarks": "পূর্ণমান", "saveMarks": "নম্বর সেভ করো", "resultTitle": "ফলাফল / মেধা তালিকা", "exam": "পরীক্ষা", "settings": "সেটিংস", "schoolName": "স্কুলের নাম", "schoolAddress": "স্কুলের ঠিকানা", "schoolPhone": "স্কুলের ফোন", "defaultFee": "সাধারণ মাসিক বেতন (৳)", "language": "ভাষা", "languageNote": "এই ডিভাইসে কোন ভাষায় দেখাবে বাছো।", "onlineConn": "অনলাইন সংযোগ", "connNote": "ডেটা Supabase সার্ভারে থাকে। অন্য ডিভাইসেও একই URL, key আর লগইন দিয়ে ঢুকলেই এক ডেটা দেখাবে।", "changeConnection": "সংযোগ বদলাও", "schoolLogo": "স্কুলের লোগো", "logoNote": "লোগোটা উপরে, আইডি কার্ডে আর নম্বরপত্রে দেখাবে। অন্য লোগো চাইলে এখান থেকে বদলে নাও।", "changeLogo": "লোগো বদলাও", "restoreLogo": "আগের লোগোতে ফেরত যাও", "backup": "ব্যাকআপ", "backupNote": "অনলাইন ডেটা একটা ফাইলে ডাউনলোড করে রাখো। অফলাইন অ্যাপ থেকে আনা ব্যাকআপ ফাইল এখানে বসালে সেই শিক্ষার্থীরা অনলাইনে যোগ হয়ে যাবে।", "backupDownload": "ব্যাকআপ ডাউনলোড (JSON)", "backupRestore": "ব্যাকআপ থেকে ফেরত আনো", "danger": "সাবধানে", "dangerNote": "এখানে ডেটা মুছলে সার্ভার থেকেই মুছবে — সব ডিভাইসেই মুছে যাবে। তাই আগে ব্যাকআপ রাখা জরুরি।", "wipeAll": "সব ডেটা মুছে ফেলো", "navDash": "ড্যাশবোর্ড", "navStudents": "শিক্ষার্থী", "navAtt": "হাজিরা", "navFees": "বেতন", "navResult": "ফলাফল", "navSettings": "সেটিংস", "setupTitle": "অনলাইন সংযোগ সেটআপ", "setupNote": "প্রথমবার এই ডিভাইসে Supabase-এর তথ্য বসাতে হবে। একবার বসালেই হবে, পরে আর চাইবে না।", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "এগুলো Supabase ড্যাশবোর্ডের Settings > API-তে পাবে। \"anon public\" key-টাই বসাও, service_role key নয়।", "setupBtn": "সেভ করে লগইনে যাও", "loginTitle": "লগইন করো", "loginNote": "স্কুলের ডেটা দেখতে লগইন করতে হবে।", "email": "ইমেইল", "password": "পাসওয়ার্ড", "loginBtn": "লগইন", "forgotNote": "পাসওয়ার্ড ভুলে গেলে Supabase ড্যাশবোর্ড থেকে বদলে নাও।", "appTitle": "শিক্ষার্থী ব্যবস্থাপনা", "school": "স্কুল", "allClasses": "সব শ্রেণি", "chooseClass": "শ্রেণি বাছো", "classX": "শ্রেণি {x}", "rollX": "রোল: {x}", "rollPlain": "রোল {x}", "noStudents": "কোনো শিক্ষার্থী নেই। উপর থেকে শিক্ষার্থী যোগ করো।", "name": "নাম", "guardianMobile": "অভিভাবক / মোবাইল", "edit": "সম্পাদনা", "idPrint": "আইডি প্রিন্ট", "idPdf": "আইডি PDF", "delete": "মুছো", "newStudent": "নতুন শিক্ষার্থী", "editStudent": "শিক্ষার্থী সম্পাদনা", "addPhoto": "ছবি দাও", "changePhoto": "ছবি বদলাও", "addStudentFirst": "আগে শিক্ষার্থী যোগ করো।", "present": "উপস্থিত", "absent": "অনুপস্থিত", "remaining": "বাকি", "attendanceWord": "হাজিরা", "studentWord": "শিক্ষার্থী", "collected": "আদায়", "dueWord": "বকেয়া", "feePaidDue": "বেতন / জমা / বকেয়া", "collect": "টাকা নাও", "paidOff": "পরিশোধ", "collectBtn": "জমা", "fullBtn": "পুরোটা", "chooseClassFirst": "নম্বর বসাতে আগে শ্রেণি বাছো।", "noStudentClass": "এই শ্রেণিতে শিক্ষার্থী নেই।", "marks": "নম্বর", "marksPh": "নম্বর", "noExam": "কোনো পরীক্ষা নেই", "enterMarksFirst": "আগে নম্বর বসাও, তারপর ফলাফল দেখাবে।", "noMarksExam": "এই পরীক্ষায় নম্বর নেই।", "merit": "মেধা", "total": "মোট", "grade": "গ্রেড", "marksheetPrint": "নম্বরপত্র প্রিন্ট", "marksheetPdf": "নম্বরপত্র PDF", "idCard": "শিক্ষার্থী আইডি কার্ড", "guardian": "অভিভাবক", "marksheet": "নম্বরপত্র", "percentage": "শতাংশ", "meritPosition": "মেধা স্থান", "studentListPrint": "শিক্ষার্থীর তালিকা", "noStudent": "শিক্ষার্থী নেই।", "dateWord": "তারিখ", "guardianSign": "অভিভাবকের স্বাক্ষর", "headSign": "প্রধান শিক্ষকের স্বাক্ষর", "loading": "ডেটা লোড হচ্ছে…", "somethingWrong": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করো।", "notLoggedIn": "লগইন করা নেই", "loginAs": "লগইন: {x}", "server": "সার্ভার: {x}", "loggingIn": "লগইন হচ্ছে…", "logoutConfirm": "লগআউট করবে? ডেটা সার্ভারেই থাকবে, আবার লগইন করলেই পাবে।", "resetConfirm": "সংযোগ বদলাবে? এই ডিভাইস থেকে সার্ভারের তথ্য মুছে যাবে, ডেটা সার্ভারেই থাকবে। নতুন করে URL আর key বসাতে হবে।", "loadFail": "ডেটা লোড করা যায়নি। আবার লগইন করো।", "savingLogo": "লোগো সেভ হচ্ছে…", "logoSaved": "নতুন লোগো বসানো হয়েছে। সব ডিভাইসেই দেখাবে।", "logoBadFile": "এই ফাইলটা লোগো হিসেবে নেওয়া যায়নি।", "logoRestored": "আগের স্কুল লোগোতে ফেরত যাওয়া হয়েছে।", "nameClassRequired": "নাম আর শ্রেণি দিতে হবে।", "savingStudent": "শিক্ষার্থী সেভ হচ্ছে…", "deleteConfirm": "{name}-কে মুছবে? তার হাজিরা, বেতন আর নম্বরও মুছে যাবে।", "deleting": "মোছা হচ্ছে…", "savingAtt": "হাজিরা সেভ হচ্ছে…", "savingFee": "বেতন সেভ হচ্ছে…", "enterAmount": "কত টাকা জমা, সেটা লেখো।", "examSubjectClassRequired": "পরীক্ষার নাম, বিষয় আর শ্রেণি দিতে হবে।", "noMarksEntered": "কোনো নম্বর বসানো হয়নি।", "savingMarks": "নম্বর সেভ হচ্ছে…", "marksSaved": "{n} জনের নম্বর সেভ হয়েছে।", "savingSettings": "সেটিংস সেভ হচ্ছে…", "settingsSaved": "সেটিংস সেভ হয়েছে।", "wipeConfirm1": "সত্যি সব ডেটা মুছে ফেলবে? ব্যাকআপ না থাকলে ফেরত আনা যাবে না।", "wipeConfirm2": "আরেকবার ভাবো — সার্ভার থেকে সব শিক্ষার্থী, হাজিরা, বেতন, নম্বর মুছে যাবে। সব ডিভাইসেই মুছে যাবে।", "wiping": "ডেটা মোছা হচ্ছে…", "wiped": "সব ডেটা মুছে ফেলা হয়েছে।", "badBackup": "এই ফাইলটা ঠিক ব্যাকআপ ফাইল নয়।", "importConfirm": "ব্যাকআপের {n} জন শিক্ষার্থী অনলাইনে যোগ হবে। এখনকার ডেটা মুছবে না। ঠিক আছে?", "importing": "ব্যাকআপ বসানো হচ্ছে…", "imported": "ব্যাকআপ বসানো হয়েছে। মোট শিক্ষার্থী: {n}", "photoBadFile": "এই ফাইলটা ছবি হিসেবে নেওয়া যায়নি। অন্য ছবি দাও।", "photoReadFail": "ছবিটা পড়া যায়নি। আবার চেষ্টা করো।", "marksheetNotFound": "নম্বরপত্রের ডেটা পাওয়া যায়নি।", "pdfFail": "PDF বানানো যায়নি। আবার চেষ্টা করো।", "badUrl": "Project URL-টা ঠিক নেই। দেখতে এমন হবে: https://xxxxxxxx.supabase.co", "badKey": "Anon key-টা ঠিক মনে হচ্ছে না। Supabase থেকে \"anon public\" key-টা পুরো কপি করে বসাও।", "netError": "ইন্টারনেট সংযোগ পাওয়া যায়নি, বা Project URL-টা ভুল। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "setupFirst": "আগে সংযোগ সেটআপ করো।", "badCredentials": "ইমেইল বা পাসওয়ার্ড ভুল। আবার ঠিক করে দাও।", "emailNotConfirmed": "এই ইমেইলটা এখনো নিশ্চিত করা হয়নি। Supabase ড্যাশবোর্ড থেকে ব্যবহারকারীকে নিশ্চিত করো।", "loginKeyError": "লগইন করা যায়নি। Anon key-টা ঠিক আছে কিনা দেখো, তারপর ইমেইল/পাসওয়ার্ড আবার দাও।", "loginFail": "লগইন করা যায়নি।{msg} আবার চেষ্টা করো।", "emailPasswordRequired": "ইমেইল আর পাসওয়ার্ড দাও।", "sessionExpired": "লগইনের মেয়াদ শেষ। আবার লগইন করো।", "loginFirst": "আগে লগইন করো।", "noPermission": "লগইনের মেয়াদ শেষ বা অনুমতি নেই। লগআউট করে আবার লগইন করো।", "tableNotFound": "ডাটাবেস টেবিল পাওয়া যায়নি। Supabase-এ সেটআপ SQL-টা চালানো হয়েছে কিনা দেখো।", "dataFail": "ডেটা সেভ/লোড করা যায়নি।{msg} আবার চেষ্টা করো।", "studentSaveFail": "শিক্ষার্থী সেভ করা যায়নি। আবার চেষ্টা করো।", "today": "আজ {x}", "calEnglish": "ইংরেজি", "calBangla": "বাংলা", "calHijri": "আরবি (হিজরি)", "navGallery": "ছবি গ্যালারি","galleryTitle": "ছবি গ্যালারি","gallerySearchPh": "নাম খোঁজো","galleryCount": "{with} জনের ছবি আছে, {without} জনের ছবি নেই","galleryEmpty": "এখনো কোনো শিক্ষার্থীর ছবি নেই। শিক্ষার্থী যোগ/সম্পাদনার সময় ছবি দাও।","galleryNoMatch": "খোঁজ অনুযায়ী কাউকে পাওয়া যায়নি।","noPhoto": "ছবি নেই","close": "বন্ধ করো","schoolEmail": "স্কুলের ইমেইল","badEmail": "ইমেইলটা ঠিক মনে হচ্ছে না। ঠিক করে লেখো, বা খালি রাখো।","emailNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইমেইল সেভ হয়নি। ইমেইল সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-email.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।","schoolNameEn": "স্কুলের ইংরেজি নাম","schoolNameEnNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইংরেজি নাম সেভ হয়নি। ইংরেজি নাম সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।","schoolSlogan": "স্কুলের স্লোগান","schoolSloganEn": "স্কুলের ইংরেজি স্লোগান","sloganNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু স্লোগান সেভ হয়নি। স্লোগান সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।","csvHeaders": ["নাম", "শ্রেণি", "শাখা", "রোল", "অভিভাবক", "মোবাইল", "ঠিকানা", "মাসিক বেতন"]},en:{"appUpdate": "App update", "checkUpdate": "Check for updates", "updateAvailable": "Update available", "updateNow": "Update now", "updateLater": "Later", "updateChecking": "Checking for updates…", "updateUpToDate": "The software is up to date. No new update.", "updateCheckFail": "Could not check for updates. Check your internet and try again.", "updateDownloading": "Downloading update…", "updateDone": "Update complete.", "updateFail": "Update failed. Check your internet and try again.", "updateBrowserNote": "The new file has downloaded. Open the new student-online.html from Downloads to use the update. You can delete the old file.", "currentVersion": "Current version: {v}", "newVersionNotes": "Version {v} is available.", "subtitle": "Online software — same data on every device", "logout": "Logout", "totalStudents": "Total students", "todayPresent": "Today's attendance (present)", "monthCollected": "Fees collected this month", "monthDue": "Due this month", "quickActions": "Quick actions", "newStudentBtn": "+ New student", "takeAttendance": "Take attendance", "collectFees": "Collect fees", "dashNote": "Data is saved online — the same data shows on phone, laptop and web. Still, download a backup (JSON) from Settings now and then.", "studentList": "Student list", "searchPh": "Search name / roll / mobile", "addStudent": "+ Add student", "csvDownload": "Download CSV", "printList": "Print list", "studentName": "Student name *", "studentPhoto": "Student photo", "removePhoto": "Remove photo", "photoHint": "Add a photo from the gallery or camera. It will be saved smaller.", "classWord": "Class *", "classPh": "e.g. 5", "section": "Section", "roll": "Roll", "guardianName": "Guardian name", "mobile": "Mobile number", "address": "Address", "dob": "Date of birth", "gender": "Gender", "choose": "Choose", "boy": "Boy", "girl": "Girl", "monthlyFee": "Monthly fee (৳)", "save": "Save", "cancel": "Cancel", "attendanceTitle": "Attendance", "date": "Date", "classPlain": "Class", "allPresent": "All present", "allAbsent": "All absent", "feesTitle": "Fees", "month": "Month", "enterMarks": "Enter marks", "examName": "Exam name", "examPh": "e.g. 1st Term", "subject": "Subject", "subjectPh": "Bangla", "fullMarks": "Full marks", "saveMarks": "Save marks", "resultTitle": "Result / Merit list", "exam": "Exam", "settings": "Settings", "schoolName": "School name", "schoolAddress": "School address", "schoolPhone": "School phone", "defaultFee": "Default monthly fee (৳)", "language": "Language", "languageNote": "Choose the language for this device.", "onlineConn": "Online connection", "connNote": "Data stays on the Supabase server. Log in with the same URL, key and login on another device to see the same data.", "changeConnection": "Change connection", "schoolLogo": "School logo", "logoNote": "The logo shows at the top, on the ID card and on the marksheet. Change it here if you want another logo.", "changeLogo": "Change logo", "restoreLogo": "Restore previous logo", "backup": "Backup", "backupNote": "Download the online data as a file. Restoring a backup from the offline app adds those students online.", "backupDownload": "Download backup (JSON)", "backupRestore": "Restore from backup", "danger": "Careful", "dangerNote": "Deleting data here deletes it from the server — it will be gone from every device. Keep a backup first.", "wipeAll": "Delete all data", "navDash": "Dashboard", "navStudents": "Students", "navAtt": "Attendance", "navFees": "Fees", "navResult": "Result", "navSettings": "Settings", "setupTitle": "Online connection setup", "setupNote": "First time on this device, enter the Supabase details. Once is enough; it will not ask again.", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "Find these in the Supabase dashboard under Settings > API. Use the \"anon public\" key, not the service_role key.", "setupBtn": "Save and go to login", "loginTitle": "Log in", "loginNote": "Log in to see the school data.", "email": "Email", "password": "Password", "loginBtn": "Log in", "forgotNote": "Forgot the password? Change it from the Supabase dashboard.", "appTitle": "Student Management", "school": "School", "allClasses": "All classes", "chooseClass": "Choose class", "classX": "Class {x}", "rollX": "Roll: {x}", "rollPlain": "Roll {x}", "noStudents": "No students yet. Add a student above.", "name": "Name", "guardianMobile": "Guardian / Mobile", "edit": "Edit", "idPrint": "Print ID", "idPdf": "ID PDF", "delete": "Delete", "newStudent": "New student", "editStudent": "Edit student", "addPhoto": "Add photo", "changePhoto": "Change photo", "addStudentFirst": "Add a student first.", "present": "Present", "absent": "Absent", "remaining": "Remaining", "attendanceWord": "Attendance", "studentWord": "Student", "collected": "Collected", "dueWord": "Due", "feePaidDue": "Fee / Paid / Due", "collect": "Collect money", "paidOff": "Paid", "collectBtn": "Collect", "fullBtn": "Full amount", "chooseClassFirst": "Choose a class first to enter marks.", "noStudentClass": "No students in this class.", "marks": "Marks", "marksPh": "Marks", "noExam": "No exams yet", "enterMarksFirst": "Enter marks first, then the result will show.", "noMarksExam": "No marks for this exam.", "merit": "Merit", "total": "Total", "grade": "Grade", "marksheetPrint": "Print marksheet", "marksheetPdf": "Marksheet PDF", "idCard": "Student ID Card", "guardian": "Guardian", "marksheet": "Marksheet", "percentage": "Percentage", "meritPosition": "Merit position", "studentListPrint": "Student List", "noStudent": "No students.", "dateWord": "Date", "guardianSign": "Guardian's signature", "headSign": "Head teacher's signature", "loading": "Loading data…", "somethingWrong": "Something went wrong. Please try again.", "notLoggedIn": "Not logged in", "loginAs": "Login: {x}", "server": "Server: {x}", "loggingIn": "Logging in…", "logoutConfirm": "Log out? Data stays on the server; log in again to get it back.", "resetConfirm": "Change the connection? The server details will be removed from this device; data stays on the server. You will need to enter the URL and key again.", "loadFail": "Could not load data. Please log in again.", "savingLogo": "Saving logo…", "logoSaved": "New logo set. It will show on every device.", "logoBadFile": "That file could not be used as a logo.", "logoRestored": "Restored the previous school logo.", "nameClassRequired": "Name and class are required.", "savingStudent": "Saving student…", "deleteConfirm": "Delete {name}? Their attendance, fees and marks will also be deleted.", "deleting": "Deleting…", "savingAtt": "Saving attendance…", "savingFee": "Saving fees…", "enterAmount": "Enter how much money was paid.", "examSubjectClassRequired": "Exam name, subject and class are required.", "noMarksEntered": "No marks were entered.", "savingMarks": "Saving marks…", "marksSaved": "Marks saved for {n} students.", "savingSettings": "Saving settings…", "settingsSaved": "Settings saved.", "wipeConfirm1": "Really delete all data? Without a backup it cannot be restored.", "wipeConfirm2": "Think again — all students, attendance, fees and marks will be deleted from the server, on every device.", "wiping": "Deleting data…", "wiped": "All data has been deleted.", "badBackup": "That file is not a valid backup file.", "importConfirm": "{n} students from the backup will be added online. Current data will not be deleted. OK?", "importing": "Restoring backup…", "imported": "Backup restored. Total students: {n}", "photoBadFile": "That file could not be used as a photo. Choose another photo.", "photoReadFail": "The photo could not be read. Please try again.", "marksheetNotFound": "Marksheet data not found.", "pdfFail": "Could not make the PDF. Please try again.", "badUrl": "The Project URL is not right. It should look like: https://xxxxxxxx.supabase.co", "badKey": "The anon key does not look right. Copy the full \"anon public\" key from Supabase and paste it.", "netError": "No internet connection, or the Project URL is wrong. Check the internet and try again.", "setupFirst": "Set up the connection first.", "badCredentials": "Wrong email or password. Please try again.", "emailNotConfirmed": "This email is not confirmed yet. Confirm the user from the Supabase dashboard.", "loginKeyError": "Could not log in. Check the anon key, then enter email/password again.", "loginFail": "Could not log in.{msg} Please try again.", "emailPasswordRequired": "Enter email and password.", "sessionExpired": "Your login has expired. Please log in again.", "loginFirst": "Please log in first.", "noPermission": "Your login has expired or you do not have permission. Log out and log in again.", "tableNotFound": "Database table not found. Check that the setup SQL was run in Supabase.", "dataFail": "Could not save/load data.{msg} Please try again.", "studentSaveFail": "Could not save the student. Please try again.", "today": "Today is {x}", "calEnglish": "English", "calBangla": "Bangla", "calHijri": "Arabic (Hijri)", "navGallery": "Photo Gallery","galleryTitle": "Photo Gallery","gallerySearchPh": "Search name","galleryCount": "{with} with photo, {without} without photo","galleryEmpty": "No student photos yet. Add a photo when adding/editing a student.","galleryNoMatch": "No one matches the search.","noPhoto": "No photo","close": "Close","schoolEmail": "School email","badEmail": "That email does not look right. Fix it, or leave it empty.","emailNeedsUpdate": "Other settings were saved, but the email was not. To save the email, run the supabase-update-email.sql file once in the Supabase dashboard SQL Editor, then save again.","schoolNameEn": "School name (English)","schoolNameEnNeedsUpdate": "Other settings were saved, but the English name was not. To save the English name, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.","schoolSlogan": "School slogan","schoolSloganEn": "School slogan (English)","sloganNeedsUpdate": "Other settings were saved, but the slogan was not. To save the slogan, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.","csvHeaders": ["Name", "Class", "Section", "Roll", "Guardian", "Mobile", "Address", "Monthly Fee"]}};
+var I18N={"bn": {"appUpdate": "অ্যাপ আপডেট", "checkUpdate": "আপডেট চেক করো", "updateAvailable": "নতুন আপডেট আছে", "updateNow": "আপডেট করো", "updateLater": "পরে", "updateChecking": "আপডেট চেক হচ্ছে…", "updateUpToDate": "সফটওয়্যার আপডেট আছে। নতুন আপডেট নেই।", "updateCheckFail": "আপডেট চেক করা যায়নি। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "updateDownloading": "আপডেট ডাউনলোড হচ্ছে…", "updateDone": "আপডেট হয়ে গেছে।", "updateFail": "আপডেট করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।", "updateBrowserNote": "নতুন ফাইল ডাউনলোড হয়েছে। Downloads থেকে নতুন student-online.html ফাইলটা খুললেই আপডেট চলবে। পুরনো ফাইলটা মুছে ফেলতে পারো।", "currentVersion": "এখনকার সংস্করণ: {v}", "newVersionNotes": "নতুন সংস্করণ {v} এসেছে।", "subtitle": "অনলাইন সফটওয়্যার — সব ডিভাইসে এক ডেটা", "logout": "লগআউট", "totalStudents": "মোট শিক্ষার্থী", "todayPresent": "আজকের হাজিরা (উপস্থিত)", "monthCollected": "এই মাসে বেতন আদায়", "monthDue": "এই মাসে বকেয়া", "quickActions": "দ্রুত কাজ", "newStudentBtn": "+ নতুন শিক্ষার্থী", "takeAttendance": "হাজিরা নাও", "collectFees": "বেতন নাও", "dashNote": "ডেটা অনলাইনে সেভ থাকে — ফোন, ল্যাপটপ, ওয়েব সব জায়গায় এক ডেটা দেখাবে। তাও মাঝে মাঝে সেটিংস থেকে ব্যাকআপ (JSON) ডাউনলোড করে রাখা ভালো।", "studentList": "শিক্ষার্থীর তালিকা", "searchPh": "নাম / রোল / মোবাইল খোঁজো", "addStudent": "+ শিক্ষার্থী যোগ করো", "csvDownload": "CSV ডাউনলোড", "printList": "তালিকা প্রিন্ট", "studentName": "শিক্ষার্থীর নাম *", "studentPhoto": "শিক্ষার্থীর ছবি", "removePhoto": "ছবি মুছে দাও", "photoHint": "গ্যালারি থেকে বা ক্যামেরা দিয়ে ছবি দাও। ছবি ছোট করে সেভ হবে।", "classWord": "শ্রেণি *", "classPh": "যেমন: ৫", "section": "শাখা", "roll": "রোল", "guardianName": "অভিভাবকের নাম", "mobile": "মোবাইল নম্বর", "address": "ঠিকানা", "dob": "জন্ম তারিখ", "gender": "লিঙ্গ", "choose": "বাছো", "boy": "ছেলে", "girl": "মেয়ে", "monthlyFee": "মাসিক বেতন (৳)", "save": "সেভ করো", "cancel": "বাদ দাও", "attendanceTitle": "হাজিরা", "date": "তারিখ", "classPlain": "শ্রেণি", "allPresent": "সবাই উপস্থিত", "allAbsent": "সবাই অনুপস্থিত", "feesTitle": "বেতন", "month": "মাস", "enterMarks": "নম্বর বসাও", "examName": "পরীক্ষার নাম", "examPh": "যেমন: প্রথম সাময়িক", "subject": "বিষয়", "subjectPh": "বাংলা", "fullMarks": "পূর্ণমান", "saveMarks": "নম্বর সেভ করো", "resultTitle": "ফলাফল / মেধা তালিকা", "exam": "পরীক্ষা", "settings": "সেটিংস", "schoolName": "স্কুলের নাম", "schoolAddress": "স্কুলের ঠিকানা", "schoolPhone": "স্কুলের ফোন", "defaultFee": "সাধারণ মাসিক বেতন (৳)", "language": "ভাষা", "languageNote": "এই ডিভাইসে কোন ভাষায় দেখাবে বাছো।", "onlineConn": "অনলাইন সংযোগ", "connNote": "ডেটা Supabase সার্ভারে থাকে। অন্য ডিভাইসেও একই URL, key আর লগইন দিয়ে ঢুকলেই এক ডেটা দেখাবে।", "changeConnection": "সংযোগ বদলাও", "schoolLogo": "স্কুলের লোগো", "logoNote": "লোগোটা উপরে, আইডি কার্ডে আর নম্বরপত্রে দেখাবে। অন্য লোগো চাইলে এখান থেকে বদলে নাও।", "changeLogo": "লোগো বদলাও", "restoreLogo": "আগের লোগোতে ফেরত যাও", "backup": "ব্যাকআপ", "backupNote": "অনলাইন ডেটা একটা ফাইলে ডাউনলোড করে রাখো। অফলাইন অ্যাপ থেকে আনা ব্যাকআপ ফাইল এখানে বসালে সেই শিক্ষার্থীরা অনলাইনে যোগ হয়ে যাবে।", "backupDownload": "ব্যাকআপ ডাউনলোড (JSON)", "backupRestore": "ব্যাকআপ থেকে ফেরত আনো", "danger": "সাবধানে", "dangerNote": "এখানে ডেটা মুছলে সার্ভার থেকেই মুছবে — সব ডিভাইসেই মুছে যাবে। তাই আগে ব্যাকআপ রাখা জরুরি।", "wipeAll": "সব ডেটা মুছে ফেলো", "navDash": "ড্যাশবোর্ড", "navStudents": "শিক্ষার্থী", "navAtt": "হাজিরা", "navFees": "বেতন", "navResult": "ফলাফল", "navSettings": "সেটিংস", "setupTitle": "অনলাইন সংযোগ সেটআপ", "setupNote": "প্রথমবার এই ডিভাইসে Supabase-এর তথ্য বসাতে হবে। একবার বসালেই হবে, পরে আর চাইবে না।", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "এগুলো Supabase ড্যাশবোর্ডের Settings > API-তে পাবে। \"anon public\" key-টাই বসাও, service_role key নয়।", "setupBtn": "সেভ করে লগইনে যাও", "loginTitle": "লগইন করো", "loginNote": "স্কুলের ডেটা দেখতে লগইন করতে হবে।", "email": "ইমেইল", "password": "পাসওয়ার্ড", "loginBtn": "লগইন", "forgotNote": "পাসওয়ার্ড ভুলে গেলে Supabase ড্যাশবোর্ড থেকে বদলে নাও।", "appTitle": "শিক্ষার্থী ব্যবস্থাপনা", "school": "স্কুল", "allClasses": "সব শ্রেণি", "chooseClass": "শ্রেণি বাছো", "classX": "শ্রেণি {x}", "rollX": "রোল: {x}", "rollPlain": "রোল {x}", "noStudents": "কোনো শিক্ষার্থী নেই। উপর থেকে শিক্ষার্থী যোগ করো।", "name": "নাম", "guardianMobile": "অভিভাবক / মোবাইল", "edit": "সম্পাদনা", "idPrint": "আইডি প্রিন্ট", "idPdf": "আইডি PDF", "delete": "মুছো", "newStudent": "নতুন শিক্ষার্থী", "editStudent": "শিক্ষার্থী সম্পাদনা", "addPhoto": "ছবি দাও", "changePhoto": "ছবি বদলাও", "addStudentFirst": "আগে শিক্ষার্থী যোগ করো।", "present": "উপস্থিত", "absent": "অনুপস্থিত", "remaining": "বাকি", "attendanceWord": "হাজিরা", "studentWord": "শিক্ষার্থী", "collected": "আদায়", "dueWord": "বকেয়া", "feePaidDue": "বেতন / জমা / বকেয়া", "collect": "টাকা নাও", "paidOff": "পরিশোধ", "collectBtn": "জমা", "fullBtn": "পুরোটা", "chooseClassFirst": "নম্বর বসাতে আগে শ্রেণি বাছো।", "noStudentClass": "এই শ্রেণিতে শিক্ষার্থী নেই।", "marks": "নম্বর", "marksPh": "নম্বর", "noExam": "কোনো পরীক্ষা নেই", "enterMarksFirst": "আগে নম্বর বসাও, তারপর ফলাফল দেখাবে।", "noMarksExam": "এই পরীক্ষায় নম্বর নেই।", "merit": "মেধা", "total": "মোট", "grade": "গ্রেড", "marksheetPrint": "নম্বরপত্র প্রিন্ট", "marksheetPdf": "নম্বরপত্র PDF", "idCard": "শিক্ষার্থী আইডি কার্ড", "guardian": "অভিভাবক", "marksheet": "নম্বরপত্র", "percentage": "শতাংশ", "meritPosition": "মেধা স্থান", "studentListPrint": "শিক্ষার্থীর তালিকা", "noStudent": "শিক্ষার্থী নেই।", "dateWord": "তারিখ", "guardianSign": "অভিভাবকের স্বাক্ষর", "headSign": "প্রধান শিক্ষকের স্বাক্ষর", "loading": "ডেটা লোড হচ্ছে…", "somethingWrong": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করো।", "notLoggedIn": "লগইন করা নেই", "loginAs": "লগইন: {x}", "server": "সার্ভার: {x}", "loggingIn": "লগইন হচ্ছে…", "logoutConfirm": "লগআউট করবে? ডেটা সার্ভারেই থাকবে, আবার লগইন করলেই পাবে।", "resetConfirm": "সংযোগ বদলাবে? এই ডিভাইস থেকে সার্ভারের তথ্য মুছে যাবে, ডেটা সার্ভারেই থাকবে। নতুন করে URL আর key বসাতে হবে।", "loadFail": "ডেটা লোড করা যায়নি। আবার লগইন করো।", "savingLogo": "লোগো সেভ হচ্ছে…", "logoSaved": "নতুন লোগো বসানো হয়েছে। সব ডিভাইসেই দেখাবে।", "logoBadFile": "এই ফাইলটা লোগো হিসেবে নেওয়া যায়নি।", "logoRestored": "আগের স্কুল লোগোতে ফেরত যাওয়া হয়েছে।", "nameClassRequired": "নাম আর শ্রেণি দিতে হবে।", "savingStudent": "শিক্ষার্থী সেভ হচ্ছে…", "deleteConfirm": "{name}-কে মুছবে? তার হাজিরা, বেতন আর নম্বরও মুছে যাবে।", "deleting": "মোছা হচ্ছে…", "savingAtt": "হাজিরা সেভ হচ্ছে…", "savingFee": "বেতন সেভ হচ্ছে…", "enterAmount": "কত টাকা জমা, সেটা লেখো।", "examSubjectClassRequired": "পরীক্ষার নাম, বিষয় আর শ্রেণি দিতে হবে।", "noMarksEntered": "কোনো নম্বর বসানো হয়নি।", "savingMarks": "নম্বর সেভ হচ্ছে…", "marksSaved": "{n} জনের নম্বর সেভ হয়েছে।", "savingSettings": "সেটিংস সেভ হচ্ছে…", "settingsSaved": "সেটিংস সেভ হয়েছে।", "wipeConfirm1": "সত্যি সব ডেটা মুছে ফেলবে? ব্যাকআপ না থাকলে ফেরত আনা যাবে না।", "wipeConfirm2": "আরেকবার ভাবো — সার্ভার থেকে সব শিক্ষার্থী, হাজিরা, বেতন, নম্বর মুছে যাবে। সব ডিভাইসেই মুছে যাবে।", "wiping": "ডেটা মোছা হচ্ছে…", "wiped": "সব ডেটা মুছে ফেলা হয়েছে।", "badBackup": "এই ফাইলটা ঠিক ব্যাকআপ ফাইল নয়।", "importConfirm": "ব্যাকআপের {n} জন শিক্ষার্থী অনলাইনে যোগ হবে। এখনকার ডেটা মুছবে না। ঠিক আছে?", "importing": "ব্যাকআপ বসানো হচ্ছে…", "imported": "ব্যাকআপ বসানো হয়েছে। মোট শিক্ষার্থী: {n}", "photoBadFile": "এই ফাইলটা ছবি হিসেবে নেওয়া যায়নি। অন্য ছবি দাও।", "photoReadFail": "ছবিটা পড়া যায়নি। আবার চেষ্টা করো।", "marksheetNotFound": "নম্বরপত্রের ডেটা পাওয়া যায়নি।", "pdfFail": "PDF বানানো যায়নি। আবার চেষ্টা করো।", "badUrl": "Project URL-টা ঠিক নেই। দেখতে এমন হবে: https://xxxxxxxx.supabase.co", "badKey": "Anon key-টা ঠিক মনে হচ্ছে না। Supabase থেকে \"anon public\" key-টা পুরো কপি করে বসাও।", "netError": "ইন্টারনেট সংযোগ পাওয়া যায়নি, বা Project URL-টা ভুল। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করো।", "setupFirst": "আগে সংযোগ সেটআপ করো।", "badCredentials": "ইমেইল বা পাসওয়ার্ড ভুল। আবার ঠিক করে দাও।", "emailNotConfirmed": "এই ইমেইলটা এখনো নিশ্চিত করা হয়নি। Supabase ড্যাশবোর্ড থেকে ব্যবহারকারীকে নিশ্চিত করো।", "loginKeyError": "লগইন করা যায়নি। Anon key-টা ঠিক আছে কিনা দেখো, তারপর ইমেইল/পাসওয়ার্ড আবার দাও।", "loginFail": "লগইন করা যায়নি।{msg} আবার চেষ্টা করো।", "emailPasswordRequired": "ইমেইল আর পাসওয়ার্ড দাও।", "sessionExpired": "লগইনের মেয়াদ শেষ। আবার লগইন করো।", "loginFirst": "আগে লগইন করো।", "noPermission": "লগইনের মেয়াদ শেষ বা অনুমতি নেই। লগআউট করে আবার লগইন করো।", "tableNotFound": "ডাটাবেস টেবিল পাওয়া যায়নি। Supabase-এ সেটআপ SQL-টা চালানো হয়েছে কিনা দেখো।", "dataFail": "ডেটা সেভ/লোড করা যায়নি।{msg} আবার চেষ্টা করো।", "studentSaveFail": "শিক্ষার্থী সেভ করা যায়নি। আবার চেষ্টা করো।", "today": "আজ {x}", "calEnglish": "ইংরেজি", "calBangla": "বাংলা", "calHijri": "আরবি (হিজরি)", "navGallery": "ছবি গ্যালারি", "galleryTitle": "ছবি গ্যালারি", "gallerySearchPh": "নাম খোঁজো", "galleryCount": "{with} জনের ছবি আছে, {without} জনের ছবি নেই", "galleryEmpty": "এখনো কোনো শিক্ষার্থীর ছবি নেই। শিক্ষার্থী যোগ/সম্পাদনার সময় ছবি দাও।", "galleryNoMatch": "খোঁজ অনুযায়ী কাউকে পাওয়া যায়নি।", "noPhoto": "ছবি নেই", "close": "বন্ধ করো", "schoolEmail": "স্কুলের ইমেইল", "badEmail": "ইমেইলটা ঠিক মনে হচ্ছে না। ঠিক করে লেখো, বা খালি রাখো।", "emailNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইমেইল সেভ হয়নি। ইমেইল সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-email.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "schoolNameEn": "স্কুলের ইংরেজি নাম", "schoolNameEnNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু ইংরেজি নাম সেভ হয়নি। ইংরেজি নাম সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "schoolSlogan": "স্কুলের স্লোগান", "schoolSloganEn": "স্কুলের ইংরেজি স্লোগান", "sloganNeedsUpdate": "বাকি সেটিংস সেভ হয়েছে, কিন্তু স্লোগান সেভ হয়নি। স্লোগান সেভ করতে একবার Supabase ড্যাশবোর্ডের SQL Editor-এ supabase-update-v240.sql ফাইলের লেখাটা চালাতে হবে। তারপর আবার সেভ করো।", "csvHeaders": ["নাম", "শ্রেণি", "শাখা", "রোল", "অভিভাবক", "মোবাইল", "ঠিকানা", "মাসিক বেতন"], "navDocs": "কাগজপত্র", "docsTitle": "কাগজপত্র", "feeReceipt": "বেতন রশিদ", "admitCard": "পরীক্ষার প্রবেশপত্র", "seatPlan": "সিট প্ল্যান", "designChoose": "ডিজাইন বাছো", "designN": "ডিজাইন {n}", "printBtn": "প্রিন্ট", "printAllBtn": "সব প্রিন্ট", "pdfDownload": "PDF ডাউনলোড", "receiptNo": "রশিদ নং", "studentNamePlain": "শিক্ষার্থীর নাম", "description": "বিবরণ", "takaWord": "টাকা", "monthlyFeePlain": "মাসিক বেতন", "paidWord": "জমা", "totalPaid": "সর্বমোট জমা", "inWords": "কথায়", "receiverSign": "আদায়কারীর স্বাক্ষর", "guardianCopyNote": "এটি অভিভাবক কপি। রশিদটি যত্নে সংরক্ষণ করুন।", "session": "সেশন", "allStudentsClass": "শ্রেণির সবাই", "routineLabel": "পরীক্ষার রুটিন (প্রতি লাইনে: তারিখ | বিষয় | সময়)", "timeWord": "সময়", "photoWord": "ছবি", "instructions": "নির্দেশনা", "admitInstructions": "পরীক্ষার হলে প্রবেশপত্র সঙ্গে আনতে হবে। পরীক্ষা শুরুর ৩০ মিনিট আগে আসন গ্রহণ করতে হবে। মোবাইল ফোন আনা যাবে না।", "roomNo": "কক্ষ নং", "columns": "কলাম", "rowsWord": "সারি", "firstClass": "প্রথম শ্রেণি", "secondClass": "দ্বিতীয় শ্রেণি (মেশানোর জন্য)", "noSecondClass": "দ্বিতীয় শ্রেণি নেই", "pageOf": "পৃষ্ঠা {a} / {b}", "classTeacherSign": "শ্রেণি শিক্ষকের স্বাক্ষর", "invigilatorSign": "পরিদর্শকের স্বাক্ষর", "obtainedMarks": "প্রাপ্ত নম্বর", "gradePoint": "গ্রেড পয়েন্ট", "gpaWord": "GPA", "remarks": "মন্তব্য", "remarkExcellent": "খুব ভালো ফলাফল। এভাবেই এগিয়ে যাও।", "remarkGood": "ভালো ফলাফল। আরো মনোযোগ দিলে আরো ভালো হবে।", "remarkAverage": "মোটামুটি ফলাফল। নিয়মিত পড়াশোনা করো।", "remarkWeak": "আরো পরিশ্রম করতে হবে। শিক্ষকের পরামর্শ নাও।", "chooseStudentFirst": "আগে শিক্ষার্থী বাছো।", "docPreviewEmpty": "তথ্য বাছলেই এখানে দেখাবে।", "receiptBtn": "রশিদ"}, "en": {"appUpdate": "App update", "checkUpdate": "Check for updates", "updateAvailable": "Update available", "updateNow": "Update now", "updateLater": "Later", "updateChecking": "Checking for updates…", "updateUpToDate": "The software is up to date. No new update.", "updateCheckFail": "Could not check for updates. Check your internet and try again.", "updateDownloading": "Downloading update…", "updateDone": "Update complete.", "updateFail": "Update failed. Check your internet and try again.", "updateBrowserNote": "The new file has downloaded. Open the new student-online.html from Downloads to use the update. You can delete the old file.", "currentVersion": "Current version: {v}", "newVersionNotes": "Version {v} is available.", "subtitle": "Online software — same data on every device", "logout": "Logout", "totalStudents": "Total students", "todayPresent": "Today's attendance (present)", "monthCollected": "Fees collected this month", "monthDue": "Due this month", "quickActions": "Quick actions", "newStudentBtn": "+ New student", "takeAttendance": "Take attendance", "collectFees": "Collect fees", "dashNote": "Data is saved online — the same data shows on phone, laptop and web. Still, download a backup (JSON) from Settings now and then.", "studentList": "Student list", "searchPh": "Search name / roll / mobile", "addStudent": "+ Add student", "csvDownload": "Download CSV", "printList": "Print list", "studentName": "Student name *", "studentPhoto": "Student photo", "removePhoto": "Remove photo", "photoHint": "Add a photo from the gallery or camera. It will be saved smaller.", "classWord": "Class *", "classPh": "e.g. 5", "section": "Section", "roll": "Roll", "guardianName": "Guardian name", "mobile": "Mobile number", "address": "Address", "dob": "Date of birth", "gender": "Gender", "choose": "Choose", "boy": "Boy", "girl": "Girl", "monthlyFee": "Monthly fee (৳)", "save": "Save", "cancel": "Cancel", "attendanceTitle": "Attendance", "date": "Date", "classPlain": "Class", "allPresent": "All present", "allAbsent": "All absent", "feesTitle": "Fees", "month": "Month", "enterMarks": "Enter marks", "examName": "Exam name", "examPh": "e.g. 1st Term", "subject": "Subject", "subjectPh": "Bangla", "fullMarks": "Full marks", "saveMarks": "Save marks", "resultTitle": "Result / Merit list", "exam": "Exam", "settings": "Settings", "schoolName": "School name", "schoolAddress": "School address", "schoolPhone": "School phone", "defaultFee": "Default monthly fee (৳)", "language": "Language", "languageNote": "Choose the language for this device.", "onlineConn": "Online connection", "connNote": "Data stays on the Supabase server. Log in with the same URL, key and login on another device to see the same data.", "changeConnection": "Change connection", "schoolLogo": "School logo", "logoNote": "The logo shows at the top, on the ID card and on the marksheet. Change it here if you want another logo.", "changeLogo": "Change logo", "restoreLogo": "Restore previous logo", "backup": "Backup", "backupNote": "Download the online data as a file. Restoring a backup from the offline app adds those students online.", "backupDownload": "Download backup (JSON)", "backupRestore": "Restore from backup", "danger": "Careful", "dangerNote": "Deleting data here deletes it from the server — it will be gone from every device. Keep a backup first.", "wipeAll": "Delete all data", "navDash": "Dashboard", "navStudents": "Students", "navAtt": "Attendance", "navFees": "Fees", "navResult": "Result", "navSettings": "Settings", "setupTitle": "Online connection setup", "setupNote": "First time on this device, enter the Supabase details. Once is enough; it will not ask again.", "projectUrl": "Supabase Project URL", "anonKey": "Anon public key", "setupHint": "Find these in the Supabase dashboard under Settings > API. Use the \"anon public\" key, not the service_role key.", "setupBtn": "Save and go to login", "loginTitle": "Log in", "loginNote": "Log in to see the school data.", "email": "Email", "password": "Password", "loginBtn": "Log in", "forgotNote": "Forgot the password? Change it from the Supabase dashboard.", "appTitle": "Student Management", "school": "School", "allClasses": "All classes", "chooseClass": "Choose class", "classX": "Class {x}", "rollX": "Roll: {x}", "rollPlain": "Roll {x}", "noStudents": "No students yet. Add a student above.", "name": "Name", "guardianMobile": "Guardian / Mobile", "edit": "Edit", "idPrint": "Print ID", "idPdf": "ID PDF", "delete": "Delete", "newStudent": "New student", "editStudent": "Edit student", "addPhoto": "Add photo", "changePhoto": "Change photo", "addStudentFirst": "Add a student first.", "present": "Present", "absent": "Absent", "remaining": "Remaining", "attendanceWord": "Attendance", "studentWord": "Student", "collected": "Collected", "dueWord": "Due", "feePaidDue": "Fee / Paid / Due", "collect": "Collect money", "paidOff": "Paid", "collectBtn": "Collect", "fullBtn": "Full amount", "chooseClassFirst": "Choose a class first to enter marks.", "noStudentClass": "No students in this class.", "marks": "Marks", "marksPh": "Marks", "noExam": "No exams yet", "enterMarksFirst": "Enter marks first, then the result will show.", "noMarksExam": "No marks for this exam.", "merit": "Merit", "total": "Total", "grade": "Grade", "marksheetPrint": "Print marksheet", "marksheetPdf": "Marksheet PDF", "idCard": "Student ID Card", "guardian": "Guardian", "marksheet": "Marksheet", "percentage": "Percentage", "meritPosition": "Merit position", "studentListPrint": "Student List", "noStudent": "No students.", "dateWord": "Date", "guardianSign": "Guardian's signature", "headSign": "Head teacher's signature", "loading": "Loading data…", "somethingWrong": "Something went wrong. Please try again.", "notLoggedIn": "Not logged in", "loginAs": "Login: {x}", "server": "Server: {x}", "loggingIn": "Logging in…", "logoutConfirm": "Log out? Data stays on the server; log in again to get it back.", "resetConfirm": "Change the connection? The server details will be removed from this device; data stays on the server. You will need to enter the URL and key again.", "loadFail": "Could not load data. Please log in again.", "savingLogo": "Saving logo…", "logoSaved": "New logo set. It will show on every device.", "logoBadFile": "That file could not be used as a logo.", "logoRestored": "Restored the previous school logo.", "nameClassRequired": "Name and class are required.", "savingStudent": "Saving student…", "deleteConfirm": "Delete {name}? Their attendance, fees and marks will also be deleted.", "deleting": "Deleting…", "savingAtt": "Saving attendance…", "savingFee": "Saving fees…", "enterAmount": "Enter how much money was paid.", "examSubjectClassRequired": "Exam name, subject and class are required.", "noMarksEntered": "No marks were entered.", "savingMarks": "Saving marks…", "marksSaved": "Marks saved for {n} students.", "savingSettings": "Saving settings…", "settingsSaved": "Settings saved.", "wipeConfirm1": "Really delete all data? Without a backup it cannot be restored.", "wipeConfirm2": "Think again — all students, attendance, fees and marks will be deleted from the server, on every device.", "wiping": "Deleting data…", "wiped": "All data has been deleted.", "badBackup": "That file is not a valid backup file.", "importConfirm": "{n} students from the backup will be added online. Current data will not be deleted. OK?", "importing": "Restoring backup…", "imported": "Backup restored. Total students: {n}", "photoBadFile": "That file could not be used as a photo. Choose another photo.", "photoReadFail": "The photo could not be read. Please try again.", "marksheetNotFound": "Marksheet data not found.", "pdfFail": "Could not make the PDF. Please try again.", "badUrl": "The Project URL is not right. It should look like: https://xxxxxxxx.supabase.co", "badKey": "The anon key does not look right. Copy the full \"anon public\" key from Supabase and paste it.", "netError": "No internet connection, or the Project URL is wrong. Check the internet and try again.", "setupFirst": "Set up the connection first.", "badCredentials": "Wrong email or password. Please try again.", "emailNotConfirmed": "This email is not confirmed yet. Confirm the user from the Supabase dashboard.", "loginKeyError": "Could not log in. Check the anon key, then enter email/password again.", "loginFail": "Could not log in.{msg} Please try again.", "emailPasswordRequired": "Enter email and password.", "sessionExpired": "Your login has expired. Please log in again.", "loginFirst": "Please log in first.", "noPermission": "Your login has expired or you do not have permission. Log out and log in again.", "tableNotFound": "Database table not found. Check that the setup SQL was run in Supabase.", "dataFail": "Could not save/load data.{msg} Please try again.", "studentSaveFail": "Could not save the student. Please try again.", "today": "Today is {x}", "calEnglish": "English", "calBangla": "Bangla", "calHijri": "Arabic (Hijri)", "navGallery": "Photo Gallery", "galleryTitle": "Photo Gallery", "gallerySearchPh": "Search name", "galleryCount": "{with} with photo, {without} without photo", "galleryEmpty": "No student photos yet. Add a photo when adding/editing a student.", "galleryNoMatch": "No one matches the search.", "noPhoto": "No photo", "close": "Close", "schoolEmail": "School email", "badEmail": "That email does not look right. Fix it, or leave it empty.", "emailNeedsUpdate": "Other settings were saved, but the email was not. To save the email, run the supabase-update-email.sql file once in the Supabase dashboard SQL Editor, then save again.", "schoolNameEn": "School name (English)", "schoolNameEnNeedsUpdate": "Other settings were saved, but the English name was not. To save the English name, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.", "schoolSlogan": "School slogan", "schoolSloganEn": "School slogan (English)", "sloganNeedsUpdate": "Other settings were saved, but the slogan was not. To save the slogan, run the supabase-update-v240.sql file once in the Supabase dashboard SQL Editor, then save again.", "csvHeaders": ["Name", "Class", "Section", "Roll", "Guardian", "Mobile", "Address", "Monthly Fee"], "navDocs": "Documents", "docsTitle": "Documents", "feeReceipt": "Fee Receipt", "admitCard": "Admit Card", "seatPlan": "Seat Plan", "designChoose": "Choose design", "designN": "Design {n}", "printBtn": "Print", "printAllBtn": "Print all", "pdfDownload": "Download PDF", "receiptNo": "Receipt No.", "studentNamePlain": "Student name", "description": "Description", "takaWord": "Taka", "monthlyFeePlain": "Monthly fee", "paidWord": "Paid", "totalPaid": "Total paid", "inWords": "In words", "receiverSign": "Receiver's signature", "guardianCopyNote": "Guardian copy. Please keep this receipt safe.", "session": "Session", "allStudentsClass": "Whole class", "routineLabel": "Exam routine (each line: date | subject | time)", "timeWord": "Time", "photoWord": "Photo", "instructions": "Instructions", "admitInstructions": "Bring this admit card to the exam hall. Take your seat 30 minutes before the exam starts. Mobile phones are not allowed.", "roomNo": "Room No.", "columns": "Columns", "rowsWord": "Rows", "firstClass": "First class", "secondClass": "Second class (to mix)", "noSecondClass": "No second class", "pageOf": "Page {a} / {b}", "classTeacherSign": "Class teacher's signature", "invigilatorSign": "Invigilator's signature", "obtainedMarks": "Obtained", "gradePoint": "Grade point", "gpaWord": "GPA", "remarks": "Remarks", "remarkExcellent": "Excellent result. Keep it up.", "remarkGood": "Good result. More attention will make it even better.", "remarkAverage": "Average result. Study regularly.", "remarkWeak": "Needs more effort. Take the teacher’s advice.", "chooseStudentFirst": "Choose a student first.", "docPreviewEmpty": "Choose the details and it will show here.", "receiptBtn": "Receipt"}};
 var LANG_KEY='schoolOnlineLangV1';
 var LANG='bn';
 try{var _savedLang=localStorage.getItem(LANG_KEY);if(_savedLang==='en'||_savedLang==='bn')LANG=_savedLang;}catch(e){}
@@ -390,7 +494,7 @@ function applyLang(){
  document.querySelectorAll('.langSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===LANG);});
  /* preserve unsaved inputs that refreshAll/renderers would wipe */
  var keep={};
- ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFee','galSearch'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
+ ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFee','galSearch','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
  document.querySelectorAll('input[id^="mk-"],input[id^="pay-"]').forEach(function(el){keep[el.id]=el.value;});
  var formOpen=document.getElementById('studentFormCard').style.display!=='none';
  var editing=!!document.getElementById('fId').value;
@@ -453,7 +557,7 @@ function refreshAll(){
  var _sc=document.getElementById('schoolContact');
  _sc.textContent=_contact;_sc.style.display=_contact?'':'none';
  applyLogo();
- fillClassSelects();renderDash();renderStudents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();
+ fillClassSelects();renderDash();renderStudents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();
  document.getElementById('sSchool').value=DB.settings.schoolName||'';
  document.getElementById('sSchoolEn').value=DB.settings.schoolNameEn||'';
  document.getElementById('sSlogan').value=DB.settings.slogan||DEFAULT_SLOGAN_BN;
@@ -1238,7 +1342,7 @@ function renderAtt(){
  document.getElementById('attSummary').textContent=num(date)+' — '+t('present')+': '+num(p)+', '+t('absent')+': '+num(a)+', '+t('remaining')+': '+num(list.length-p-a);
  el.innerHTML='<table><tr><th>'+esc(t('studentWord'))+'</th><th>'+esc(t('attendanceWord'))+'</th></tr>'+list.map(function(st){
   var v=day[st.id];
-  return '<tr><td><b>'+esc(st.name)+'</b><br><span class="muted">'+esc(t('classX',{x:st.cls}))+(st.section?' ('+esc(st.section)+')':'')+' • '+esc(t('rollPlain',{x:st.roll||'-'}))+'</span></td>'+
+  return '<tr><td><b>'+esc(st.name)+'</b><br><span class="muted">'+esc(t('classX',{x:num(st.cls)}))+(st.section?' ('+esc(st.section)+')':'')+' • '+esc(t('rollPlain',{x:st.roll||'-'}))+'</span></td>'+
   '<td style="white-space:nowrap"><button class="small attbtn '+(v==='P'?'p':'off')+'" onclick="setAtt(\''+st.id+'\',\'P\')">'+esc(t('present'))+'</button> '+
   '<button class="small attbtn '+(v==='A'?'a':'off')+'" onclick="setAtt(\''+st.id+'\',\'A\')">'+esc(t('absent'))+'</button></td></tr>';
  }).join('')+'</table>';
@@ -1261,7 +1365,8 @@ function renderFees(){
   '<td>'+taka(fee)+' / '+taka(p)+' / '+(d?'<span class="due">'+taka(d)+'</span>':'<span class="ok">'+esc(t('paidOff'))+'</span>')+'</td>'+
   '<td style="white-space:nowrap"><input id="pay-'+st.id+'" inputmode="numeric" placeholder="৳" style="width:76px;display:inline-block;padding:8px"> '+
   '<button class="small" onclick="payFee(\''+st.id+'\')">'+esc(t('collectBtn'))+'</button> '+
-  (d?'<button class="small sec" onclick="payFull(\''+st.id+'\')">'+esc(t('fullBtn'))+'</button>':'')+'</td></tr>';
+  (d?'<button class="small sec" onclick="payFull(\''+st.id+'\')">'+esc(t('fullBtn'))+'</button> ':'')+
+  '<button class="small sec" onclick="openReceiptFor(\''+st.id+'\')">'+esc(t('receiptBtn'))+'</button></td></tr>';
  }).join('')+'</table>';
 }
 
@@ -1344,7 +1449,7 @@ function renderGallery(){
  grid.innerHTML='<div class="galGrid">'+list.map(function(st){
   return '<div class="galCard" onclick="openGallery(\''+st.id+'\')">'+
    (st.photo?'<img src="'+esc(st.photo)+'" alt="">':'<div class="galPh">'+esc(initialOf(st.name))+'</div>')+
-   '<b>'+esc(st.name)+'</b><span>'+esc(t('classX',{x:st.cls}))+(st.section?' ('+esc(st.section)+')':'')+
+   '<b>'+esc(st.name)+'</b><span>'+esc(t('classX',{x:num(st.cls)}))+(st.section?' ('+esc(st.section)+')':'')+
    ' • '+esc(t('rollPlain',{x:st.roll||'-'}))+(st.photo?'':'<br>'+esc(t('noPhoto')))+'</span></div>';
  }).join('')+'</div>';
 }
@@ -1384,20 +1489,9 @@ function printIdCard(id){
 function printMarksheet(id){
  var exam=document.getElementById('rExam').value;
  var cf=document.getElementById('rClass').value;
- var rows=resultRows(exam,cf);
- var r=rows.find(function(x){return x.st.id===id;});
+ var r=resultRows(exam,cf).find(function(x){return x.st.id===id;});
  if(!r){alert(t('marksheetNotFound'));return;}
- var subs=r.subjects.slice().sort(function(a,b){return a.subject.localeCompare(b.subject);});
- doPrint('<div class="marksheet"><img class="printLogo" src="'+esc(logoSrc())+'" alt="">'+
- sloganHtml()+'<h3>'+esc(schoolDisplayName('school'))+'</h3>'+contactHtml()+
- '<div class="sub">'+esc(t('marksheet'))+' — '+esc(exam)+'</div>'+
- '<div class="msHead">'+(r.st.photo?'<img class="msPhoto" src="'+esc(r.st.photo)+'" alt="">':'<div class="msPhotoPh">'+esc(initialOf(r.st.name))+'</div>')+
- '<p><b>'+esc(t('name'))+':</b> '+esc(r.st.name)+'<br><b>'+esc(t('classPlain'))+':</b> '+esc(r.st.cls)+(r.st.section?' ('+esc(r.st.section)+')':'')+'<br><b>'+esc(t('roll'))+':</b> '+esc(r.st.roll||'-')+'</p></div>'+
- '<table style="margin-top:14px"><tr><th>'+esc(t('subject'))+'</th><th>'+esc(t('marks'))+'</th><th>'+esc(t('fullMarks'))+'</th><th>'+esc(t('grade'))+'</th></tr>'+
- subs.map(function(m){var pct=m.full?m.marks/m.full*100:0;
-  return '<tr><td>'+esc(m.subject)+'</td><td>'+num(m.marks)+'</td><td>'+num(m.full)+'</td><td>'+gradeOf(pct)+'</td></tr>';}).join('')+
- '<tr><td><b>'+esc(t('total'))+'</b></td><td><b>'+num(r.total)+'</b></td><td><b>'+num(r.full)+'</b></td><td><b>'+r.grade+'</b></td></tr></table>'+
- '<p style="margin-top:14px"><b>'+esc(t('percentage'))+':</b> '+num(r.pct.toFixed(1))+'% &nbsp; <b>'+esc(t('meritPosition'))+':</b> '+num(r.merit)+'</p></div>');
+ doPrint(marksheetHtml(r,exam));
 }
 function printStudentList(){
  var list=sortedStudents(DB.students);
@@ -1570,7 +1664,7 @@ async function downloadIdCardPdf(id){
   var ny=582;
   nl.forEach(function(l){x.fillText(l,W/2,ny);ny+=ns+10;});
   var rows=[
-   [t('classPlain'),st.cls+(st.section?' ('+st.section+')':'')],
+   [t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
    [t('roll'),st.roll||'-'],
    [t('guardian'),st.guardian||'-'],
    [t('mobile'),st.mobile||'-'],
@@ -1608,103 +1702,810 @@ async function downloadMarksheetPdf(id){
  var r=resultRows(exam,cf).find(function(v){return v.st.id===id;});
  if(!r){alert(t('marksheetNotFound'));return;}
  try{
-  var logo=await loadImg(logoSrc());
-  var photo=r.st.photo?await loadImg(r.st.photo):null;
-  var W=1240,H=1754; /* A4 at 150dpi */
-  var c=document.createElement('canvas');c.width=W;c.height=H;
-  var x=c.getContext('2d');
-  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
-  x.strokeStyle='#14713c';x.lineWidth=4;
-  rr(x,34,34,W-68,H-68,18);x.stroke();
-  if(logo)drawContain(x,logo,W/2-70,60,140,140);
-  var school=schoolDisplayName('school');
-  x.textAlign='center';x.fillStyle='#43544a';x.font=pdfFont(400,26);
-  x.fillText(wrapLines(x,schoolSlogan(),W-180,1)[0]||'',W/2,234);
-  x.fillStyle='#14713c';
-  fitSize(x,school,700,54,W-180,30);
-  var sl=wrapLines(x,school,W-180,2);
-  var sy=268;
-  sl.forEach(function(l){x.fillText(l,W/2,sy);sy+=60;});
-  var _contact=[DB.settings.address,DB.settings.phone,DB.settings.email].filter(Boolean).join('  •  ');
-  if(_contact){x.fillStyle='#6b7d70';x.font=pdfFont(400,27);
-   x.fillText(wrapLines(x,_contact,W-180,1)[0],W/2,sy);sy+=40;}
-  x.fillStyle='#43544a';x.font=pdfFont(400,36);
-  x.fillText(wrapLines(x,t('marksheet')+' — '+exam,W-180,1)[0],W/2,sy+2);
-  var divY=sy+34;
-  x.strokeStyle='#14713c';x.lineWidth=3;
-  x.beginPath();x.moveTo(90,divY);x.lineTo(W-90,divY);x.stroke();
-  var infoY=divY+44;
-  drawPhotoBox(x,photo,r.st.name,90,infoY,168,200);
-  var info=[
-   [t('name'),r.st.name],
-   [t('classPlain'),r.st.cls+(r.st.section?' ('+r.st.section+')':'')],
-   [t('roll'),r.st.roll||'-'],
-   [t('guardian'),r.st.guardian||'-'],
-   [t('mobile'),r.st.mobile||'-']
-  ];
-  var iy=infoY+42;
-  x.textAlign='left';
-  info.forEach(function(row){
-   x.font=pdfFont(700,35);x.fillStyle='#43544a';
-   x.fillText(row[0],292,iy);
-   x.fillText(':',478,iy);
-   x.font=pdfFont(400,35);x.fillStyle='#1c2b21';
-   var lines=wrapLines(x,row[1],W-90-512,2);
-   lines.forEach(function(l){x.fillText(l,512,iy);iy+=44;});
-   iy+=8;
+  var mc=await marksheetCanvas(r,exam);
+  canvasesToPdf([{canvas:mc,pageW:595,pageH:842}],'marksheet-'+rollSlug(r.st)+'.pdf');
+ }catch(e){
+  alert(t('pdfFail'));
+ }
+}
+
+/* DOCUMENTS: fee receipt / admit card / seat plan / marksheet, 4 designs each */
+var DOC_DESIGNS={
+ 1:{primary:'#0b7a3e',dark:'#075c2e',accent:'#f58220',soft:'#e7f4ec',header:'white',serif:false},
+ 2:{primary:'#0b4ea2',dark:'#083a7a',accent:'#f58220',soft:'#e8f0fb',header:'band',serif:false},
+ 3:{primary:'#8e1f3c',dark:'#6d1630',accent:'#c9a227',soft:'#fbeef2',header:'frame',serif:true},
+ 4:{primary:'#6d28a8',dark:'#521d80',accent:'#f58220',soft:'#f1eafd',header:'stripe',serif:false}
+};
+var DOC_DESIGN_KEY='schoolDocDesignV1';
+var docDesigns={receipt:1,admit:1,seat:1,marksheet:1};
+try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','marksheet'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});}catch(e){}
+var docTab='receipt';
+function docDesign(type){return DOC_DESIGNS[docDesigns[type]]||DOC_DESIGNS[1];}
+function setDocDesign(type,n){
+ if(!DOC_DESIGNS[n])return;
+ docDesigns[type]=n;
+ try{localStorage.setItem(DOC_DESIGN_KEY,JSON.stringify(docDesigns));}catch(e){}
+ renderDocs();
+}
+function showDocTab(tab){
+ docTab=tab;
+ document.querySelectorAll('.docTabBtn').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});
+ ['receipt','admit','seat','marksheet'].forEach(function(k){
+  var el=document.getElementById('doc-'+k);if(el)el.style.display=(k===tab)?'':'none';
+ });
+ renderDocs();
+}
+function designSelectorHtml(type){
+ var d=docDesign(type);
+ var html='<label>'+esc(t('designChoose'))+'</label><div class="designRow">';
+ [1,2,3,4].forEach(function(n){
+  var p=DOC_DESIGNS[n],on=docDesigns[type]===n;
+  html+='<button type="button" class="designBtn'+(on?' on':'')+'" onclick="setDocDesign(\''+type+'\','+n+')" style="border-color:'+p.primary+';'+(on?'background:'+p.primary+';color:#fff':'color:'+p.primary)+'">'+
+   '<span class="designChip" style="background:linear-gradient(135deg,'+p.primary+' 60%,'+p.accent+' 60%)"></span>'+esc(t('designN',{n:num(n)}))+'</button>';
+ });
+ return html+'</div>';
+}
+function docContact(){return [DB.settings.address,DB.settings.phone,DB.settings.email].filter(Boolean).join(' • ');}
+function docHeaderHtml(design,title,subtitle){
+ var d=design,school=esc(schoolDisplayName('school')),slogan=esc(schoolSlogan()),contact=esc(docContact());
+ var font=d.serif?"font-family:Georgia,'Noto Serif Bengali',serif;":'';
+ var logo='<img src="'+esc(logoSrc())+'" alt="" style="width:74px;height:74px;object-fit:contain;flex:none">';
+ var titlePill;
+ if(d.header==='frame'){
+  titlePill='<div style="text-align:center;margin:14px 0 4px"><span style="display:inline-block;border:2px solid '+d.primary+';color:'+d.primary+';border-radius:24px;padding:6px 30px;font-size:20px;font-weight:700;'+font+'">'+esc(title)+'</span></div>';
+ }else if(d.header==='stripe'){
+  titlePill='<div style="margin:16px 0 4px;border-left:7px solid '+d.accent+';padding-left:12px"><span style="color:'+d.primary+';font-size:23px;font-weight:700;'+font+'">'+esc(title)+'</span></div>';
+ }else{
+  titlePill='<div style="text-align:center;margin:14px 0 4px"><span style="display:inline-block;background:'+d.primary+';color:#fff;border-radius:24px;padding:7px 34px;font-size:20px;font-weight:700;'+font+'">'+esc(title)+'</span></div>';
+ }
+ var sub=subtitle?'<div style="text-align:'+(d.header==='stripe'?'left':'center')+';font-size:17px;font-weight:700;color:'+d.dark+';margin:4px 0 8px;'+(d.header==='stripe'?'padding-left:19px;':'')+font+'">'+esc(subtitle)+'</div>':'';
+ if(d.header==='band'){
+  return '<div style="background:'+d.primary+';color:#fff;margin:-26px -30px 0;padding:16px 30px 14px;display:flex;gap:16px;align-items:center">'+logo+
+   '<div style="flex:1;text-align:center"><div style="font-size:14px;font-style:italic">'+slogan+'</div>'+
+   '<div style="font-size:29px;font-weight:700;line-height:1.25;'+font+'">'+school+'</div>'+
+   (contact?'<div style="font-size:14px;opacity:.92">'+contact+'</div>':'')+'</div><div style="width:74px;flex:none"></div></div>'+
+   '<div style="height:5px;background:'+d.accent+';margin:0 -30px"></div>'+titlePill+sub;
+ }
+ if(d.header==='frame'){
+  return '<div style="text-align:center"><img src="'+esc(logoSrc())+'" alt="" style="width:64px;height:64px;object-fit:contain">'+
+   '<div style="font-size:14px;font-style:italic;color:'+d.primary+'">'+slogan+'</div>'+
+   '<div style="font-size:29px;font-weight:700;color:'+d.primary+';line-height:1.3;'+font+'">'+school+'</div>'+
+   (contact?'<div style="font-size:14px;color:#555">'+contact+'</div>':'')+
+   '<div style="border-top:2px solid '+d.accent+';margin:10px 40px 0;position:relative"><span style="position:absolute;left:50%;top:-8px;width:12px;height:12px;background:'+d.primary+';transform:translateX(-50%) rotate(45deg)"></span></div></div>'+titlePill+sub;
+ }
+ if(d.header==='stripe'){
+  return '<div style="display:flex;gap:16px;align-items:center">'+logo+
+   '<div><div style="font-size:14px;font-style:italic;color:'+d.accent+';font-weight:700">'+slogan+'</div>'+
+   '<div style="font-size:29px;font-weight:700;color:'+d.primary+';line-height:1.25;'+font+'">'+school+'</div>'+
+   (contact?'<div style="font-size:14px;color:#555">'+contact+'</div>':'')+'</div></div>'+
+   '<div style="border-top:3px solid '+d.primary+';border-bottom:1px solid '+d.accent+';height:3px;margin-top:10px"></div>'+titlePill+sub;
+ }
+ return '<div style="display:flex;gap:16px;align-items:center">'+logo+
+  '<div style="flex:1;text-align:center"><div style="font-size:14px;font-style:italic;color:'+d.primary+';font-weight:700">'+slogan+'</div>'+
+  '<div style="font-size:29px;font-weight:700;color:'+d.primary+';line-height:1.25;'+font+'">'+school+'</div>'+
+  (contact?'<div style="font-size:14px;color:#555">'+contact+'</div>':'')+'</div><div style="width:74px;flex:none"></div></div>'+
+  '<div style="border-top:3px solid '+d.primary+';border-bottom:1px solid '+d.accent+';height:3px;margin-top:10px"></div>'+titlePill+sub;
+}
+function docSheetHtml(type,title,subtitle,bodyHtml,minH){
+ var d=docDesign(type);
+ var frame=d.header==='frame'?('border:3px double '+d.accent+';outline:1px solid '+d.primary+';outline-offset:-9px;'):
+  d.header==='stripe'?('border:1px solid #d8d2e8;border-left:9px solid '+d.accent+';'):'border:1px solid #cfd8d2;';
+ return '<div class="docSheet" style="position:relative;width:740px;max-width:none;min-height:'+(minH||470)+'px;background:#fff;color:#1c2b21;padding:26px 30px;overflow:hidden;'+frame+'">'+
+  '<img src="'+esc(logoSrc())+'" alt="" style="position:absolute;left:50%;top:54%;width:400px;height:400px;object-fit:contain;transform:translate(-50%,-50%);opacity:.10;pointer-events:none">'+
+  '<div style="position:relative">'+docHeaderHtml(d,title,subtitle)+bodyHtml+'</div></div>';
+}
+function docTableHtml(design,heads,rows,colWidths,aligns){
+ var d=design;
+ var html='<table style="width:100%;border-collapse:collapse;font-size:16px;margin-top:10px"><tr>';
+ heads.forEach(function(h,i){
+  html+='<th style="background:'+d.primary+';color:#fff;padding:9px 10px;border:1px solid '+d.primary+';text-align:'+((aligns&&aligns[i])||'left')+';'+(colWidths?'width:'+colWidths[i]+';':'')+'">'+esc(h)+'</th>';
+ });
+ html+='</tr>';
+ rows.forEach(function(r,i){
+  var last=r&&r._total;
+  html+='<tr'+(last?' style="background:'+d.soft+';font-weight:700;color:'+d.dark+'"':(i%2?' style="background:'+d.soft+'"':''))+'>';
+  (last?r.cells:r).forEach(function(c,j){
+   html+='<td style="padding:8px 10px;border:1px solid #d5ddd8;text-align:'+((aligns&&aligns[j])||'left')+'">'+c+'</td>';
   });
-  var subs=r.subjects.slice().sort(function(a,b){return a.subject.localeCompare(b.subject);});
-  var tx=90,tw=W-180,ty=Math.max(infoY+238,iy+26);
-  var cols=[470,190,210,190];
-  var avail=1430-ty-62;
-  var rowH=Math.max(40,Math.min(68,Math.floor(avail/Math.max(1,subs.length+1))));
-  var fs=rowH>=58?34:30;
-  x.fillStyle='#14713c';x.fillRect(tx,ty,tw,62);
-  x.fillStyle='#ffffff';x.font=pdfFont(700,32);
-  var heads=[t('subject'),t('marks'),t('fullMarks'),t('grade')];
-  var cx=tx;
-  heads.forEach(function(h,i){
-   if(i===0){x.textAlign='left';x.fillText(h,cx+20,ty+42);}
-   else{x.textAlign='center';x.fillText(h,cx+cols[i]/2,ty+42);}
-   cx+=cols[i];
+  html+='</tr>';
+ });
+ return html+'</table>';
+}
+function docSignHtml(design,left,right){
+ return '<div style="display:flex;justify-content:space-between;margin-top:44px;font-size:15px">'+
+  '<div style="text-align:center"><div style="border-top:1.5px solid #333;width:190px;padding-top:6px">'+esc(left)+'</div></div>'+
+  '<div style="text-align:center"><div style="border-top:1.5px solid #333;width:190px;padding-top:6px">'+esc(right)+'</div></div></div>';
+}
+function docInfoHtml(pairs){
+ return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 26px;font-size:16px;margin-top:8px">'+
+  pairs.map(function(p){return '<div><b>'+esc(p[0])+':</b> '+esc(p[1]==null||p[1]===''?'—':p[1])+'</div>';}).join('')+'</div>';
+}
+function fmtDocDate(dateStr){
+ var p=String(dateStr||today()).split('-');if(p.length!==3)return num(dateStr||'');
+ var y=p[0],m=Number(p[1]),d=Number(p[2]);
+ if(LANG==='bn')return num(d)+' '+BN_GREG_MONTHS[m-1]+' '+num(y);
+ return d+' '+EN_GREG_MONTHS[m-1]+' '+y;
+}
+function fmtDocMonth(month){
+ var p=String(month||thisMonth()).split('-');if(p.length!==2)return num(month||'');
+ var m=Number(p[1]);
+ if(LANG==='bn')return BN_GREG_MONTHS[m-1]+' '+num(p[0]);
+ return EN_GREG_MONTHS[m-1]+' '+p[0];
+}
+var BN_WORDS=['শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ','এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','উনিশ','বিশ','একুশ','বাইশ','তেইশ','চব্বিশ','পঁচিশ','ছাব্বিশ','সাতাশ','আটাশ','ঊনত্রিশ','ত্রিশ','একত্রিশ','বত্রিশ','তেত্রিশ','চৌত্রিশ','পঁয়ত্রিশ','ছত্রিশ','সাঁইত্রিশ','আটত্রিশ','ঊনচল্লিশ','চল্লিশ','একচল্লিশ','বিয়াল্লিশ','তেতাল্লিশ','চুয়াল্লিশ','পঁয়তাল্লিশ','ছেচল্লিশ','সাতচল্লিশ','আটচল্লিশ','ঊনপঞ্চাশ','পঞ্চাশ','একান্ন','বাহান্ন','তিপ্পান্ন','চুয়ান্ন','পঞ্চান্ন','ছাপ্পান্ন','সাতান্ন','আটান্ন','ঊনষাট','ষাট','একষট্টি','বাষট্টি','তেষট্টি','চৌষট্টি','পঁয়ষট্টি','ছেষট্টি','সাতষট্টি','আটষট্টি','ঊনসত্তর','সত্তর','একাত্তর','বাহাত্তর','তিয়াত্তর','চুয়াত্তর','পঁচাত্তর','ছিয়াত্তর','সাতাত্তর','আটাত্তর','ঊনআশি','আশি','একাশি','বিরাশি','তিরাশি','চুরাশি','পঁচাশি','ছিয়াশি','সাতাশি','আটাশি','ঊননব্বই','নব্বই','একানব্বই','বিরানব্বই','তিরানব্বই','চুরানব্বই','পঁচানব্বই','ছিয়ানব্বই','সাতানব্বই','আটানব্বই','নিরানব্বই'];
+function bnWords(n){
+ n=Math.round(Number(n)||0);if(n===0)return BN_WORDS[0];if(n<0)return 'ঋণাত্মক '+bnWords(-n);
+ var parts=[];
+ var crore=Math.floor(n/10000000);if(crore){parts.push(bnWords(crore)+' কোটি');n%=10000000;}
+ var lakh=Math.floor(n/100000);if(lakh){parts.push(BN_WORDS[lakh]+' লাখ');n%=100000;}
+ var thousand=Math.floor(n/1000);if(thousand){parts.push(BN_WORDS[thousand]+' হাজার');n%=1000;}
+ var hundred=Math.floor(n/100);if(hundred){parts.push(BN_WORDS[hundred]+'শত');n%=100;}
+ if(n)parts.push(BN_WORDS[n]);
+ return parts.join(' ');
+}
+var EN_ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+var EN_TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function enWords(n){
+ n=Math.round(Number(n)||0);if(n===0)return 'zero';if(n<0)return 'minus '+enWords(-n);
+ function under1000(x){
+  var p=[];
+  if(x>=100){p.push(EN_ONES[Math.floor(x/100)]+' hundred');x%=100;}
+  if(x>=20){p.push(EN_TENS[Math.floor(x/10)]+(x%10?'-'+EN_ONES[x%10]:''));}
+  else if(x>0){p.push(EN_ONES[x]);}
+  return p.join(' ');
+ }
+ var parts=[];
+ var scales=[[10000000,'crore'],[100000,'lakh'],[1000,'thousand']];
+ scales.forEach(function(s){
+  if(n>=s[0]){parts.push(enWords(Math.floor(n/s[0]))+' '+s[1]);n%=s[0];}
+ });
+ if(n)parts.push(under1000(n));
+ return parts.join(' ');
+}
+function amountInWords(n){
+ if(LANG==='bn')return bnWords(n)+' টাকা মাত্র।';
+ var w=enWords(n);return w.charAt(0).toUpperCase()+w.slice(1)+' taka only.';
+}
+function receiptNoFor(st,month){
+ var key='schoolReceiptNosV1',map={},counter=0;
+ try{map=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+ var k=st.id+'|'+month;
+ if(!map[k]){
+  counter=Number(map._counter||0)+1;map._counter=counter;
+  map[k]=String(counter).padStart(5,'0');
+  try{localStorage.setItem(key,JSON.stringify(map));}catch(e){}
+ }
+ return map[k];
+}
+function gradePoint(pct){
+ if(pct>=80)return 5;if(pct>=70)return 4;if(pct>=60)return 3.5;
+ if(pct>=50)return 3;if(pct>=40)return 2;if(pct>=33)return 1;return 0;
+}
+function docStudentsOfClass(cls){
+ return sortedStudents(DB.students.filter(function(st){return !cls||st.cls===cls;}));
+}
+function fillDocSelect(id,options,value){
+ var el=document.getElementById(id);if(!el)return;
+ var v=value!=null?value:el.value;
+ el.innerHTML=options.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join('');
+ if(options.some(function(o){return String(o[0])===String(v);}))el.value=v;
+}
+function classOptions(includeAll,allLabel){
+ var opts=includeAll?[['',allLabel||t('allClasses')]]:[];
+ return opts.concat(classes().map(function(c){return [c,t('classX',{x:c})];}));
+}
+function studentOptions(list,includeAllLabel){
+ var opts=includeAllLabel?[['',includeAllLabel]]:[];
+ return opts.concat(list.map(function(st){
+  return [st.id,st.name+' — '+t('classX',{x:st.cls})+' • '+t('rollPlain',{x:st.roll||'-'})];
+ }));
+}
+function receiptHtml(st,month){
+ var d=docDesign('receipt');
+ var due=dueOf(st,month),paid=paidOf(month,st.id),remain=Math.max(0,due-paid);
+ var body=docInfoHtml([
+  [t('receiptNo'),num(receiptNoFor(st,month))],[t('dateWord'),fmtDocDate(today())],
+  [t('studentNamePlain'),st.name],[t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('guardian'),st.guardian||'-'],
+  [t('month'),fmtDocMonth(month)],[t('mobile'),st.mobile||'-']
+ ]);
+ body+=docTableHtml(d,[t('description'),t('takaWord')],[
+  [esc(t('monthlyFeePlain')),esc(taka(due))],
+  [esc(t('paidWord')),esc(taka(paid))],
+  [esc(t('remaining')),esc(taka(remain))],
+  {_total:true,cells:[esc(t('totalPaid')),esc(taka(paid))]}
+ ],['68%','32%'],['left','right']);
+ body+='<p style="margin-top:14px;font-size:16px"><b style="color:'+d.dark+'">'+esc(t('inWords'))+':</b> '+esc(amountInWords(paid))+'</p>';
+ body+=docSignHtml(d,t('guardianSign'),t('receiverSign'));
+ body+='<p style="margin-top:16px;font-size:13px;color:#666">'+esc(t('guardianCopyNote'))+'</p>';
+ return docSheetHtml('receipt',t('feeReceipt'),'',body,470);
+}
+function routineRows(){
+ var el=document.getElementById('admitRoutine');
+ var text=el?el.value:'';
+ try{localStorage.setItem('schoolAdmitRoutineV1',text);}catch(e){}
+ return text.split('\n').map(function(l){return l.trim();}).filter(Boolean).map(function(l){
+  var p=l.split('|').map(function(x){return x.trim();});
+  return [p[0]||'',p[1]||'',p[2]||''];
+ });
+}
+function admitHtml(st,exam,session,routine){
+ var d=docDesign('admit');
+ var photo=st.photo?'<img src="'+esc(st.photo)+'" alt="" style="width:104px;height:122px;object-fit:cover;border:2px solid '+d.primary+';border-radius:10px">':
+  '<div style="width:104px;height:122px;border:2px dashed '+d.primary+';border-radius:10px;display:flex;align-items:center;justify-content:center;color:'+d.primary+';font-weight:700;font-size:15px">'+esc(t('photoWord'))+'</div>';
+ var body='<div style="display:flex;gap:18px;align-items:flex-start"><div style="flex:1">'+docInfoHtml([
+  [t('studentNamePlain'),st.name],[t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('guardian'),st.guardian||'-'],
+  [t('session'),session||'-'],[t('mobile'),st.mobile||'-']
+ ])+'</div>'+photo+'</div>';
+ if(routine.length){
+  body+=docTableHtml(d,[t('dateWord'),t('subject'),t('timeWord')],
+   routine.map(function(r){return [esc(num(r[0])),esc(r[1]),esc(num(r[2]))];}),
+   ['30%','34%','36%'],['center','left','center']);
+ }
+ body+='<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:16px">'+
+  '<p style="font-size:14px;flex:1"><b>'+esc(t('instructions'))+':</b> '+esc(t('admitInstructions'))+'</p>'+
+  '<div style="text-align:center;font-size:15px"><div style="border-top:1.5px solid #333;width:190px;padding-top:6px">'+esc(t('headSign'))+'</div></div></div>';
+ return docSheetHtml('admit',t('admitCard'),exam,body,470);
+}
+function seatArrangement(clsA,clsB,cols,rows){
+ var a=docStudentsOfClass(clsA),b=clsB?docStudentsOfClass(clsB):[];
+ var mixed=[],i=0;
+ while(i<a.length||i<b.length){
+  if(i<a.length)mixed.push(a[i]);
+  if(i<b.length)mixed.push(b[i]);
+  i++;
+ }
+ var perPage=Math.max(1,cols*rows),pages=[];
+ for(var s=0;s<mixed.length;s+=perPage)pages.push(mixed.slice(s,s+perPage));
+ if(!pages.length)pages=[[]];
+ return pages;
+}
+function seatHtml(pageStudents,exam,room,session,cols,rows,pageNo,pageCount){
+ var d=docDesign('seat');
+ var body=docInfoHtml([
+  [t('exam'),exam||'-'],[t('roomNo'),num(room||'-')],
+  [t('session'),session||'-'],[t('totalStudents'),num(pageStudents.length)]
+ ]);
+ var grid='<div style="display:grid;grid-template-columns:repeat('+cols+',1fr);gap:10px;margin-top:16px">';
+ for(var i=0;i<cols*rows;i++){
+  var st=pageStudents[i];
+  if(st){
+   grid+='<div style="border:2px solid '+d.primary+';border-radius:12px;background:'+d.soft+';padding:10px 6px;text-align:center;min-height:86px">'+
+    '<div style="font-size:12px;color:'+d.dark+';font-weight:700">'+esc(t('classX',{x:num(st.cls)}))+(st.section?' ('+esc(st.section)+')':'')+'</div>'+
+    '<div style="font-size:26px;font-weight:700;color:'+d.primary+'">'+esc(num(st.roll||'-'))+'</div>'+
+    '<div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(st.name)+'</div></div>';
+  }else{
+   grid+='<div style="border:2px dashed #c9d6cc;border-radius:12px;min-height:86px"></div>';
+  }
+ }
+ grid+='</div>';
+ body+=grid;
+ if(pageCount>1)body+='<p style="text-align:center;margin-top:12px;color:#666">'+esc(t('pageOf',{a:num(pageNo),b:num(pageCount)}))+'</p>';
+ body+=docSignHtml(d,t('classTeacherSign'),t('invigilatorSign'));
+ return docSheetHtml('seat',t('seatPlan'),exam,body,980);
+}
+function marksheetData(st,exam,cf){
+ var rows=resultRows(exam,cf||st.cls);
+ var r=rows.find(function(x){return x.st.id===st.id;});
+ if(!r){rows=resultRows(exam,'');r=rows.find(function(x){return x.st.id===st.id;});}
+ return r||null;
+}
+function marksheetHtml(r,exam){
+ var d=docDesign('marksheet'),st=r.st;
+ var subs=r.subjects.slice().sort(function(a,b){return a.subject.localeCompare(b.subject);});
+ var gpa=subs.length?subs.reduce(function(s,m){return s+gradePoint(m.full?m.marks/m.full*100:0);},0)/subs.length:0;
+ var attDays=Object.keys(DB.attendance).filter(function(day){return DB.attendance[day]&&DB.attendance[day][st.id];});
+ var present=attDays.filter(function(day){return DB.attendance[day][st.id]==='P';}).length;
+ var photo=st.photo?'<img src="'+esc(st.photo)+'" alt="" style="width:104px;height:122px;object-fit:cover;border:2px solid '+d.primary+';border-radius:10px">':
+  '<div style="width:104px;height:122px;border:2px dashed '+d.primary+';border-radius:10px;display:flex;align-items:center;justify-content:center;color:'+d.primary+';font-weight:700;font-size:34px;background:'+d.soft+'">'+esc(initialOf(st.name))+'</div>';
+ var body='<div style="display:flex;gap:18px;align-items:flex-start"><div style="flex:1">'+docInfoHtml([
+  [t('studentNamePlain'),st.name],[t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('meritPosition'),num(r.merit)],
+  [t('guardian'),st.guardian||'-'],[t('attendanceWord'),attDays.length?(num(present)+' / '+num(attDays.length)):'-']
+ ])+'</div>'+photo+'</div>';
+ var rows=subs.map(function(m){
+  var pct=m.full?m.marks/m.full*100:0;
+  return [esc(m.subject),esc(num(m.full)),esc(num(m.marks)),esc(gradeOf(pct)),esc(num(gradePoint(pct).toFixed(2)))];
+ });
+ rows.push({_total:true,cells:[esc(t('total')),esc(num(r.full)),esc(num(r.total)),esc(r.grade),esc(t('gpaWord')+' '+num(gpa.toFixed(2)))]});
+ body+=docTableHtml(d,[t('subject'),t('fullMarks'),t('obtainedMarks'),t('grade'),t('gradePoint')],
+  rows,['36%','16%','16%','14%','18%'],['left','center','center','center','center']);
+ var remark=gpa>=4.5?t('remarkExcellent'):gpa>=3.5?t('remarkGood'):gpa>=2?t('remarkAverage'):t('remarkWeak');
+ body+='<p style="margin-top:16px;font-size:16px"><b style="color:'+d.dark+'">'+esc(t('remarks'))+':</b> '+esc(remark)+
+  ' &nbsp; <b>'+esc(t('percentage'))+':</b> '+esc(num(r.pct.toFixed(1)))+'%</p>';
+ body+=docSignHtml(d,t('classTeacherSign'),t('headSign'));
+ return docSheetHtml('marksheet',t('marksheet'),exam,body,980);
+}
+function setPreview(id,html){
+ var el=document.getElementById(id);if(!el)return;
+ el.innerHTML=html||('<div class="empty">'+esc(t('docPreviewEmpty'))+'</div>');
+ fitDocPreviews();
+}
+function fitDocPreviews(){
+ document.querySelectorAll('.docPreviewWrap').forEach(function(wrap){
+  var sheet=wrap.querySelector('.docSheet');if(!sheet)return;
+  var avail=wrap.clientWidth||740;
+  var scale=Math.min(1,avail/740);
+  sheet.style.transform='scale('+scale+')';
+  sheet.style.transformOrigin='top left';
+  wrap.style.height=(sheet.offsetHeight*scale+6)+'px';
+ });
+}
+window.addEventListener('resize',fitDocPreviews);
+function currentReceipt(){
+ var st=byId(document.getElementById('rcStudent').value);
+ var month=document.getElementById('rcMonth').value||thisMonth();
+ return st?{st:st,month:month}:null;
+}
+function currentAdmitList(){
+ var cls=document.getElementById('adClass').value;
+ var sid=document.getElementById('adStudent').value;
+ var list=docStudentsOfClass(cls);
+ if(sid)list=list.filter(function(st){return st.id===sid;});
+ return list;
+}
+function currentSeat(){
+ var cols=Math.max(1,Math.min(8,Number(document.getElementById('seatCols').value)||4));
+ var rows=Math.max(1,Math.min(12,Number(document.getElementById('seatRows').value)||6));
+ return {
+  exam:document.getElementById('seatExam').value.trim(),
+  room:document.getElementById('seatRoom').value.trim(),
+  session:document.getElementById('seatSession').value.trim(),
+  clsA:document.getElementById('seatClassA').value,
+  clsB:document.getElementById('seatClassB').value,
+  cols:cols,rows:rows
+ };
+}
+function currentMarksheet(){
+ var exam=document.getElementById('msExam').value;
+ var cls=document.getElementById('msClass').value;
+ var st=byId(document.getElementById('msStudent').value);
+ if(!st||!exam)return null;
+ var r=marksheetData(st,exam,cls);
+ return r?{r:r,exam:exam}:null;
+}
+function renderDocs(){
+ if(!document.getElementById('pg-docs'))return;
+ ['receipt','admit','seat','marksheet'].forEach(function(k){
+  var el=document.getElementById('designSel-'+k);
+  if(el)el.innerHTML=designSelectorHtml(k);
+ });
+ fillDocSelect('rcStudent',studentOptions(docStudentsOfClass('')));
+ var rcMonth=document.getElementById('rcMonth');
+ if(rcMonth&&!rcMonth.value)rcMonth.value=thisMonth();
+ fillDocSelect('adClass',classOptions(false));
+ var adCls=document.getElementById('adClass').value;
+ fillDocSelect('adStudent',studentOptions(docStudentsOfClass(adCls),t('allStudentsClass')));
+ var routineEl=document.getElementById('admitRoutine');
+ if(routineEl&&!routineEl.value){
+  try{routineEl.value=localStorage.getItem('schoolAdmitRoutineV1')||'';}catch(e){}
+ }
+ fillDocSelect('seatClassA',classOptions(false));
+ fillDocSelect('seatClassB',[['',t('noSecondClass')]].concat(classOptions(false)));
+ var exams={};DB.marks.forEach(function(m){exams[m.exam]=1;});
+ var examOpts=Object.keys(exams).map(function(e){return [e,e];});
+ fillDocSelect('msExam',examOpts.length?examOpts:[['',t('noExam')]]);
+ fillDocSelect('msClass',classOptions(true));
+ var msCls=document.getElementById('msClass').value;
+ var msExamVal=document.getElementById('msExam').value;
+ var msIds={};DB.marks.forEach(function(m){if(m.exam===msExamVal)msIds[m.studentId]=1;});
+ fillDocSelect('msStudent',studentOptions(docStudentsOfClass(msCls).filter(function(st){return msIds[st.id];})));
+ var rc=currentReceipt();
+ setPreview('rcPreview',rc?receiptHtml(rc.st,rc.month):'');
+ var adList=currentAdmitList();
+ var exam=document.getElementById('adExam').value.trim();
+ var session=document.getElementById('adSession').value.trim();
+ setPreview('adPreview',adList.length?admitHtml(adList[0],exam,session,routineRows()):'');
+ var seat=currentSeat();
+ var pages=seat.clsA?seatArrangement(seat.clsA,seat.clsB,seat.cols,seat.rows):[[]];
+ setPreview('seatPreview',seat.clsA?seatHtml(pages[0],seat.exam,seat.room,seat.session,seat.cols,seat.rows,1,pages.length):'');
+ var ms=currentMarksheet();
+ setPreview('msPreview',ms?marksheetHtml(ms.r,ms.exam):'');
+}
+function openReceiptFor(id){
+ showPage('docs');showDocTab('receipt');
+ document.getElementById('rcStudent').value=id;
+ document.getElementById('rcMonth').value=document.getElementById('feeMonth').value||thisMonth();
+ renderDocs();
+}
+function printDoc(type){
+ var html='';
+ if(type==='receipt'){
+  var rc=currentReceipt();if(!rc){alert(t('chooseStudentFirst'));return;}
+  html=receiptHtml(rc.st,rc.month);
+ }else if(type==='admit'){
+  var list=currentAdmitList();if(!list.length){alert(t('noStudentClass'));return;}
+  var exam=document.getElementById('adExam').value.trim();
+  var session=document.getElementById('adSession').value.trim();
+  var routine=routineRows();
+  html=list.map(function(st){return '<div class="docPrintPage">'+admitHtml(st,exam,session,routine)+'</div>';}).join('');
+ }else if(type==='seat'){
+  var seat=currentSeat();if(!seat.clsA){alert(t('chooseClass'));return;}
+  var pages=seatArrangement(seat.clsA,seat.clsB,seat.cols,seat.rows);
+  html=pages.map(function(pg,i){
+   return '<div class="docPrintPage">'+seatHtml(pg,seat.exam,seat.room,seat.session,seat.cols,seat.rows,i+1,pages.length)+'</div>';
+  }).join('');
+ }else if(type==='marksheet'){
+  var ms=currentMarksheet();if(!ms){alert(t('marksheetNotFound'));return;}
+  html=marksheetHtml(ms.r,ms.exam);
+ }
+ doPrint(html);
+}
+/* ---- canvas PDF rendering for documents ---- */
+function docFont(design,weight,size){
+ return weight+' '+size+'px '+(design.serif?'Georgia,"Noto Serif Bengali",serif':'system-ui,"Noto Sans Bengali",sans-serif');
+}
+function drawDocWatermark(x,logo,W,H){
+ if(!logo)return;
+ x.save();x.globalAlpha=0.10;
+ var s=Math.min(W,H)*0.72;
+ drawContain(x,logo,(W-s)/2,(H-s)/2+40,s,s);
+ x.restore();
+}
+function drawDocHeader(x,design,logo,W,title,subtitle){
+ var d=design,pad=64;
+ var school=schoolDisplayName('school'),slogan=schoolSlogan(),contact=docContact();
+ x.textAlign='center';
+ if(d.header==='band'){
+  x.fillStyle=d.primary;x.fillRect(0,0,W,196);
+  x.fillStyle=d.accent;x.fillRect(0,196,W,9);
+  if(logo){x.fillStyle='#fff';rr(x,pad-8,34,128,128,18);x.fill();drawContain(x,logo,pad,42,112,112);}
+  x.fillStyle='#fff';x.font=docFont(d,400,27);
+  x.fillText(wrapLines(x,slogan,W-360,1)[0]||'',W/2,66);
+  fitSize(x,school,700,52,W-340,30);x.font=docFont(d,700,parseInt(x.font.match(/(\d+)px/)[1],10));
+  x.fillText(wrapLines(x,school,W-340,1)[0],W/2,126);
+  if(contact){x.font=docFont(d,400,27);x.fillText(wrapLines(x,contact,W-340,1)[0],W/2,168);}
+ }else if(d.header==='frame'){
+  x.strokeStyle=d.accent;x.lineWidth=5;rr(x,26,26,W-52,10,2);x.stroke();
+  x.strokeStyle=d.primary;x.lineWidth=2;
+  x.strokeRect(40,40,W-80,10000);
+  if(logo)drawContain(x,logo,W/2-52,52,104,104);
+  x.fillStyle=d.primary;x.font=docFont(d,400,27);
+  x.fillText(wrapLines(x,slogan,W-220,1)[0]||'',W/2,192);
+  fitSize(x,school,700,52,W-220,30);x.font=docFont(d,700,parseInt(x.font.match(/(\d+)px/)[1],10));
+  x.fillText(wrapLines(x,school,W-220,1)[0],W/2,250);
+  if(contact){x.fillStyle='#555';x.font=docFont(d,400,27);x.fillText(wrapLines(x,contact,W-220,1)[0],W/2,292);}
+  x.strokeStyle=d.accent;x.lineWidth=3;
+  x.beginPath();x.moveTo(150,318);x.lineTo(W-150,318);x.stroke();
+  x.save();x.translate(W/2,318);x.rotate(Math.PI/4);x.fillStyle=d.primary;x.fillRect(-9,-9,18,18);x.restore();
+ }else{
+  if(d.header==='stripe'){x.fillStyle=d.accent;x.fillRect(0,0,16,10000);}
+  if(logo)drawContain(x,logo,pad,44,128,128);
+  var cx=d.header==='stripe'?pad+156:W/2;
+  x.textAlign=d.header==='stripe'?'left':'center';
+  x.fillStyle=d.header==='stripe'?d.accent:d.primary;x.font=docFont(d,700,27);
+  x.fillText(wrapLines(x,slogan,W-(d.header==='stripe'?pad+220:360),1)[0]||'',cx,82);
+  x.fillStyle=d.primary;
+  fitSize(x,school,700,52,W-(d.header==='stripe'?pad+220:340),30);
+  x.font=docFont(d,700,parseInt(x.font.match(/(\d+)px/)[1],10));
+  x.fillText(wrapLines(x,school,W-(d.header==='stripe'?pad+220:340),1)[0],cx,142);
+  if(contact){x.fillStyle='#555';x.font=docFont(d,400,27);x.fillText(wrapLines(x,contact,W-340,1)[0],cx,184);}
+  x.fillStyle=d.primary;x.fillRect(pad,206,W-pad*2,5);
+  x.fillStyle=d.accent;x.fillRect(pad,214,W-pad*2,2);
+ }
+ var y=d.header==='frame'?348:238;
+ x.textAlign='center';
+ if(d.header==='stripe'){
+  x.textAlign='left';x.fillStyle=d.accent;x.fillRect(pad,y-38,10,52);
+  x.fillStyle=d.primary;x.font=docFont(d,700,44);x.fillText(title,pad+28,y+2);
+  y+=34;
+ }else if(d.header==='frame'){
+  x.strokeStyle=d.primary;x.lineWidth=3;
+  var tw=Math.min(W-300,Math.max(320,title.length*30+90));
+  rr(x,(W-tw)/2,y-42,tw,64,32);x.stroke();
+  x.fillStyle=d.primary;x.font=docFont(d,700,38);x.fillText(title,W/2,y+2);
+  y+=52;
+ }else{
+  x.font=docFont(d,700,38);
+  var pw=Math.min(W-300,Math.max(320,x.measureText(title).width+110));
+  x.fillStyle=d.primary;rr(x,(W-pw)/2,y-42,pw,64,32);x.fill();
+  x.fillStyle='#fff';x.fillText(title,W/2,y+2);
+  y+=52;
+ }
+ if(subtitle){
+  x.fillStyle=d.dark;x.font=docFont(d,700,36);
+  if(d.header==='stripe'){x.textAlign='left';x.fillText(wrapLines(x,subtitle,W-220,1)[0],pad+28,y+8);}
+  else{x.textAlign='center';x.fillText(wrapLines(x,subtitle,W-220,1)[0],W/2,y+8);}
+  y+=52;
+ }
+ return y+18;
+}
+function drawDocInfo(x,design,pairs,W,y){
+ var pad=64,colW=(W-pad*2)/2;
+ x.textAlign='left';
+ pairs.forEach(function(p,i){
+  var cx=pad+(i%2)*colW,cy=y+Math.floor(i/2)*52;
+  x.font=docFont(design,700,31);x.fillStyle='#33463a';
+  var label=p[0]+': ';
+  x.fillText(label,cx,cy);
+  var lw=x.measureText(label).width;
+  x.font=docFont(design,400,31);x.fillStyle='#1c2b21';
+  x.fillText(wrapLines(x,String(p[1]==null||p[1]===''?'—':p[1]),colW-lw-14,1)[0],cx+lw,cy);
+ });
+ return y+Math.ceil(pairs.length/2)*52+16;
+}
+function drawDocTable(x,design,heads,rows,colFrac,aligns,W,y,rowH){
+ var d=design,pad=64,tw=W-pad*2;
+ var cols=colFrac.map(function(f){return tw*f;});
+ rowH=rowH||58;
+ x.fillStyle=d.primary;x.fillRect(pad,y,tw,60);
+ x.fillStyle='#fff';x.font=docFont(d,700,30);
+ var cx=pad;
+ heads.forEach(function(h,i){
+  x.textAlign=aligns[i]==='center'?'center':aligns[i]==='right'?'right':'left';
+  var tx=aligns[i]==='center'?cx+cols[i]/2:aligns[i]==='right'?cx+cols[i]-18:cx+18;
+  x.fillText(wrapLines(x,h,cols[i]-30,1)[0],tx,y+41);
+  cx+=cols[i];
+ });
+ y+=60;
+ rows.forEach(function(r,i){
+  var last=r&&r._total,cells=last?r.cells:r;
+  if(last||i%2===1){x.fillStyle=d.soft;x.fillRect(pad,y,tw,rowH);}
+  x.strokeStyle='#d5ddd8';x.lineWidth=1.5;
+  x.beginPath();x.moveTo(pad,y+rowH);x.lineTo(pad+tw,y+rowH);x.stroke();
+  cx=pad;
+  cells.forEach(function(c,j){
+   x.font=docFont(d,last?700:400,30);
+   x.fillStyle=last?d.dark:'#1c2b21';
+   x.textAlign=aligns[j]==='center'?'center':aligns[j]==='right'?'right':'left';
+   var tx=aligns[j]==='center'?cx+cols[j]/2:aligns[j]==='right'?cx+cols[j]-18:cx+18;
+   x.fillText(wrapLines(x,String(c),cols[j]-30,1)[0],tx,y+rowH/2+11);
+   cx+=cols[j];
   });
-  var ry=ty+62;
-  subs.forEach(function(m,i){
-   if(i%2===0){x.fillStyle='#f1f5f2';x.fillRect(tx,ry,tw,rowH);}
-   x.strokeStyle='#e6eee8';x.lineWidth=2;
-   x.beginPath();x.moveTo(tx,ry+rowH);x.lineTo(tx+tw,ry+rowH);x.stroke();
-   x.fillStyle='#1c2b21';x.font=pdfFont(400,fs);
-   x.textAlign='left';
-   x.fillText(wrapLines(x,m.subject,cols[0]-36,1)[0],tx+20,ry+rowH/2+fs*0.36);
+  y+=rowH;
+ });
+ x.strokeStyle='#d5ddd8';x.strokeRect(pad,y-rows.length*rowH-60,tw,rows.length*rowH+60);
+ return y+22;
+}
+function drawDocSigns(x,design,left,right,W,y){
+ var pad=64;
+ x.strokeStyle='#333';x.lineWidth=2;
+ x.beginPath();x.moveTo(pad,y);x.lineTo(pad+330,y);x.stroke();
+ x.beginPath();x.moveTo(W-pad-330,y);x.lineTo(W-pad,y);x.stroke();
+ x.fillStyle='#1c2b21';x.font=docFont(design,400,28);x.textAlign='center';
+ x.fillText(left,pad+165,y+42);
+ x.fillText(right,W-pad-165,y+42);
+ return y+70;
+}
+function newDocCanvas(W,H){
+ var c=document.createElement('canvas');c.width=W;c.height=H;
+ var x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ return {c:c,x:x};
+}
+function finishDocFrame(x,design,W,H){
+ if(design.header==='frame'){
+  x.strokeStyle=design.accent;x.lineWidth=5;x.strokeRect(26,26,W-52,H-52);
+  x.strokeStyle=design.primary;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);
+ }else if(design.header==='stripe'){
+  x.fillStyle=design.accent;x.fillRect(0,0,16,H);
+  x.strokeStyle='#d8d2e8';x.lineWidth=2;x.strokeRect(16,1,W-17,H-2);
+ }else{
+  x.strokeStyle='#cfd8d2';x.lineWidth=2;x.strokeRect(1,1,W-2,H-2);
+ }
+}
+async function receiptCanvas(st,month){
+ var d=docDesign('receipt'),logo=await loadImg(logoSrc());
+ var W=1754,H=1240,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,d,logo,W,t('feeReceipt'),'');
+ var due=dueOf(st,month),paid=paidOf(month,st.id),remain=Math.max(0,due-paid);
+ y=drawDocInfo(x,d,[
+  [t('receiptNo'),num(receiptNoFor(st,month))],[t('dateWord'),fmtDocDate(today())],
+  [t('studentNamePlain'),st.name],[t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('guardian'),st.guardian||'-'],
+  [t('month'),fmtDocMonth(month)],[t('mobile'),st.mobile||'-']
+ ],W,y);
+ y=drawDocTable(x,d,[t('description'),t('takaWord')],[
+  [t('monthlyFeePlain'),taka(due)],[t('paidWord'),taka(paid)],[t('remaining'),taka(remain)],
+  {_total:true,cells:[t('totalPaid'),taka(paid)]}
+ ],[0.68,0.32],['left','right'],W,y,62);
+ x.textAlign='left';x.font=docFont(d,700,31);x.fillStyle=d.dark;
+ x.fillText(t('inWords')+': ',64,y+34);
+ var lw=x.measureText(t('inWords')+': ').width;
+ x.font=docFont(d,400,31);x.fillStyle='#1c2b21';
+ x.fillText(wrapLines(x,amountInWords(paid),W-128-lw,1)[0],64+lw,y+34);
+ drawDocSigns(x,d,t('guardianSign'),t('receiverSign'),W,H-150);
+ x.font=docFont(d,400,25);x.fillStyle='#666';x.textAlign='left';
+ x.fillText(t('guardianCopyNote'),64,H-56);
+ finishDocFrame(x,d,W,H);
+ return o.c;
+}
+async function admitCanvas(st,exam,session,routine){
+ var d=docDesign('admit'),logo=await loadImg(logoSrc());
+ var photo=st.photo?await loadImg(st.photo):null;
+ var W=1754,H=1240,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,d,logo,W,t('admitCard'),exam);
+ var infoW=W-420;
+ var pairs=[
+  [t('studentNamePlain'),st.name],[t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('guardian'),st.guardian||'-'],
+  [t('session'),session||'-'],[t('mobile'),st.mobile||'-']
+ ];
+ x.textAlign='left';
+ pairs.forEach(function(p,i){
+  var cx=64+(i%2)*(infoW/2),cy=y+Math.floor(i/2)*54;
+  x.font=docFont(d,700,31);x.fillStyle='#33463a';
+  x.fillText(p[0]+': ',cx,cy);
+  var lw=x.measureText(p[0]+': ').width;
+  x.font=docFont(d,400,31);x.fillStyle='#1c2b21';
+  x.fillText(wrapLines(x,String(p[1]||'—'),infoW/2-lw-12,1)[0],cx+lw,cy);
+ });
+ drawPhotoBox(x,photo,st.name,W-64-190,y-38,190,222);
+ y+=Math.ceil(pairs.length/2)*54+30;
+ if(routine.length){
+  var rowH=routine.length>6?46:56;
+  y=drawDocTable(x,d,[t('dateWord'),t('subject'),t('timeWord')],
+   routine.map(function(r){return [num(r[0]),r[1],num(r[2])];}),
+   [0.30,0.34,0.36],['center','left','center'],W,y,rowH);
+ }
+ x.textAlign='left';x.font=docFont(d,400,27);x.fillStyle='#1c2b21';
+ var lines=wrapLines(x,t('instructions')+': '+t('admitInstructions'),W-560,3);
+ lines.forEach(function(l,i){x.fillText(l,64,H-170+i*38);});
+ x.strokeStyle='#333';x.lineWidth=2;
+ x.beginPath();x.moveTo(W-64-330,H-150);x.lineTo(W-64,H-150);x.stroke();
+ x.font=docFont(d,400,28);x.textAlign='center';
+ x.fillText(t('headSign'),W-64-165,H-108);
+ finishDocFrame(x,d,W,H);
+ return o.c;
+}
+async function seatCanvas(pageStudents,exam,room,session,cols,rows,pageNo,pageCount){
+ var d=docDesign('seat'),logo=await loadImg(logoSrc());
+ var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,d,logo,W,t('seatPlan'),exam);
+ y=drawDocInfo(x,d,[
+  [t('exam'),exam||'-'],[t('roomNo'),num(room||'-')],
+  [t('session'),session||'-'],[t('totalStudents'),num(pageStudents.length)]
+ ],W,y);
+ var pad=64,gap=16,gridW=W-pad*2;
+ var cellW=(gridW-gap*(cols-1))/cols;
+ var availH=H-y-300;
+ var cellH=Math.min(150,(availH-gap*(rows-1))/rows);
+ for(var i=0;i<cols*rows;i++){
+  var cx=pad+(i%cols)*(cellW+gap),cy=y+Math.floor(i/cols)*(cellH+gap);
+  var st=pageStudents[i];
+  if(st){
+   x.fillStyle=d.soft;rr(x,cx,cy,cellW,cellH,16);x.fill();
+   x.strokeStyle=d.primary;x.lineWidth=3;rr(x,cx,cy,cellW,cellH,16);x.stroke();
    x.textAlign='center';
-   var pct=m.full?m.marks/m.full*100:0;
-   x.fillText(num(m.marks),tx+cols[0]+cols[1]/2,ry+rowH/2+fs*0.36);
-   x.fillText(num(m.full),tx+cols[0]+cols[1]+cols[2]/2,ry+rowH/2+fs*0.36);
-   x.fillText(gradeOf(pct),tx+cols[0]+cols[1]+cols[2]+cols[3]/2,ry+rowH/2+fs*0.36);
-   ry+=rowH;
-  });
-  x.fillStyle='#e4efe7';x.fillRect(tx,ry,tw,rowH);
-  x.fillStyle='#1c2b21';x.font=pdfFont(700,fs);
-  x.textAlign='left';x.fillText(t('total'),tx+20,ry+rowH/2+fs*0.36);
-  x.textAlign='center';
-  x.fillText(num(r.total),tx+cols[0]+cols[1]/2,ry+rowH/2+fs*0.36);
-  x.fillText(num(r.full),tx+cols[0]+cols[1]+cols[2]/2,ry+rowH/2+fs*0.36);
-  x.fillText(r.grade,tx+cols[0]+cols[1]+cols[2]+cols[3]/2,ry+rowH/2+fs*0.36);
-  ry+=rowH;
-  x.textAlign='left';x.font=pdfFont(700,36);x.fillStyle='#1c2b21';
-  x.fillText(t('percentage')+': '+num(r.pct.toFixed(1))+'%',tx,ry+66);
-  x.fillText(t('meritPosition')+': '+num(r.merit),tx+520,ry+66);
-  var d=new Date();
-  var dateStr=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
-  x.font=pdfFont(400,30);x.fillStyle='#43544a';
-  x.fillText(t('dateWord')+': '+num(dateStr),tx,H-236);
-  x.strokeStyle='#9db8a5';x.lineWidth=2;
-  x.beginPath();x.moveTo(90,H-168);x.lineTo(430,H-168);x.stroke();
-  x.beginPath();x.moveTo(W-430,H-168);x.lineTo(W-90,H-168);x.stroke();
-  x.font=pdfFont(400,28);x.fillStyle='#6b7d70';x.textAlign='center';
-  x.fillText(t('guardianSign'),260,H-122);
-  x.fillText(t('headSign'),W-260,H-122);
-  canvasToPdf(c,595,842,'marksheet-'+rollSlug(r.st)+'.pdf'); /* A4 */
+   x.fillStyle=d.dark;x.font=docFont(d,700,24);
+   x.fillText(wrapLines(x,t('classX',{x:num(st.cls)})+(st.section?' ('+st.section+')':''),cellW-16,1)[0],cx+cellW/2,cy+36);
+   x.fillStyle=d.primary;x.font=docFont(d,700,52);
+   x.fillText(num(st.roll||'-'),cx+cellW/2,cy+cellH/2+26);
+   x.fillStyle='#1c2b21';x.font=docFont(d,400,23);
+   x.fillText(wrapLines(x,st.name,cellW-16,1)[0],cx+cellW/2,cy+cellH-16);
+  }else{
+   x.strokeStyle='#c9d6cc';x.lineWidth=2;x.setLineDash([8,7]);
+   rr(x,cx,cy,cellW,cellH,16);x.stroke();x.setLineDash([]);
+  }
+ }
+ var gy=y+rows*(cellH+gap)+16;
+ if(pageCount>1){
+  x.fillStyle='#666';x.font=docFont(d,400,27);x.textAlign='center';
+  x.fillText(t('pageOf',{a:num(pageNo),b:num(pageCount)}),W/2,gy);gy+=20;
+ }
+ drawDocSigns(x,d,t('classTeacherSign'),t('invigilatorSign'),W,H-150);
+ finishDocFrame(x,d,W,H);
+ return o.c;
+}
+async function marksheetCanvas(r,exam){
+ var d=docDesign('marksheet'),logo=await loadImg(logoSrc());
+ var st=r.st,photo=st.photo?await loadImg(st.photo):null;
+ var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,d,logo,W,t('marksheet'),exam);
+ var subs=r.subjects.slice().sort(function(a,b){return a.subject.localeCompare(b.subject);});
+ var gpa=subs.length?subs.reduce(function(s,m){return s+gradePoint(m.full?m.marks/m.full*100:0);},0)/subs.length:0;
+ var attDays=Object.keys(DB.attendance).filter(function(day){return DB.attendance[day]&&DB.attendance[day][st.id];});
+ var present=attDays.filter(function(day){return DB.attendance[day][st.id]==='P';}).length;
+ var pairs=[
+  [t('studentNamePlain'),st.name],[t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('meritPosition'),num(r.merit)],
+  [t('guardian'),st.guardian||'-'],[t('attendanceWord'),attDays.length?(num(present)+' / '+num(attDays.length)):'-']
+ ];
+ var infoW=W-420;
+ x.textAlign='left';
+ pairs.forEach(function(p,i){
+  var cx=64+(i%2)*(infoW/2),cy=y+Math.floor(i/2)*56;
+  x.font=docFont(d,700,31);x.fillStyle='#33463a';
+  x.fillText(p[0]+': ',cx,cy);
+  var lw=x.measureText(p[0]+': ').width;
+  x.font=docFont(d,400,31);x.fillStyle='#1c2b21';
+  x.fillText(wrapLines(x,String(p[1]||'—'),infoW/2-lw-12,1)[0],cx+lw,cy);
+ });
+ drawPhotoBox(x,photo,st.name,W-64-190,y-38,190,222);
+ y+=Math.ceil(pairs.length/2)*56+44;
+ var rows=subs.map(function(m){
+  var pct=m.full?m.marks/m.full*100:0;
+  return [m.subject,num(m.full),num(m.marks),gradeOf(pct),num(gradePoint(pct).toFixed(2))];
+ });
+ rows.push({_total:true,cells:[t('total'),num(r.full),num(r.total),r.grade,t('gpaWord')+' '+num(gpa.toFixed(2))]});
+ var rowH=Math.max(48,Math.min(72,Math.floor((H-y-420)/Math.max(1,rows.length))));
+ y=drawDocTable(x,d,[t('subject'),t('fullMarks'),t('obtainedMarks'),t('grade'),t('gradePoint')],
+  rows,[0.36,0.16,0.16,0.14,0.18],['left','center','center','center','center'],W,y,rowH);
+ var remark=gpa>=4.5?t('remarkExcellent'):gpa>=3.5?t('remarkGood'):gpa>=2?t('remarkAverage'):t('remarkWeak');
+ x.textAlign='left';x.font=docFont(d,700,31);x.fillStyle=d.dark;
+ x.fillText(t('remarks')+': ',64,y+40);
+ var lw=x.measureText(t('remarks')+': ').width;
+ x.font=docFont(d,400,31);x.fillStyle='#1c2b21';
+ x.fillText(wrapLines(x,remark,W-128-lw,2)[0],64+lw,y+40);
+ x.font=docFont(d,700,31);
+ x.fillText(t('percentage')+': '+num(r.pct.toFixed(1))+'%',64,y+98);
+ drawDocSigns(x,d,t('classTeacherSign'),t('headSign'),W,H-170);
+ finishDocFrame(x,d,W,H);
+ return o.c;
+}
+function canvasesToPdf(pages,name){
+ /* pages: [{canvas,pageW,pageH}] in PDF points */
+ var objs=[],offsets=[];
+ function addObj(body){objs.push(body);return objs.length;}
+ var pageObjNums=[];
+ var contentNums=[],imageNums=[];
+ pages.forEach(function(pg){
+  var jpeg=atob(pg.canvas.toDataURL('image/jpeg',0.92).split(',')[1]);
+  var imgNum=addObj('<< /Type /XObject /Subtype /Image /Width '+pg.canvas.width+' /Height '+pg.canvas.height+
+   ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n'+jpeg+'\nendstream');
+  var content='q '+pg.pageW+' 0 0 '+pg.pageH+' 0 0 cm /Im0 Do Q';
+  var conNum=addObj('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+  imageNums.push(imgNum);contentNums.push(conNum);
+ });
+ pages.forEach(function(pg,i){
+  pageObjNums.push(addObj('<< /Type /Page /Parent PAGESREF /MediaBox [0 0 '+pg.pageW+' '+pg.pageH+
+   '] /Resources << /XObject << /Im0 '+imageNums[i]+' 0 R >> >> /Contents '+contentNums[i]+' 0 R >>'));
+ });
+ var pagesNum=addObj('<< /Type /Pages /Kids ['+pageObjNums.map(function(n){return n+' 0 R';}).join(' ')+'] /Count '+pages.length+' >>');
+ var catalogNum=addObj('<< /Type /Catalog /Pages '+pagesNum+' 0 R >>');
+ objs=objs.map(function(body){return body.replace('PAGESREF',pagesNum+' 0 R');});
+ var pdf='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';
+ objs.forEach(function(body,i){
+  offsets.push(pdf.length);
+  pdf+=(i+1)+' 0 obj\n'+body+'\nendobj\n';
+ });
+ var xref=pdf.length;
+ pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ offsets.forEach(function(off){pdf+=('0000000000'+off).slice(-10)+' 00000 n \n';});
+ pdf+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catalogNum+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ saveBase64File(name,btoa(pdf),'application/pdf');
+}
+async function downloadDocPdf(type){
+ try{
+  if(type==='receipt'){
+   var rc=currentReceipt();if(!rc){alert(t('chooseStudentFirst'));return;}
+   var c=await receiptCanvas(rc.st,rc.month);
+   canvasesToPdf([{canvas:c,pageW:595,pageH:420}],'fee-receipt-'+rollSlug(rc.st)+'.pdf');
+  }else if(type==='admit'){
+   var list=currentAdmitList();if(!list.length){alert(t('noStudentClass'));return;}
+   var exam=document.getElementById('adExam').value.trim();
+   var session=document.getElementById('adSession').value.trim();
+   var routine=routineRows(),pages=[];
+   for(var i=0;i<list.length;i+=2){
+    var page=newDocCanvas(1240,1754);
+    var c1=await admitCanvas(list[i],exam,session,routine);
+    page.x.drawImage(c1,0,20,1240,876);
+    if(list[i+1]){
+     var c2=await admitCanvas(list[i+1],exam,session,routine);
+     page.x.drawImage(c2,0,900,1240,876);
+     page.x.strokeStyle='#999';page.x.setLineDash([10,8]);page.x.lineWidth=2;
+     page.x.beginPath();page.x.moveTo(30,888);page.x.lineTo(1210,888);page.x.stroke();page.x.setLineDash([]);
+    }
+    pages.push({canvas:page.c,pageW:595,pageH:842});
+   }
+   canvasesToPdf(pages,'admit-card.pdf');
+  }else if(type==='seat'){
+   var seat=currentSeat();if(!seat.clsA){alert(t('chooseClass'));return;}
+   var seatPages=seatArrangement(seat.clsA,seat.clsB,seat.cols,seat.rows),out=[];
+   for(var j=0;j<seatPages.length;j++){
+    var sc=await seatCanvas(seatPages[j],seat.exam,seat.room,seat.session,seat.cols,seat.rows,j+1,seatPages.length);
+    out.push({canvas:sc,pageW:595,pageH:842});
+   }
+   canvasesToPdf(out,'seat-plan.pdf');
+  }else if(type==='marksheet'){
+   var ms=currentMarksheet();if(!ms){alert(t('marksheetNotFound'));return;}
+   var mc=await marksheetCanvas(ms.r,ms.exam);
+   canvasesToPdf([{canvas:mc,pageW:595,pageH:842}],'marksheet-'+rollSlug(ms.r.st)+'.pdf');
+  }
  }catch(e){
   alert(t('pdfFail'));
  }
@@ -1824,7 +2625,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.4.0';
+var APP_VERSION='2.5.0';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 function cmpVersion(a,b){
