@@ -1,9 +1,9 @@
 {
-  "version": "2.13.1",
-  "versionCode": 18,
+  "version": "2.13.2",
+  "versionCode": 19,
   "shellVersionCode": 5,
-  "notes_bn": "Upore sobuj header bar: boro gol logo, school er naam-thikana bam pashe, dan pashe bidyaloy code, PEMIS, WhatsApp, online/offline ar Admin box. Admin box e nijer chobi o deya jabe Settings theke.",
-  "notes_en": "New green top header bar with school code, PEMIS, WhatsApp, online/offline and Admin boxes. You can also add your photo to the Admin box from Settings.",
+  "notes_bn": "Upore sobuj header bar e ekhon Bangladesh somoy er live ghori ache — somoy, tarikh ar bar proti second e update hobe.",
+  "notes_en": "Live Bangladesh time clock added to the top green header bar — time, date and weekday update every second.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
