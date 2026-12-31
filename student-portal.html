@@ -67,6 +67,22 @@ tr:nth-child(even) td{background:#f0fdf4}
 .waBtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#25d366,#128c7e);color:#fff!important;text-decoration:none;border-radius:999px;padding:10px 20px 10px 11px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(37,211,102,.45);margin-top:14px}
 .waBtn .waIcon{width:30px;height:30px;border-radius:50%;background:#fff;color:#128c7e;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;line-height:1;flex:none}
 .neItem{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fbfdfb;line-height:1.55}
+
+/* ===== v2.14.1 big greeting above right buttons ===== */
+.headBtns{flex-direction:column;align-items:flex-end;gap:4px}
+.headBtnRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.headGreetingBig{font-size:clamp(30px,3.4vw,44px);font-weight:900;line-height:1.15;color:#fff;text-align:right;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.28)}
+.headGreetingBig .greetIcon{width:72px;height:51px;vertical-align:-10px;margin-right:10px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+@media(max-width:900px){
+ .headBtns{width:100%;margin-left:0;align-items:flex-start}
+ .headBtnRow{justify-content:flex-start}
+ .headGreetingBig{text-align:left;font-size:clamp(28px,8vw,36px);white-space:normal}
+ .headGreetingBig .greetIcon{width:58px;height:41px;vertical-align:-8px;margin-right:8px}
+}
+@media(max-width:400px){
+ .headGreetingBig{font-size:27px}
+ .headGreetingBig .greetIcon{width:50px;height:35px;vertical-align:-7px}
+}
 </style>
 </head>
 <body>
@@ -79,8 +95,11 @@ tr:nth-child(even) td{background:#f0fdf4}
 <div class="contact" id="hContact"></div>
 </div>
 <div class="headBtns">
-<div class="clockBox"><span class="hbValue" id="headGreeting" style="font-size:15px"></span><span class="hbLabel" id="clockLabel">বাংলাদেশ সময়</span><span class="hbValue" id="headClock">--:--:--</span><span class="hbSub" id="headClockDate"></span></div>
+<div class="headGreetingBig" id="headGreeting"></div>
+<div class="headBtnRow">
+<div class="clockBox"><span class="hbLabel" id="clockLabel">বাংলাদেশ সময়</span><span class="hbValue" id="headClock">--:--:--</span><span class="hbSub" id="headClockDate"></span></div>
 <a class="waBtn" id="waBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span class="waIcon">✆</span><span id="waLabel">WhatsApp</span></a> <a class="fbBtn" id="fbBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer"><span class="fbIcon">f</span><span id="fbLabel">ফেসবুক পেজ</span></a>
+</div>
 </div>
 </header>
 <div class="langRow"><div class="langSwitch">
@@ -216,7 +235,7 @@ function greetingIconForHour(h){
   +'<path d="M25 10l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#fff3b0"/>';}
  return '<svg class="greetIcon" data-period="'+p+'" width="34" height="24" viewBox="0 0 34 24" aria-hidden="true" style="vertical-align:-6px;margin-right:6px;border-radius:6px"><rect width="34" height="24" rx="6" fill="'+sky+'"/>'+sun+extra+'</svg>';
 }
-function tickHeadClock(){try{var c=document.getElementById('headClock'),d=document.getElementById('headClockDate'),l=document.getElementById('clockLabel'),g=document.getElementById('headGreeting');if(g)var _gh=dhakaHour(new Date());g.innerHTML=greetingIconForHour(_gh)+greetingForHour(_gh,LANG);if(!c)return;var p=dhakaClockParts(new Date());c.textContent=p.time;if(d)d.textContent=p.date;if(l)l.textContent=LANG==='bn'?'বাংলাদেশ সময়':'Bangladesh time';}catch(e){}}
+function tickHeadClock(){try{var c=document.getElementById('headClock'),d=document.getElementById('headClockDate'),l=document.getElementById('clockLabel'),g=document.getElementById('headGreeting');if(g){var _gh=dhakaHour(new Date());g.innerHTML=greetingIconForHour(_gh)+greetingForHour(_gh,LANG);}if(!c)return;var p=dhakaClockParts(new Date());c.textContent=p.time;if(d)d.textContent=p.date;if(l)l.textContent=LANG==='bn'?'বাংলাদেশ সময়':'Bangladesh time';}catch(e){}}
 try{tickHeadClock();setInterval(tickHeadClock,1000);}catch(e){}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
