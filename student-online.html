@@ -367,6 +367,15 @@ a.headBox{text-decoration:none}
 #logoutBtn .adminName{font-weight:800;font-size:16px;line-height:1.25}
 #logoutBtn .adminRole{font-size:12px;opacity:.9;line-height:1.25}
 .headLang{align-self:center}
+/* ===== v2.16.1 header update button (top-right) + toast ===== */
+.headUpdateBtn{position:relative;align-self:center;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;flex:none}
+.headUpdateBtn:hover{background:rgba(255,255,255,.3)}
+.headUpdateBtn .huVer{font-size:12px;font-weight:700;opacity:.92}
+.headUpdateBadge{display:none;position:absolute;top:-4px;right:-2px;width:13px;height:13px;border-radius:50%;background:#ef4444;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.headUpdateBtn.hasUpdate .headUpdateBadge{display:block}
+#updateToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);max-width:90vw;background:#083d24;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70}
+#updateToast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.headUpdateBtn{padding:7px 11px;font-size:12.5px}}
 @media(max-width:900px){
  .headBoxes{justify-content:flex-start;margin-left:0;width:100%}
  body[data-theme] header .logo,header .logo{width:74px;height:74px}
@@ -599,12 +608,14 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <span class="onlinePill" id="onlinePill"><i></i><span id="onlinePillText" data-i18n="onlineWord">অনলাইন</span></span>
 <button id="logoutBtn" style="display:none" onclick="doLogout()" title="Logout"><span class="adminAvatar" id="adminAvatar"><span id="adminAvatarIcon">👤</span><img id="adminAvatarImg" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"></span><span><span class="adminName" data-i18n="adminWord">Admin</span><br><span class="adminRole" data-i18n="adminRole">প্রশাসক</span></span></button>
 <div class="langSwitch headLang"><button type="button" data-lang="bn" onclick="setLang('bn')">বাংলা</button><button type="button" data-lang="en" onclick="setLang('en')">English</button></div>
+<button type="button" class="headUpdateBtn" id="headUpdateBtn" onclick="headerUpdateClick()" title="আপডেট"><span aria-hidden="true">⬆</span><span id="headUpdateLabel">আপডেট</span><span class="huVer" id="headUpdateVer">v2.16.1</span><span class="headUpdateBadge" id="headUpdateBadge"></span></button>
 </div>
 </div>
 </div>
 </header>
 <div class="datebar" id="dateBar"></div>
 <div id="updateBanner"><h3 id="updTitle"></h3><p id="updNotes"></p><div class="btnrow"><button id="updBtn" onclick="doUpdate()"></button><button class="sec" id="updLater" onclick="snoozeUpdate()"></button></div></div>
+<div id="updateToast" role="status"></div>
 <main>
 <!-- DASHBOARD -->
 <section class="page on" id="pg-dash">
@@ -1101,6 +1112,11 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 
 <!-- SETTINGS -->
 <section class="page" id="pg-settings">
+<div class="card" id="appUpdateCard">
+<h2 data-i18n="appUpdate">অ্যাপ আপডেট</h2>
+<p class="muted" id="appVersionInfo" style="margin-bottom:10px"></p>
+<div class="btnrow"><button class="sec" data-i18n="checkUpdate" onclick="checkUpdate(true)">আপডেট চেক করো</button></div>
+</div>
 <div class="card">
 <h2 data-i18n="settings">সেটিংস</h2>
 <label data-i18n="schoolName">স্কুলের নাম</label><input id="sSchool">
@@ -1203,11 +1219,6 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <button class="sec" data-i18n="driveTest" onclick="testDrive()">Test koro</button>
 <button class="sec" data-i18n="driveBackupBtn" onclick="sendBackupToDrive()">Drive e backup pathao</button>
 </div>
-</div>
-<div class="card">
-<h2 data-i18n="appUpdate">অ্যাপ আপডেট</h2>
-<p class="muted" id="appVersionInfo" style="margin-bottom:10px"></p>
-<div class="btnrow"><button class="sec" data-i18n="checkUpdate" onclick="checkUpdate(true)">আপডেট চেক করো</button></div>
 </div>
 <div class="card">
 <h2 data-i18n="onlineConn">অনলাইন সংযোগ</h2>
@@ -1328,6 +1339,8 @@ var I18N={"bn": {"appUpdate": "অ্যাপ আপডেট", "checkUpdate": 
 Object.assign(I18N.bn,{updateCheckFail:'আপডেট চেক করা যায়নি। ইন্টারনেট চালু আছে কিনা দেখে আবার "আপডেট চেক করো" চাপ দাও। তবু না হলে অ্যাপ বন্ধ করে আবার খুলো।'});Object.assign(I18N.en,{updateCheckFail:'Could not check for updates. Check your internet and tap "Check for updates" again. If it still fails, close and reopen the app.'});Object.assign(I18N.bn,{bdTime:'বাংলাদেশ সময়',schoolCode:'বিদ্যালয় কোড',pemisCode:'PEMIS কোড',schoolCodeNote:'বিদ্যালয় কোড আর PEMIS কোড উপরের সবুজ বারে দেখাবে।',onlineWord:'অনলাইন',offlineWord:'অফলাইন',adminWord:'Admin',adminRole:'প্রশাসক',schoolCodeNeedsUpdate:'বাকি সেটিংস সেভ হয়েছে, কিন্তু বিদ্যালয় কোড সেভ হয়নি। একবার supabase-update-v2130.sql ফাইলটা Supabase SQL Editor-এ চালিয়ে আবার সেভ করো।',pemisNeedsUpdate:'বাকি সেটিংস সেভ হয়েছে, কিন্তু PEMIS কোড সেভ হয়নি। একবার supabase-update-v2130.sql ফাইলটা Supabase SQL Editor-এ চালিয়ে আবার সেভ করো।'});
 Object.assign(I18N.bn,{adminPhoto:'Admin-এর ছবি',adminPhotoNote:'ছবিটা উপরের Admin বক্সে গোল করে দেখাবে।',changeAdminPhoto:'ছবি দাও / বদলাও',removeAdminPhoto:'ছবি মুছে দাও',adminPhotoSaved:'Admin-এর ছবি সেভ হয়েছে।',adminPhotoRemoved:'Admin-এর ছবি মুছে দেওয়া হয়েছে।',adminPhotoNeedsUpdate:'ছবিটা এই ডিভাইসে সেভ হয়েছে। সব ডিভাইসে পেতে একবার supabase-update-v2130.sql ফাইলটা Supabase SQL Editor-এ চালিয়ে আবার ছবি দাও।'});
 Object.assign(I18N.en,{adminPhoto:'Admin photo',adminPhotoNote:'The photo shows in the round Admin box at the top.',changeAdminPhoto:'Add / change photo',removeAdminPhoto:'Remove photo',adminPhotoSaved:'Admin photo saved.',adminPhotoRemoved:'Admin photo removed.',adminPhotoNeedsUpdate:'Photo saved on this device. To get it on all devices, run supabase-update-v2130.sql once in the Supabase SQL Editor, then add the photo again.'});
+Object.assign(I18N.bn,{updateBtnWord:'আপডেট',updateLatestToast:'সর্বশেষ version আছে',offlineVersionToast:'অফলাইন version'});
+Object.assign(I18N.en,{updateBtnWord:'Update',updateLatestToast:'Latest version',offlineVersionToast:'Offline version'});
 Object.assign(I18N.bn,{navNiti:'নীতি বাক্য',nitiTitle:'নীতি বাক্য',nitiNote:'শিক্ষার্থীদের জন্য ছবিসহ ৫০টি নীতি বাক্য। প্রতিদিন একটি করে বদলে যাবে। কার্ড PNG ডাউনলোড বা শেয়ার করা যাবে।',nitiDailyTitle:'আজকের নীতি বাক্য',nitiAllTitle:'সব নীতি বাক্য',nitiSearchPh:'বাক্য খোঁজো…',nitiAllCat:'সব বিষয়',nitiDownload:'PNG ডাউনলোড',nitiShare:'শেয়ার করো',nitiDelete:'মুছে দাও',nitiNone:'কোনো বাক্য পাওয়া যায়নি।',nitiCount:'{x}টি দেখাচ্ছে (মোট {y}টি)',nitiAddTitle:'নিজের নীতি বাক্য যোগ করো',nitiBnLabel:'বাংলা বাক্য *',nitiEnLabel:'English (চাইলে)',nitiCatLabel:'বিষয় (যেমন: সততা)',nitiImgLabel:'ছবি (চাইলে)',nitiAddBtn:'যোগ করো',nitiCustomNote:'নিজের যোগ করা বাক্য শুধু এই ডিভাইসেই সেভ থাকবে।',nitiNeedBn:'আগে বাংলা বাক্যটা লেখো।',nitiAdded:'নীতি বাক্য যোগ হয়েছে।',nitiConfirmDelete:'এই বাক্যটা মুছে দেবে?',nitiStorageFull:'ডিভাইসে জায়গা নেই। ছোট ছবি দিয়ে আবার চেষ্টা করো।'});
 Object.assign(I18N.en,{navNiti:'Moral Quotes',nitiTitle:'Moral Quotes',nitiNote:'50 moral quotes with pictures for students. A new one is highlighted every day. Download a card as PNG or share it.',nitiDailyTitle:"Today's moral quote",nitiAllTitle:'All moral quotes',nitiSearchPh:'Search quotes…',nitiAllCat:'All topics',nitiDownload:'Download PNG',nitiShare:'Share',nitiDelete:'Delete',nitiNone:'No quote found.',nitiCount:'Showing {x} of {y}',nitiAddTitle:'Add your own moral quote',nitiBnLabel:'Bangla quote *',nitiEnLabel:'English (optional)',nitiCatLabel:'Topic (e.g. Honesty)',nitiImgLabel:'Picture (optional)',nitiAddBtn:'Add quote',nitiCustomNote:'Your own quotes are saved on this device only.',nitiNeedBn:'Write the Bangla quote first.',nitiAdded:'Quote added.',nitiConfirmDelete:'Delete this quote?',nitiStorageFull:'No space on this device. Try a smaller picture.'});
 Object.assign(I18N.en,{bdTime:'Bangladesh time',schoolCode:'School code',pemisCode:'PEMIS code',schoolCodeNote:'The school code and PEMIS code show in the green bar at the top.',onlineWord:'Online',offlineWord:'Offline',adminWord:'Admin',adminRole:'Administrator',schoolCodeNeedsUpdate:'Other settings saved, but the school code did not. Run supabase-update-v2130.sql once in the Supabase SQL Editor, then save again.',pemisNeedsUpdate:'Other settings saved, but the PEMIS code did not. Run supabase-update-v2130.sql once in the Supabase SQL Editor, then save again.'});
@@ -4790,9 +4803,11 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.16.0';
+var APP_VERSION='2.16.1';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
+var _updateAvailableVersion=null;
+var _updateToastTimer=null;
 function cmpVersion(a,b){
  var pa=String(a||'0').split('.'),pb=String(b||'0').split('.');
  for(var i=0;i<Math.max(pa.length,pb.length);i++){
@@ -4805,9 +4820,28 @@ function shellVersionCode(){
  try{if(window.Android&&Android.getShellVersionCode)return Number(Android.getShellVersionCode())||0;}catch(e){}
  return 0;
 }
+function showUpdateToast(msg){
+ var el=document.getElementById('updateToast');if(!el)return;
+ el.textContent=msg;el.classList.add('on');
+ if(_updateToastTimer)clearTimeout(_updateToastTimer);
+ _updateToastTimer=setTimeout(function(){el.classList.remove('on');},3600);
+}
+function isOfflineBuild(){return /-offline$/.test(APP_VERSION);}
+function headerUpdateClick(){
+ if(isOfflineBuild()){showUpdateToast(t('offlineVersionToast')+' v'+APP_VERSION.replace('-offline',''));return;}
+ if(_updateInfo){renderUpdateUI();var b=document.getElementById('updateBanner');try{if(b)b.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}return;}
+ checkUpdate(true,true);
+}
 function renderUpdateUI(){
  var vi=document.getElementById('appVersionInfo');
  if(vi)vi.textContent=t('currentVersion',{v:num(APP_VERSION)});
+ var hb=document.getElementById('headUpdateBtn');
+ if(hb){
+  var hl=document.getElementById('headUpdateLabel');if(hl)hl.textContent=t('updateBtnWord');
+  var hv=document.getElementById('headUpdateVer');if(hv)hv.textContent='v'+APP_VERSION.replace('-offline','');
+  hb.classList.toggle('hasUpdate',!!_updateAvailableVersion);
+  hb.title=_updateAvailableVersion?(t('updateAvailable')+' — v'+_updateAvailableVersion):t('checkUpdate');
+ }
  var b=document.getElementById('updateBanner');
  if(!b)return;
  if(!_updateInfo){b.classList.remove('on');return;}
@@ -4822,7 +4856,8 @@ function snoozeUpdate(){
  try{localStorage.setItem('smUpdateSnooze',JSON.stringify({v:_updateInfo?_updateInfo.version:'',until:Date.now()+86400000}));}catch(e){}
  _updateInfo=null;renderUpdateUI();
 }
-async function checkUpdate(manual){
+async function checkUpdate(manual,viaHeader){
+ if(isOfflineBuild()){if(manual)showUpdateToast(t('offlineVersionToast')+' v'+APP_VERSION.replace('-offline',''));return;}
  try{
   if(manual)showBusy(t('updateChecking'));
   var res;
@@ -4833,14 +4868,22 @@ async function checkUpdate(manual){
   var newer=cmpVersion(info.version,APP_VERSION)>0;
   var shellNewer=info.shellVersionCode&&shellVersionCode()>0&&Number(info.shellVersionCode)>shellVersionCode();
   if(newer||shellNewer){
+   _updateAvailableVersion=info.version;
    var snoozed=false;
    try{var sn=JSON.parse(localStorage.getItem('smUpdateSnooze')||'null');
     if(sn&&sn.v===info.version&&Date.now()<sn.until)snoozed=true;}catch(e){}
    if(manual||!snoozed){_updateInfo=info;renderUpdateUI();}
    if(manual&&snoozed){_updateInfo=info;renderUpdateUI();}
-  }else if(manual){alert(t('updateUpToDate'));}
+   renderUpdateUI();
+   if(manual&&viaHeader){var b=document.getElementById('updateBanner');try{if(b)b.scrollIntoView({behavior:'smooth',block:'center'});}catch(e2){}}
+  }else{
+   _updateAvailableVersion=null;_updateInfo=null;renderUpdateUI();
+   if(manual&&viaHeader)showUpdateToast(t('updateLatestToast')+' (v'+APP_VERSION+')');
+   else if(manual)alert(t('updateUpToDate'));
+  }
  }catch(e){
-  if(manual)alert(t('updateCheckFail'));
+  if(manual&&viaHeader)showUpdateToast(t('updateCheckFail'));
+  else if(manual)alert(t('updateCheckFail'));
  }finally{if(manual)hideBusy();}
 }
 async function doUpdate(){
