@@ -1,9 +1,9 @@
 {
-  "version": "2.17.0",
-  "versionCode": 30,
+  "version": "2.17.1",
+  "versionCode": 31,
   "shellVersionCode": 20,
-  "notes_bn": "Notun AI section jog hoyeche: bam diker menu te AI Sohayok. Notice lekha, proshno toiri, folafoler montobbo, Facebook caption, chithi/dorkhasto, quiz, path porikolpona ar ovibabok barta — 8ta tool free template e, internet charai cholbe. Copy, download, print kora jabe; notice save ar barta pathano te neya jabe. AI chat o ache: Settings e nijer Gemini Key bosale asol AI uttor asbe (AI Studio theke free Key pawa jay, Key shudhu ei device ei thakbe). Update koro chap dao.",
-  "notes_en": "New AI section: AI Assistant in the left menu. Write notices, make questions, result comments, Facebook captions, letters, quizzes, lesson plans and guardian messages — 8 free template tools, work offline. Copy, download, print; save as notice or take to Send Message. AI chat included: add your own Gemini Key in Settings for real AI answers (free key from AI Studio, key stays only on this device). Tap Update now.",
+  "notes_bn": "Notun Proshno Bank section jog hoyeche: bam diker menu te Proshno Bank. Proshno jog/bodol/mucho, shreni-bishoy-dhoron diye khujo, proshno beche niye 4 design e proshnopotro print/PDF, alada uttorpotro, mot nombor nije nije jog hobe. Excel download, Excel template ar Excel/CSV theke proshno ana jabe. AI section er proshno o ek click e bank e save hobe. 30ti nomuna proshno deya ache. Sob device e ek-i proshno pete Supabase SQL Editor e supabase-update-v2171.sql ekbar chalao; na chalaleo proshno ei device e save hobe. Update koro chap dao.",
+  "notes_en": "New Question Bank section in the left menu. Add/edit/delete questions, search by class/subject/type, select questions and make a question paper in 4 designs with print/PDF, a separate answer key, and automatic total marks. Excel download, Excel template and Excel/CSV import included. AI-generated questions can be saved to the bank in one click. 30 sample questions included. Run supabase-update-v2171.sql once in the Supabase SQL Editor to sync questions to all devices; until then questions save on this device. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
