@@ -536,6 +536,25 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 .nitiControls input,.nitiControls select{flex:1 1 200px}
 @media(max-width:640px){.nitiGrid{grid-template-columns:1fr 1fr;gap:10px}.nitiCard .nitiQuote{font-size:16.5px}.nitiCard .nitiEn{font-size:13px}}
 @media(max-width:420px){.nitiGrid{grid-template-columns:1fr}}
+
+/* ===== v2.16.0 chat widget + welcome popup ===== */
+#schoolChatWidget{position:fixed;right:18px;bottom:92px;z-index:40;font-family:inherit}
+#schoolChatPopup{display:none;width:min(340px,calc(100vw - 32px));background:#fff;color:#17301f;border-radius:18px;box-shadow:0 14px 38px rgba(0,0,0,.28);padding:20px 20px 16px;margin-bottom:14px;position:relative;line-height:1.65;font-size:16px}
+#schoolChatPopup.on{display:block;animation:schoolChatIn .25s ease-out}
+#schoolChatPopup:after{content:"";position:absolute;right:28px;bottom:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);box-shadow:4px 4px 8px rgba(0,0,0,.08)}
+@keyframes schoolChatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#schoolChatClose{position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:#eef3ef;color:#334155;font-size:20px;line-height:1;cursor:pointer;padding:0}
+#schoolChatMsg{padding-right:28px;white-space:pre-line}
+#schoolChatActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+#schoolChatActions a{display:inline-flex;align-items:center;gap:7px;background:#128c4a;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 16px;font-size:15px}
+#schoolChatActions a.chatAlt{background:#e4efe7;color:#0b6e3c!important}
+#schoolChatBubble{margin-left:auto;width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#22c55e,#0b8a43);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(11,138,67,.45);position:relative;text-decoration:none;cursor:pointer}
+#schoolChatBubble:active{transform:scale(.96)}
+#schoolChatBubble svg{width:34px;height:34px;fill:#fff}
+#schoolChatBadge{position:absolute;top:-3px;right:-3px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;border:2px solid #fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+@media(min-width:900px){#schoolChatWidget{bottom:24px}}
+@media(max-width:520px){#schoolChatWidget{right:14px;bottom:88px}#schoolChatBubble{width:60px;height:60px}}
+@media print{#schoolChatWidget{display:none!important}}
 </style>
 </head>
 <body>
@@ -1106,6 +1125,17 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <p class="muted" style="margin-bottom:10px" data-i18n="languageNote">এই ডিভাইসে কোন ভাষায় দেখাবে বাছো।</p>
 <div class="langSwitch"><button type="button" data-lang="bn" onclick="setLang('bn')">বাংলা</button><button type="button" data-lang="en" onclick="setLang('en')">English</button></div>
 </div>
+
+<div class="card">
+<h2 id="chatSettingsTitle">চ্যাট উইজেট ও স্বাগতম পপআপ</h2>
+<p class="muted" id="chatSettingsNote" style="margin-bottom:10px">নিচে ডানদিকে সবুজ চ্যাট বাটন আর স্বাগতম বার্তা দেখাবে। চ্যাটে চাপ দিলে WhatsApp খুলবে। এই সেটিং শুধু এই ডিভাইসে সেভ থাকবে।</p>
+<label class="sigToggle"><input type="checkbox" id="chatEnabled"><span id="chatEnabledLabel">চ্যাট উইজেট চালু</span></label>
+<label id="chatMsgBnLabel">স্বাগতম বার্তা (বাংলা)</label>
+<textarea id="chatMsgBn" rows="3"></textarea>
+<label id="chatMsgEnLabel">Welcome message (English)</label>
+<textarea id="chatMsgEn" rows="3"></textarea>
+<div class="btnrow"><button type="button" id="chatSaveBtn" onclick="saveChatSettings()">সেভ করো</button></div>
+</div>
 <div class="card">
 <h2 data-i18n="themeTitle">প্রথম পেজের ডিজাইন</h2>
 <p class="muted" data-i18n="themeNote">পছন্দের ডিজাইন বাছো। এই ডিভাইসেই save থাকবে।</p>
@@ -1327,7 +1357,7 @@ function applyLang(){
  document.querySelectorAll('.langSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===LANG);});
  /* preserve unsaved inputs that refreshAll/renderers would wipe */
  var keep={};
- ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sWhatsapp','sSchoolCode','sPemis','sFee','galSearch','teacherSearch','nTitle','nBody','eTitle','eTime','ePlace','eDesc','migToCustom','nitiNewBn','nitiNewEn','nitiNewCat','nitiSearch','driveUrl','driveToken','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows','tsConduct','tsText','trReason','trConduct','trText','admClass','admSession','admPrevSchool'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
+ ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sWhatsapp','chatMsgBn','chatMsgEn','sSchoolCode','sPemis','sFee','galSearch','teacherSearch','nTitle','nBody','eTitle','eTime','ePlace','eDesc','migToCustom','nitiNewBn','nitiNewEn','nitiNewCat','nitiSearch','driveUrl','driveToken','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows','tsConduct','tsText','trReason','trConduct','trText','admClass','admSession','admPrevSchool'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
  document.querySelectorAll('input[id^="mk-"],input[id^="pay-"]').forEach(function(el){keep[el.id]=el.value;});
  var formOpen=document.getElementById('studentFormCard').style.display!=='none';
  var editing=!!document.getElementById('fId').value;
@@ -3092,6 +3122,7 @@ function applyWhatsapp(){
   el.href=link||'#';el.style.display=link?'':'none';
  });
  if(typeof renderHeadBoxes==='function')renderHeadBoxes();
+ if(typeof renderChatWidget==='function')try{renderChatWidget();}catch(e){}
 }
 function openWhatsapp(ev){
  var link=whatsappLink();if(!link){if(ev)ev.preventDefault();return false;}
@@ -4759,7 +4790,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.15.1';
+var APP_VERSION='2.16.0';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 function cmpVersion(a,b){
@@ -5264,6 +5295,112 @@ try{applyLang();}catch(e){try{refreshAll();}catch(e2){}}
 try{tickHeadClock();}catch(e){}
 try{initOnline();}catch(e){try{showOverlay(SB&&SB.config?'login':'setup');}catch(e2){}}
 setTimeout(function(){try{checkUpdate(false);}catch(e){}},1500);
+</script>
+
+<div id="schoolChatWidget" aria-live="polite">
+ <div id="schoolChatPopup" role="dialog" aria-label="School chat">
+  <button type="button" id="schoolChatClose" aria-label="Close" onclick="closeSchoolChatPopup()">×</button>
+  <div id="schoolChatMsg"></div>
+  <div id="schoolChatActions"></div>
+ </div>
+ <a id="schoolChatBubble" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat" onclick="return schoolChatBubbleClick(event)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.13 2 11.24c0 2.91 1.44 5.5 3.69 7.18-.16 1.2-.72 2.72-1.69 3.58 2.1-.18 4.05-1.02 5.38-1.98.83.2 1.71.31 2.62.31 5.52 0 10-4.13 10-9.09S17.52 2 12 2zm-4.2 9.2a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7zm4.2 0a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7zm4.2 0a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7z"/></svg>
+  <span id="schoolChatBadge">1</span>
+ </a>
+</div>
+
+<script>
+/* ===== v2.16.0 chat widget + welcome popup ===== */
+var CHAT_WIDGET_KEY='schoolChatWidgetV1';
+var CHAT_DEFAULT_BN='ইউরিকা কিন্ডারগার্টেন এ্যান্ড স্কুলে আপনাকে স্বাগতম। আপনার সাহায্যের প্রয়োজন হলে এখানে মেসেজ দিন, আমরা অনলাইনে যেকোনো ধরনের সাহায্য করতে প্রস্তুত। আমাদের সাথে থাকার জন্য ধন্যবাদ।';
+var CHAT_DEFAULT_EN='Welcome to Eureka Kindergarten & School. If you need any help, message us here. We are ready to help you online. Thank you for staying with us.';
+function chatWidgetCfg(){
+ var c={enabled:true,messageBn:'',messageEn:''};
+ try{var raw=JSON.parse(localStorage.getItem(CHAT_WIDGET_KEY)||'null');if(raw){c.enabled=raw.enabled!==false;c.messageBn=String(raw.messageBn||'');c.messageEn=String(raw.messageEn||'');}}catch(e){}
+ return c;
+}
+function chatContact(){ return (function(){var st=(typeof DB!=='undefined'&&DB.settings)||{};return {whatsapp:st.whatsapp||'',phone:st.phone||'',email:st.email||''};})(); }
+function chatWaUrl(){
+ var c=chatContact(),d=String(c.whatsapp||'').replace(/\D/g,'');
+ if(!d)return '';
+ if(d.indexOf('880')!==0&&d.charAt(0)==='0')d='880'+d.slice(1);
+ var text=(typeof LANG!=='undefined'&&LANG==='en')?'Assalamu alaikum, I need some help.':'আসসালামু আলাইকুম, আমার সাহায্য দরকার।';
+ return 'https://wa.me/'+d+'?text='+encodeURIComponent(text);
+}
+function chatSeen(){try{return sessionStorage.getItem('schoolChatPopupSeenV1')==='1';}catch(e){return false;}}
+function chatMarkSeen(){try{sessionStorage.setItem('schoolChatPopupSeenV1','1');}catch(e){}var b=document.getElementById('schoolChatBadge');if(b)b.style.display='none';}
+function closeSchoolChatPopup(){var p=document.getElementById('schoolChatPopup');if(p)p.classList.remove('on');chatMarkSeen();}
+function openSchoolChatPopup(){var p=document.getElementById('schoolChatPopup');if(p)p.classList.add('on');chatMarkSeen();}
+function schoolChatBubbleClick(ev){
+ if(chatWaUrl()){closeSchoolChatPopup();return true;}
+ if(ev)ev.preventDefault();
+ var p=document.getElementById('schoolChatPopup');
+ if(p&&p.classList.contains('on'))closeSchoolChatPopup();else openSchoolChatPopup();
+ return false;
+}
+function renderChatWidget(){
+ var root=document.getElementById('schoolChatWidget');if(!root)return;
+ var cfg=chatWidgetCfg();
+ root.style.display=cfg.enabled?'':'none';
+ if(!cfg.enabled)return;
+ var en=(typeof LANG!=='undefined'&&LANG==='en');
+ var msg=document.getElementById('schoolChatMsg');
+ if(msg)msg.textContent=en?(cfg.messageEn||CHAT_DEFAULT_EN):(cfg.messageBn||CHAT_DEFAULT_BN);
+ var bubble=document.getElementById('schoolChatBubble'),wa=chatWaUrl();
+ if(bubble){bubble.href=wa||'#';bubble.setAttribute('aria-label',en?'Chat with school':'স্কুলের সাথে চ্যাট');}
+ var badge=document.getElementById('schoolChatBadge');if(badge)badge.style.display=chatSeen()?'none':'flex';
+ var actions=document.getElementById('schoolChatActions'),c=chatContact(),html='';
+ if(wa)html+='<a href="'+wa+'" target="_blank" rel="noopener noreferrer" onclick="closeSchoolChatPopup()">'+(en?'Message on WhatsApp':'WhatsApp-এ মেসেজ দিন')+'</a>';
+ if(c.phone)html+='<a class="chatAlt" href="tel:'+String(c.phone).replace(/[^+0-9]/g,'')+'">'+(en?'Call: ':'ফোন: ')+String(c.phone).replace(/[<>&"]/g,'')+'</a>';
+ if(c.email)html+='<a class="chatAlt" href="mailto:'+String(c.email).replace(/[<>&"\s]/g,'')+'">'+(en?'Email':'ইমেইল')+'</a>';
+ if(!html)html='<span>'+(en?'Please contact the school office.':'অনুগ্রহ করে স্কুল অফিসে যোগাযোগ করুন।')+'</span>';
+ if(actions)actions.innerHTML=html;
+ if(typeof renderChatSettings==='function')renderChatSettings();
+}
+function scheduleSchoolChatPopup(){
+ if(chatSeen()||!chatWidgetCfg().enabled)return;
+ var tries=0;
+ function attempt(){
+  if(chatSeen()||!chatWidgetCfg().enabled)return;
+  var blocked=false;
+  document.querySelectorAll('.overlay').forEach(function(el){if(getComputedStyle(el).display!=='none')blocked=true;});
+  if(blocked&&tries++<120){setTimeout(attempt,1000);return;}
+  if(!blocked)openSchoolChatPopup();
+ }
+ setTimeout(attempt,2500);
+}
+try{renderChatWidget();scheduleSchoolChatPopup();}catch(e){}
+</script>
+
+<script>
+function renderChatSettings(){
+ var box=document.getElementById('chatEnabled');if(!box)return;
+ var en=(typeof LANG!=='undefined'&&LANG==='en'),cfg=chatWidgetCfg();
+ var set=function(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;};
+ set('chatSettingsTitle',en?'Chat widget & welcome popup':'চ্যাট উইজেট ও স্বাগতম পপআপ');
+ set('chatSettingsNote',en?'A green chat button and welcome message will show at the bottom right. Tapping chat opens WhatsApp. This setting is saved on this device only.':'নিচে ডানদিকে সবুজ চ্যাট বাটন আর স্বাগতম বার্তা দেখাবে। চ্যাটে চাপ দিলে WhatsApp খুলবে। এই সেটিং শুধু এই ডিভাইসে সেভ থাকবে।');
+ set('chatEnabledLabel',en?'Chat widget on':'চ্যাট উইজেট চালু');
+ set('chatMsgBnLabel',en?'Welcome message (Bangla)':'স্বাগতম বার্তা (বাংলা)');
+ set('chatMsgEnLabel','Welcome message (English)');
+ set('chatSaveBtn',en?'Save':'সেভ করো');
+ if(!box.dataset.filled){
+  box.checked=cfg.enabled;
+  document.getElementById('chatMsgBn').value=cfg.messageBn||CHAT_DEFAULT_BN;
+  document.getElementById('chatMsgEn').value=cfg.messageEn||CHAT_DEFAULT_EN;
+  box.dataset.filled='1';
+ }
+}
+function saveChatSettings(){
+ var cfg={enabled:document.getElementById('chatEnabled').checked,
+  messageBn:document.getElementById('chatMsgBn').value.trim(),
+  messageEn:document.getElementById('chatMsgEn').value.trim()};
+ try{localStorage.setItem(CHAT_WIDGET_KEY,JSON.stringify(cfg));}catch(e){}
+ var box=document.getElementById('chatEnabled');if(box)delete box.dataset.filled;
+ renderChatWidget();
+ if(cfg.enabled)openSchoolChatPopup();
+ alert((typeof LANG!=='undefined'&&LANG==='en')?'Chat widget saved.':'চ্যাট উইজেট সেভ হয়েছে।');
+}
+try{renderChatSettings();}catch(e){}
 </script>
 </body>
 </html>
