@@ -1,9 +1,9 @@
 {
-  "version": "2.16.3",
-  "versionCode": 28,
+  "version": "2.16.4",
+  "versionCode": 29,
   "shellVersionCode": 20,
-  "notes_bn": "Dashboard e ekhon 12 masher calendar ache: age-pore mashe jaoa jabe, ajker tarikh sobuj gol, event thakle tarikhe dot, tarikhe chap dile sei diner event dekhabe. Pashe Event / Onusthan section: sobuj date box shoho asonno event, Sob Dekhun chap dile sob event. Update koro chap dao.",
-  "notes_en": "The dashboard now has a 12-month calendar: move between months, today is circled in green, event dates have a dot, and tapping a date shows that day's events. Beside it, an Events section with green date boxes and See all for the full list. Tap Update now.",
+  "notes_bn": "ID card er notun 4ta design jog hoyeche: nil, maroon-sonali, beguni-golapi, teal-komola. Ager sobuj design o ache. Student list theke design beche preview dekha jabe, print/PDF e sei design asbe. Thikana ek line e thakbe, signature er upore lekha uthbe na. Bam diker menu te Excel Download section: student, teacher, hazira, beton, result, gallery Excel (.xlsx) download. Update koro chap dao.",
+  "notes_en": "Four new ID card designs added: blue, maroon-gold, purple-pink, teal-orange. The original green design remains. Pick a design with preview in the student list; print/PDF use it. Address stays on one line, clear of the signature. New Excel Download section in the left menu: students, teachers, attendance, fees, results and gallery as Excel (.xlsx). Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
