@@ -630,6 +630,33 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 #sideNav button[data-pg="ai"].on{background:#f5a300;color:#17351f}
 nav button[data-pg="ai"] .navIcon{font-weight:800}
 @media print{#pg-ai{display:none!important}}
+
+/* ===== v2.17.2 Bulk SMS + notifications + delivery log + balance ===== */
+.bulkStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.bulkStat{border-radius:14px;padding:16px;color:#fff;text-align:center}
+.bulkStat b{display:block;font-size:30px;line-height:1.2}
+.bulkStat span{font-size:14px;font-weight:700}
+.bulkWarn{background:#fff1f2;border:1px solid #fda4af;color:#9f1239;border-radius:12px;padding:12px 14px;font-weight:800;margin-top:10px}
+.bulkOk{background:#e7f4ec;border:1px solid #9fd3ae;color:#0b6e3c;border-radius:12px;padding:12px 14px;font-weight:700;margin-top:10px}
+.bulkEst{background:#f1f5f2;border:1px dashed #b9cdbd;border-radius:12px;padding:12px 14px;margin-top:10px;line-height:1.7;font-weight:700}
+.bulkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.logItem{border:1px solid #dce8de;border-left:6px solid #16a34a;border-radius:12px;padding:12px 14px;margin-top:10px;background:#fbfdfb}
+.logItem.failed{border-left-color:#dc2626}.logItem.queued{border-left-color:#f59e0b}
+.logHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.logPill{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;background:#e7f4ec;color:#0b6e3c}
+.logPill.failed{background:#ffe4e6;color:#9f1239}.logPill.queued{background:#fef3c7;color:#92400e}
+.logMsg{color:#43544a;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.logRecips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.logRecips label{display:flex;align-items:center;gap:6px;margin:0;font-size:14px}
+.logRecips input{width:20px;height:20px}
+.notifItem{display:flex;gap:12px;align-items:flex-start;border:1px solid #dce8de;border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff}
+.notifItem.unread{background:#f0fdf4;border-left:6px solid #16a34a}
+.notifIcon{flex:none;width:44px;height:44px;border-radius:50%;background:#e7f4ec;display:flex;align-items:center;justify-content:center;font-size:22px}
+.notifItem b{display:block}.notifItem .muted{margin-top:2px}
+#notifBellBtn{position:relative;align-self:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:22px;cursor:pointer;flex:none}
+#notifBellBadge{display:none;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;border:2px solid #fff;font-size:12px;font-weight:900;align-items:center;justify-content:center}
+#sideNav button[data-pg="bulk"].on{background:#f5a300;color:#17351f}
+@media print{#pg-bulk{display:none!important}}
 /* ===== v2.17.1 Question Bank ===== */
 .qbGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
 .qbGrid .wide{grid-column:1/-1}
@@ -662,6 +689,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button data-pg="migration" onclick="showPage('migration')"><span class="snIcon">⇪</span><span data-i18n="navMigration">শ্রেণি মাইগ্রেশন</span></button>
 <button data-pg="docs" onclick="showPage('docs')"><span class="snIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="snIcon">✉</span><span data-i18n="navMessages">বার্তা পাঠাও</span></button>
+<button data-pg="bulk" onclick="showPage('bulk')"><span class="snIcon">SMS</span><span id="bulkNavLabel">বাল্ক SMS ও নোটিফিকেশন</span><span class="aiNewBadge" id="bulkNewBadge">নতুন</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="snIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
 <button data-pg="excel" onclick="showPage('excel')"><span class="snIcon">Xl</span><span id="excelNavLabel">Excel ডাউনলোড</span></button>
 <button data-pg="ai" onclick="showPage('ai')"><span class="snIcon">AI</span><span id="aiNavLabel">AI সহায়ক</span><span class="aiNewBadge" id="aiNewBadge">নতুন</span></button>
@@ -694,7 +722,8 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <span class="onlinePill" id="onlinePill"><i></i><span id="onlinePillText" data-i18n="onlineWord">অনলাইন</span></span>
 <button id="logoutBtn" style="display:none" onclick="doLogout()" title="Logout"><span class="adminAvatar" id="adminAvatar"><span id="adminAvatarIcon">👤</span><img id="adminAvatarImg" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"></span><span><span class="adminName" data-i18n="adminWord">Admin</span><br><span class="adminRole" data-i18n="adminRole">প্রশাসক</span></span></button>
 <div class="langSwitch headLang"><button type="button" data-lang="bn" onclick="setLang('bn')">বাংলা</button><button type="button" data-lang="en" onclick="setLang('en')">English</button></div>
-<button type="button" class="headUpdateBtn" id="headUpdateBtn" onclick="headerUpdateClick()" title="আপডেট"><span aria-hidden="true">⬆</span><span id="headUpdateLabel">আপডেট</span><span class="huVer" id="headUpdateVer">v2.16.4</span><span class="headUpdateBadge" id="headUpdateBadge"></span></button>
+<button type="button" id="notifBellBtn" onclick="openNotifCenter()" title="নোটিফিকেশন" aria-label="নোটিফিকেশন">🔔<span id="notifBellBadge"></span></button>
+<button type="button" class="headUpdateBtn" id="headUpdateBtn" onclick="headerUpdateClick()" title="আপডেট"><span aria-hidden="true">⬆</span><span id="headUpdateLabel">আপডেট</span><span class="huVer" id="headUpdateVer">v2.17.2</span><span class="headUpdateBadge" id="headUpdateBadge"></span></button>
 </div>
 </div>
 </div>
@@ -1172,6 +1201,72 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 </section>
 
 
+
+<!-- BULK SMS + NOTIFICATIONS -->
+<section class="page" id="pg-bulk">
+<div class="card">
+<h2 id="bulkTitle">বাল্ক SMS ও নোটিফিকেশন</h2>
+<p class="muted" id="bulkNote">একসাথে অনেক অভিভাবককে SMS/WhatsApp পাঠাও, SMS ব্যালেন্স আর ডেলিভারি লগ দেখো।</p>
+<div class="bulkWarn" id="bulkSqlWarn" style="display:none"></div>
+<h2 style="margin-top:18px" id="bulkBalTitle">SMS ব্যালেন্স</h2>
+<div class="bulkStats">
+<div class="bulkStat" style="background:linear-gradient(135deg,#2563eb,#0ea5e9)"><b id="bulkPurchased">০</b><span id="bulkPurchasedLabel">কেনা SMS</span></div>
+<div class="bulkStat" style="background:linear-gradient(135deg,#f59e0b,#ea580c)"><b id="bulkUsed">০</b><span id="bulkUsedLabel">ব্যবহার হয়েছে</span></div>
+<div class="bulkStat" style="background:linear-gradient(135deg,#16a34a,#0b6e3c)"><b id="bulkRemaining">০</b><span id="bulkRemainingLabel">বাকি আছে</span></div>
+</div>
+<div class="bulkWarn" id="bulkLowWarn" style="display:none"></div>
+<div class="bulkGrid">
+<div><label id="bulkRateLabel">প্রতি SMS-এর দাম (টাকা)</label><input id="bulkRate" type="number" step="0.01" min="0" value="0.35" onchange="bulkCfgSave()"></div>
+<div><label id="bulkThresholdLabel">ব্যালেন্স কম হলে সতর্কতা (SMS)</label><input id="bulkThreshold" type="number" min="0" value="50" onchange="bulkCfgSave()"></div>
+<div><label id="bulkRechargeLabel">রিচার্জ যোগ করো (কত SMS কিনলে)</label><input id="bulkRechargeAmt" type="number" min="1" placeholder="1000"></div>
+<div><label id="bulkRechargeNoteLabel">নোট (কোম্পানির নাম ইত্যাদি)</label><input id="bulkRechargeNote" placeholder="BulkSMSBD"></div>
+</div>
+<div class="btnrow"><button type="button" id="bulkRechargeBtn" onclick="bulkAddRecharge()">রিচার্জ যোগ করো</button></div>
+<p class="muted" id="bulkRechargeHistory" style="margin-top:10px"></p>
+</div>
+<div class="card">
+<h2 id="bulkSendTitle">বাল্ক বার্তা পাঠাও</h2>
+<label id="bulkClassLabel">শ্রেণি বাছো</label>
+<select id="bulkClass" onchange="renderBulkRecipients()"></select>
+<div class="btnrow">
+<button type="button" class="sec small" id="bulkSelectAllBtn" onclick="bulkSelectAll(true)">সবাইকে বাছো</button>
+<button type="button" class="sec small" id="bulkSelectNoneBtn" onclick="bulkSelectAll(false)">কারো না</button>
+</div>
+<p class="muted" id="bulkCount" style="margin-top:10px"></p>
+<div id="bulkList"></div>
+<p class="muted" id="bulkTplLabel" style="margin-top:14px">টেমপ্লেট বাছো, তারপর চাইলে বদলে নাও:</p>
+<div class="msgTplRow">
+<button type="button" class="sec small" onclick="bulkTemplate('notice')" data-bulk-tpl="notice">নোটিশ</button>
+<button type="button" class="sec small" onclick="bulkTemplate('fee')" data-bulk-tpl="fee">বেতন বকেয়া</button>
+<button type="button" class="sec small" onclick="bulkTemplate('absent')" data-bulk-tpl="absent">অনুপস্থিত</button>
+<button type="button" class="sec small" onclick="bulkTemplate('exam')" data-bulk-tpl="exam">পরীক্ষা</button>
+<button type="button" class="sec small" onclick="bulkTemplate('holiday')" data-bulk-tpl="holiday">ছুটি</button>
+</div>
+<textarea id="bulkText" rows="5" style="margin-top:12px" oninput="renderBulkEstimate()"></textarea>
+<p class="muted" id="bulkVarHint" style="margin-top:8px">{নাম} {শ্রেণি} {রোল} {বকেয়া} লিখলে প্রত্যেকের জন্য নিজে নিজে বসে যাবে। বাংলা SMS: প্রতি ৭০ অক্ষরে ১টা SMS।</p>
+<div class="bulkEst" id="bulkEstimate"></div>
+<div class="btnrow">
+<button type="button" id="bulkGwBtn" onclick="bulkSendGateway()">গেটওয়ে দিয়ে সবাইকে SMS পাঠাও</button>
+<button type="button" class="sec" id="bulkPhoneBtn" onclick="bulkSendPhone()">ফোনের SMS অ্যাপে পাঠাও</button>
+<button type="button" class="sec" id="bulkWaBtn" onclick="bulkMakeWaQueue()">WhatsApp কিউ বানাও (ফ্রি)</button>
+</div>
+<p class="muted" id="bulkGwHint" style="margin-top:8px">গেটওয়ের API URL/key বসাতে "বার্তা পাঠাও" সেকশনে যাও।</p>
+<p style="margin-top:10px;font-weight:700" id="bulkWaProgress"></p>
+<div id="bulkQueue"></div>
+<p class="muted" id="bulkStatus" style="margin-top:10px"></p>
+</div>
+<div class="card" id="notifCard">
+<h2 id="notifTitle">🔔 নোটিফিকেশন</h2>
+<div class="btnrow"><button type="button" class="sec small" id="notifReadAllBtn" onclick="bulkMarkAllRead()">সব পড়া হয়েছে</button></div>
+<div id="notifList"></div>
+</div>
+<div class="card">
+<h2 id="bulkLogTitle">ডেলিভারি লগ</h2>
+<p class="muted" id="bulkLogNote">কবে, কোন মাধ্যমে, কতজনকে বার্তা গেছে — সব হিসাব এখানে। WhatsApp/ফোন SMS-এ পাঠানো হলে টিক দাও।</p>
+<div id="bulkLogList"></div>
+</div>
+</section>
+
 <!-- NITI BAKKO -->
 <section class="page" id="pg-niti">
 <div class="card">
@@ -1517,6 +1612,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button data-pg="teachers" onclick="showPage('teachers')"><span class="navIcon">শি</span><span data-i18n="navTeachers">শিক্ষক</span></button>
 <button data-pg="docs" onclick="showPage('docs')"><span class="navIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="navIcon">✉</span><span data-i18n="navMessages">বার্তা</span></button>
+<button data-pg="bulk" onclick="showPage('bulk')"><span class="navIcon">🔔</span><span id="bulkNavLabelM">বাল্ক SMS</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="navIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
 <button data-pg="ai" onclick="showPage('ai')"><span class="navIcon">AI</span><span id="aiNavLabelM">AI সহায়ক</span></button>
 <button data-pg="qbank" onclick="showPage('qbank')"><span class="navIcon">?</span><span id="qbNavLabelM">প্রশ্ন ব্যাংক</span></button>
@@ -1597,7 +1693,7 @@ function setLang(l){
  if(typeof tickHeadClock==='function')try{tickHeadClock();}catch(e){}
 }
 function applyLang(){
- try{renderIdDesignSelectors();renderExcelPage();}catch(e){}try{renderAiPage();}catch(e){}try{renderQBank();}catch(e){}
+ try{renderIdDesignSelectors();renderExcelPage();}catch(e){}try{renderAiPage();}catch(e){}try{renderQBank();}catch(e){}try{renderBulk();}catch(e){}
  document.documentElement.lang=(LANG==='bn'?'bn':'en');
  document.title=t('appTitle')+' Online';
  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
@@ -1605,7 +1701,7 @@ function applyLang(){
  document.querySelectorAll('.langSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===LANG);});
  /* preserve unsaved inputs that refreshAll/renderers would wipe */
  var keep={};
- ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sWhatsapp','chatMsgBn','chatMsgEn','sSchoolCode','sPemis','sFee','galSearch','teacherSearch','nTitle','nBody','eTitle','eTime','ePlace','eDesc','migToCustom','nitiNewBn','nitiNewEn','nitiNewCat','nitiSearch','driveUrl','driveToken','aiOutput','aiChatInput','geminiKeyInput','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows','tsConduct','tsText','trReason','trConduct','trText','admClass','admSession','admPrevSchool'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
+ ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sWhatsapp','chatMsgBn','chatMsgEn','sSchoolCode','sPemis','sFee','galSearch','teacherSearch','nTitle','nBody','eTitle','eTime','ePlace','eDesc','migToCustom','nitiNewBn','nitiNewEn','nitiNewCat','nitiSearch','driveUrl','driveToken','aiOutput','aiChatInput','geminiKeyInput','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows','tsConduct','tsText','trReason','trConduct','trText','admClass','admSession','admPrevSchool','bulkText','bulkRate','bulkThreshold','bulkRechargeAmt','bulkRechargeNote'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
  document.querySelectorAll('input[id^="mk-"],input[id^="pay-"]').forEach(function(el){keep[el.id]=el.value;});
  var formOpen=document.getElementById('studentFormCard').style.display!=='none';
  var editing=!!document.getElementById('fId').value;
@@ -1660,7 +1756,7 @@ var DEFAULT_SCHOOL_EN='Eureka Kindergarten & School';
 var DEFAULT_ADDRESS='সরিষাবাড়ী, জামালপুর';
 var DEFAULT_SLOGAN_BN='বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।';
 var DEFAULT_SLOGAN_EN='Practical and creative education is our main goal.';
-function blank(){return {settings:{schoolName:'ইউরিকা কিন্ডারগার্টেন এ্যান্ড স্কুল',schoolNameEn:'Eureka Kindergarten & School',slogan:'বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।',sloganEn:'Practical and creative education is our main goal.',address:'সরিষাবাড়ী, জামালপুর',email:'',phone:'',facebookUrl:'',whatsapp:'',schoolCode:'',pemisCode:'',adminPhoto:'',defaultFee:500,logo:'',signature:''},students:[],teachers:[],teacherAttendance:{},notices:[],events:[],attendance:{},fees:{},feeDue:{},marks:[]};}
+function blank(){return {settings:{schoolName:'ইউরিকা কিন্ডারগার্টেন এ্যান্ড স্কুল',schoolNameEn:'Eureka Kindergarten & School',slogan:'বাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।',sloganEn:'Practical and creative education is our main goal.',address:'সরিষাবাড়ী, জামালপুর',email:'',phone:'',facebookUrl:'',whatsapp:'',schoolCode:'',pemisCode:'',adminPhoto:'',defaultFee:500,logo:'',signature:''},students:[],teachers:[],teacherAttendance:{},notices:[],events:[],smsLog:[],smsRecharges:[],notifications:[],smsMissing:false,attendance:{},fees:{},feeDue:{},marks:[]};}
 function schoolDisplayName(fb){var st=DB.settings||{};var n=(LANG==='en')?(st.schoolNameEn||st.schoolName):(st.schoolName||st.schoolNameEn);if(n&&n!=='শিক্ষার্থী ব্যবস্থাপনা'&&n!=='Student Management')return n;return LANG==='en'?DEFAULT_SCHOOL_EN:DEFAULT_SCHOOL_BN;}
 function schoolSlogan(){var st=DB.settings||{};return (LANG==='en')?(st.sloganEn||st.slogan||DEFAULT_SLOGAN_EN):(st.slogan||st.sloganEn||DEFAULT_SLOGAN_BN);}
 function sloganHtml(){var g=schoolSlogan();return g?'<div style="font-size:13px;font-style:italic;color:#43544a;margin-bottom:2px">'+esc(g)+'</div>':'';}
@@ -1684,7 +1780,7 @@ function showPage(p){
 }
 function fillClassSelects(){
  var cs=allClasses();
- ['classFilter','galClass','attClass','feeClass','rClass','msgClass'].forEach(function(id){
+ ['classFilter','galClass','attClass','feeClass','rClass','msgClass','bulkClass'].forEach(function(id){
   var el=document.getElementById(id),v=el.value;
   el.innerHTML='<option value="">'+esc(t('allClasses'))+'</option>'+cs.map(function(c){return '<option value="'+esc(c)+'">'+esc(t('classX',{x:c}))+'</option>';}).join('');
   el.value=v;
@@ -1727,7 +1823,7 @@ function refreshAll(){
  var _sc=document.getElementById('schoolContact');
  _sc.textContent=_contact;_sc.style.display=_contact?'':'none';
  applyLogo();applySignature();
- fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}try{if(typeof renderQBank==='function')renderQBank();}catch(e){}
+ fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}try{if(typeof renderQBank==='function')renderQBank();}catch(e){}try{if(typeof renderBulk==='function')renderBulk();}catch(e){}
  document.getElementById('sSchool').value=DB.settings.schoolName||'';
  document.getElementById('sSchoolEn').value=DB.settings.schoolNameEn||'';
  document.getElementById('sSlogan').value=DB.settings.slogan||DEFAULT_SLOGAN_BN;
@@ -2106,7 +2202,7 @@ async function sbLoadAll(){
   return {id:r.id,exam:r.exam,subject:r.subject,studentId:r.student_id,
    marks:Number(r.marks)||0,full:Number(r.full_marks)||100};
  });
- db.teachers=[];db.teacherAttendance={};db.notices=[];db.events=[];db.questions=[];db.questionsMissing=false;
+ db.teachers=[];db.teacherAttendance={};db.notices=[];db.events=[];db.questions=[];db.questionsMissing=false;db.smsLog=[];db.smsRecharges=[];db.notifications=[];db.smsMissing=false;
  db.teachersMissing=false;db.noticesMissing=false;db.eventsMissing=false;
  try{
   var trows=await sbApi('teachers?select=*&order=created_at.asc');
@@ -2130,6 +2226,21 @@ async function sbLoadAll(){
   var qrows=await sbApi('question_bank?select=*&order=created_at.asc');
   db.questions=(qrows||[]).map(qbFromRow);
  }catch(e){db.questionsMissing=true;db.questions=qbLocalLoad();}
+ try{
+  var lrows=await sbApi('sms_log?select=*&order=created_at.desc');
+  db.smsLog=(lrows||[]).map(bulkLogFromRow);
+  var brows=await sbApi('sms_balance?select=*&order=created_at.asc');
+  db.smsRecharges=(brows||[]).filter(function(r){return r.kind==='recharge';}).map(bulkRechargeFromRow);
+  var nrows2=await sbApi('notifications?select=*&order=created_at.desc');
+  db.notifications=(nrows2||[]).map(function(r){return{id:r.id,nkey:r.nkey||'',title:r.title||'',body:r.body||'',kind:r.kind||'',isRead:!!r.is_read,createdAt:r.created_at||''};});
+  /* merge device-pending entries not yet uploaded */
+  var pend=bulkLocalLoad();
+  pend.log.forEach(function(e){if(!db.smsLog.some(function(x){return String(x.id)===String(e.id);}))db.smsLog.unshift(e);});
+  pend.recharges.forEach(function(e){if(!db.smsRecharges.some(function(x){return String(x.id)===String(e.id);}))db.smsRecharges.push(e);});
+ }catch(e){
+  db.smsMissing=true;
+  var pend2=bulkLocalLoad();db.smsLog=pend2.log;db.smsRecharges=pend2.recharges;db.notifications=[];
+ }
  try{
   var erows=await sbApi('events?select=*&order=date.asc');
   db.events=(erows||[]).map(function(r){return {id:r.id,title:r.title||'',date:r.date||'',time:r.time||'',place:r.place||'',description:r.description||''};});
@@ -6305,7 +6416,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.1';
+var APP_VERSION='2.17.2';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
@@ -6376,7 +6487,7 @@ async function checkUpdate(manual,viaHeader){
     if(sn&&sn.v===info.version&&Date.now()<sn.until)snoozed=true;}catch(e){}
    if(manual||!snoozed){_updateInfo=info;renderUpdateUI();}
    if(manual&&snoozed){_updateInfo=info;renderUpdateUI();}
-   renderUpdateUI();
+   renderUpdateUI();try{if(typeof renderBulk==='function')renderBulk();}catch(e2){}
    if(manual&&viaHeader){var b=document.getElementById('updateBanner');try{if(b)b.scrollIntoView({behavior:'smooth',block:'center'});}catch(e2){}}
   }else{
    _updateAvailableVersion=null;_updateInfo=null;renderUpdateUI();
@@ -6549,6 +6660,7 @@ function openSmsApp(){
  if(!msgText().trim()){alert(t('msgNeedText'));return;}
  var generic=msgGenericText(msgText());
  if(!confirm(t('msgSmsConfirm',{y:num(r.list.length),m:generic})))return;
+ try{if(typeof bulkLogAddSimple==='function')bulkLogAddSimple('phone',generic,r.list,'queued');}catch(e){}
  window.location.href=smsAppLink(r.list.map(function(x){return x.number;}),generic);
 }
 function msgGwLoad(){
@@ -6611,14 +6723,16 @@ async function msgGwBulk(){
  if(!r.list.length){alert(t('msgNeedRecipient'));return;}
  if(!msgText().trim()){alert(t('msgNeedText'));return;}
  if(!confirm(t('msgGwBulkConfirm',{y:num(r.list.length),m:msgFill(msgText(),r.list[0].st)})))return;
- var st=document.getElementById('msgGwStatus'),okCount=0,failCount=0;
+ var st=document.getElementById('msgGwStatus'),okCount=0,failCount=0,doneFlags=[];
  for(var i=0;i<r.list.length;i++){
   st.textContent=t('msgGwSending',{x:num(i+1),y:num(r.list.length)});
   try{
    var ok=await msgGwSendOne(g,r.list[i].number,msgFill(msgText(),r.list[i].st));
+   doneFlags.push(!!ok);
    if(ok)okCount++;else failCount++;
-  }catch(e){failCount++;}
+  }catch(e){doneFlags.push(false);failCount++;}
  }
+ try{if(typeof bulkLogAddSimple==='function')bulkLogAddSimple('gateway',msgText(),r.list,okCount===r.list.length?'sent':(okCount?'queued':'failed'),doneFlags);}catch(e){}
  st.textContent=t('msgGwDone',{x:num(okCount),z:num(failCount)});
 }
 function renderMessages(){
@@ -6628,6 +6742,534 @@ function renderMessages(){
 }
 /* ===== GUARDIAN MESSAGING END ===== */
 
+
+
+/* ===== v2.17.2 Bulk SMS + notifications + delivery log + balance ===== */
+var BULK_SEL={};
+var BULK_WA_LOG_ID='';
+var BULK_SYNCING=false;
+var BULK_LOCAL_KEY='schoolSmsLocalV1';
+var BULK_CFG_KEY='schoolSmsCfgV1';
+var BULK_READ_KEY='schoolNotifReadV1';
+function bulkBn(){return (typeof LANG==='undefined'||LANG!=='en');}
+function bulkSetText(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function bulkUuid(){
+ if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+ return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);});
+}
+function bulkCfg(){
+ var c={rate:0.35,threshold:50};
+ try{var raw=JSON.parse(localStorage.getItem(BULK_CFG_KEY)||'null');if(raw){if(raw.rate!=null)c.rate=Number(raw.rate)||0;if(raw.threshold!=null)c.threshold=Number(raw.threshold)||0;}}catch(e){}
+ return c;
+}
+function bulkCfgSave(){
+ var r=document.getElementById('bulkRate'),th=document.getElementById('bulkThreshold');
+ var c={rate:r?Math.max(0,Number(r.value)||0):0.35,threshold:th?Math.max(0,Number(th.value)||0):50};
+ try{localStorage.setItem(BULK_CFG_KEY,JSON.stringify(c));}catch(e){}
+ renderBulk();
+}
+function bulkLocalLoad(){
+ try{var a=JSON.parse(localStorage.getItem(BULK_LOCAL_KEY)||'null');
+  if(a&&typeof a==='object')return{log:Array.isArray(a.log)?a.log:[],recharges:Array.isArray(a.recharges)?a.recharges:[],notifs:Array.isArray(a.notifs)?a.notifs:[]};
+ }catch(e){}
+ return{log:[],recharges:[],notifs:[]};
+}
+function bulkLocalSave(a){try{localStorage.setItem(BULK_LOCAL_KEY,JSON.stringify(a));}catch(e){}}
+function bulkLogFromRow(r){
+ return{id:r.id,channel:r.channel||'gateway',message:r.message||'',
+  recipients:Array.isArray(r.recipients)?r.recipients:[],count:Number(r.recipient_count)||0,
+  parts:Number(r.parts)||0,cost:Number(r.cost)||0,status:r.status||'queued',createdAt:r.created_at||''};
+}
+function bulkLogToRow(e){
+ return{id:e.id,channel:e.channel,message:e.message,recipients:e.recipients,
+  recipient_count:e.count,parts:e.parts,cost:e.cost,status:e.status};
+}
+function bulkRechargeFromRow(r){
+ return{id:r.id,amount:Number(r.amount)||0,rate:Number(r.rate)||0,note:r.note||'',createdAt:r.created_at||''};
+}
+function smsParts(text){
+ var t=String(text||'');
+ if(!t.trim())return 0;
+ var unicode=/[^\x00-\x7F]/.test(t);
+ var per=unicode?70:160;
+ return Math.max(1,Math.ceil(t.length/per));
+}
+function bulkBalance(){
+ var purchased=(DB.smsRecharges||[]).reduce(function(a,r){return a+(Number(r.amount)||0);},0);
+ var used=(DB.smsLog||[]).filter(function(e){return e.channel==='gateway';})
+  .reduce(function(a,e){return a+(Number(e.parts)||0);},0);
+ return{purchased:purchased,used:used,remaining:purchased-used};
+}
+function bulkStudents(){
+ var cls=document.getElementById('bulkClass')?document.getElementById('bulkClass').value:'';
+ return sortedStudents(DB.students.filter(function(st){return !cls||st.cls===cls;}));
+}
+function bulkIsSelected(st){
+ if(BULK_SEL[st.id]==null)return !!msgNormNumber(st.mobile);
+ return !!BULK_SEL[st.id];
+}
+function bulkRecipients(){
+ var seen={},out=[],skipped=0,dups=0,selected=0;
+ bulkStudents().forEach(function(st){
+  if(!bulkIsSelected(st))return;
+  selected++;
+  var n=msgNormNumber(st.mobile);
+  if(!n){skipped++;return;}
+  if(seen[n]){dups++;return;}
+  seen[n]=1;out.push({st:st,number:n});
+ });
+ return{list:out,selected:selected,skipped:skipped,dups:dups};
+}
+function bulkText(){var el=document.getElementById('bulkText');return el?el.value:'';}
+function bulkEstimateData(){
+ var r=bulkRecipients(),text=bulkText(),cfg=bulkCfg();
+ var parts=0;
+ r.list.forEach(function(x){parts+=smsParts(msgFill(text,x.st));});
+ var genericParts=smsParts(msgGenericText(text))*r.list.length;
+ return{recipients:r.list.length,selected:r.selected,skipped:r.skipped,dups:r.dups,
+  parts:parts,phoneParts:genericParts,cost:parts*cfg.rate,rate:cfg.rate,
+  chars:text.length,perPart:(/[^\x00-\x7F]/.test(text)?70:160)};
+}
+async function bulkPersistLog(entry){
+ if(!DB.smsLog)DB.smsLog=[];
+ if(!DB.smsLog.some(function(x){return String(x.id)===String(entry.id);}))DB.smsLog.unshift(entry);
+ if(DB.smsMissing){
+  var a=bulkLocalLoad();
+  if(!a.log.some(function(x){return String(x.id)===String(entry.id);}))a.log.unshift(entry);
+  bulkLocalSave(a);return;
+ }
+ try{
+  await sbApi('sms_log',{method:'POST',body:bulkLogToRow(entry),prefer:'return=minimal'});
+ }catch(e){
+  DB.smsMissing=true;
+  var b=bulkLocalLoad();
+  if(!b.log.some(function(x){return String(x.id)===String(entry.id);}))b.log.unshift(entry);
+  bulkLocalSave(b);
+ }
+}
+async function bulkUpdateLog(entry){
+ if(DB.smsMissing){
+  var a=bulkLocalLoad();
+  a.log=a.log.map(function(x){return String(x.id)===String(entry.id)?entry:x;});
+  bulkLocalSave(a);return;
+ }
+ try{
+  await sbApi('sms_log?id=eq.'+encodeURIComponent(entry.id),
+   {method:'PATCH',body:{recipients:entry.recipients,parts:entry.parts,cost:entry.cost,status:entry.status},prefer:'return=minimal'});
+ }catch(e){/* keep on screen; next sync may retry via local copy */
+  var b=bulkLocalLoad();
+  if(!b.log.some(function(x){return String(x.id)===String(entry.id);}))b.log.unshift(entry);
+  else b.log=b.log.map(function(x){return String(x.id)===String(entry.id)?entry:x;});
+  bulkLocalSave(b);
+ }
+}
+function bulkMakeEntry(channel,message,list,status,doneFlags){
+ var cfg=bulkCfg(),parts=0;
+ var recips=list.map(function(x,i){
+  var done=doneFlags?!!doneFlags[i]:(status==='sent');
+  if(channel==='gateway'&&done)parts+=smsParts(msgFill(message,x.st));
+  return{name:x.st.name||'',number:x.number,done:done};
+ });
+ return{id:bulkUuid(),channel:channel,message:message,recipients:recips,count:list.length,
+  parts:parts,cost:parts*cfg.rate,status:status,createdAt:new Date().toISOString()};
+}
+function bulkLogAddSimple(channel,message,list,status,doneFlags){
+ var entry=bulkMakeEntry(channel,message,list,status,doneFlags);
+ bulkPersistLog(entry).then(function(){renderBulk();});
+ return entry;
+}
+async function bulkMaybeSyncLocal(){
+ if(DB.smsMissing||BULK_SYNCING)return;
+ var pend=bulkLocalLoad();
+ if(!pend.log.length&&!pend.recharges.length&&!pend.notifs.length)return;
+ BULK_SYNCING=true;
+ try{
+  if(pend.log.length)await sbApi('sms_log?on_conflict=id',{method:'POST',body:pend.log.map(bulkLogToRow),prefer:'resolution=merge-duplicates,return=minimal'});
+  if(pend.recharges.length)await sbApi('sms_balance?on_conflict=id',{method:'POST',
+   body:pend.recharges.map(function(r){return{id:r.id,kind:'recharge',amount:r.amount,rate:r.rate,note:r.note};}),
+   prefer:'resolution=merge-duplicates,return=minimal'});
+  if(pend.notifs.length)await sbApi('notifications?on_conflict=nkey',{method:'POST',body:pend.notifs,prefer:'resolution=merge-duplicates,return=minimal'});
+  bulkLocalSave({log:[],recharges:[],notifs:[]});
+  await refreshData();
+ }catch(e){/* keep local, try again later */}
+ BULK_SYNCING=false;
+}
+async function bulkAddRecharge(){
+ var bn=bulkBn();
+ var amtEl=document.getElementById('bulkRechargeAmt');
+ var amt=Math.floor(Number(amtEl?amtEl.value:0)||0);
+ if(amt<=0){alert(bn?'কত SMS কিনলে সেই সংখ্যাটা লেখো।':'Enter how many SMS you bought.');return;}
+ var note=(document.getElementById('bulkRechargeNote')||{}).value||'';
+ var rec={id:bulkUuid(),amount:amt,rate:bulkCfg().rate,note:String(note).trim(),createdAt:new Date().toISOString()};
+ if(!DB.smsRecharges)DB.smsRecharges=[];
+ DB.smsRecharges.push(rec);
+ if(DB.smsMissing){
+  var a=bulkLocalLoad();a.recharges.push(rec);bulkLocalSave(a);
+ }else{
+  try{
+   await sbApi('sms_balance',{method:'POST',body:{id:rec.id,kind:'recharge',amount:rec.amount,rate:rec.rate,note:rec.note},prefer:'return=minimal'});
+  }catch(e){
+   DB.smsMissing=true;var b=bulkLocalLoad();b.recharges.push(rec);bulkLocalSave(b);
+  }
+ }
+ if(amtEl)amtEl.value='';
+ var ne=document.getElementById('bulkRechargeNote');if(ne)ne.value='';
+ bulkSetText('bulkStatus',bn?'রিচার্জ যোগ হয়েছে: '+num(amt)+' SMS।':'Recharge added: '+amt+' SMS.');
+ renderBulk();
+}
+/* ---- notifications ---- */
+function bulkReadMap(){
+ var m={};
+ try{m=JSON.parse(localStorage.getItem(BULK_READ_KEY)||'{}')||{};}catch(e){}
+ (DB.notifications||[]).forEach(function(n){if(n.isRead&&n.nkey)m[n.nkey]=1;});
+ return m;
+}
+function bulkNotifications(){
+ var bn=bulkBn(),out=[],read=bulkReadMap();
+ function add(nkey,icon,title,body,page){
+  out.push({nkey:nkey,icon:icon,title:title,body:body,page:page||'',isRead:!!read[nkey]});
+ }
+ try{
+  var m=thisMonth(),dueStudents=[],dueTotal=0;
+  DB.students.forEach(function(st){
+   var due=Math.max(0,dueOf(st,m)-paidOf(m,st.id));
+   if(due>0){dueStudents.push(st);dueTotal+=due;}
+  });
+  if(dueStudents.length)add('fee-'+m,'৳',
+   bn?'বেতন বকেয়া':'Fee due',
+   bn?num(dueStudents.length)+' জনের বেতন বাকি, মোট '+taka(dueTotal)+'।'
+     :dueStudents.length+' students have fee due, total '+taka(dueTotal)+'.','fees');
+ }catch(e){}
+ try{
+  var att=DB.attendance[today()]||{};
+  var absent=DB.students.filter(function(st){return att[st.id]==='A';});
+  if(absent.length)add('absent-'+today(),'✓',
+   bn?'আজ অনুপস্থিত':'Absent today',
+   bn?num(absent.length)+' জন আজ অনুপস্থিত: '+absent.slice(0,5).map(function(s){return s.name;}).join(', ')+(absent.length>5?'…':'')
+     :absent.length+' absent today: '+absent.slice(0,5).map(function(s){return s.name;}).join(', ')+(absent.length>5?'…':''),'att');
+ }catch(e){}
+ try{
+  var td=today(),limit=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+  (DB.events||[]).filter(function(e){return e.date&&e.date>=td&&e.date<=limit;})
+   .sort(function(a,b){return String(a.date).localeCompare(String(b.date));})
+   .slice(0,3).forEach(function(e){
+    add('event-'+(e.id||e.date+'-'+e.title),'📅',
+     bn?'আসন্ন অনুষ্ঠান':'Upcoming event',
+     (e.title||'')+' • '+num(e.date)+(e.place?' • '+e.place:''),'dash');
+   });
+ }catch(e){}
+ try{
+  (DB.notices||[]).slice(0,3).forEach(function(n){
+   add('notice-'+(n.id||n.date+'-'+n.title),'📌',
+    bn?'নতুন নোটিশ':'New notice',
+    (n.title||'')+(n.body?' — '+String(n.body).slice(0,90):''),'dash');
+  });
+ }catch(e){}
+ try{
+  if(typeof _updateAvailableVersion!=='undefined'&&_updateAvailableVersion)
+   add('update-'+_updateAvailableVersion,'⬆',
+    bn?'নতুন আপডেট আছে':'Update available',
+    bn?'সংস্করণ '+num(_updateAvailableVersion)+' এসেছে। আপডেট বাটনে চাপ দাও।'
+      :'Version '+_updateAvailableVersion+' is available. Tap the update button.','update');
+ }catch(e){}
+ try{
+  var bal=bulkBalance(),cfg=bulkCfg();
+  if(bal.purchased>0&&bal.remaining<=cfg.threshold)
+   add('lowbal-'+today(),'⚠',
+    bn?'SMS ব্যালেন্স কম':'Low SMS balance',
+    bn?'মাত্র '+num(bal.remaining)+'টা SMS বাকি আছে। রিচার্জ করো।'
+      :'Only '+bal.remaining+' SMS left. Please recharge.','bulk');
+ }catch(e){}
+ return out;
+}
+function bulkUnreadCount(){return bulkNotifications().filter(function(n){return !n.isRead;}).length;}
+async function bulkPersistNotifRead(n){
+ var row={nkey:n.nkey,title:n.title,body:n.body,kind:n.page||'',is_read:true};
+ if(DB.smsMissing){
+  var a=bulkLocalLoad();
+  if(!a.notifs.some(function(x){return x.nkey===n.nkey;}))a.notifs.push(row);
+  bulkLocalSave(a);return;
+ }
+ try{
+  await sbApi('notifications?on_conflict=nkey',{method:'POST',body:row,prefer:'resolution=merge-duplicates,return=minimal'});
+ }catch(e){
+  var b=bulkLocalLoad();
+  if(!b.notifs.some(function(x){return x.nkey===n.nkey;}))b.notifs.push(row);
+  bulkLocalSave(b);
+ }
+}
+function bulkMarkRead(nkey,page){
+ var read={};
+ try{read=JSON.parse(localStorage.getItem(BULK_READ_KEY)||'{}')||{};}catch(e){}
+ read[nkey]=1;
+ try{localStorage.setItem(BULK_READ_KEY,JSON.stringify(read));}catch(e){}
+ var n=bulkNotifications().find(function(x){return x.nkey===nkey;});
+ if(n)bulkPersistNotifRead(n);
+ renderBulk();
+ if(page==='update'){try{headerUpdateClick();}catch(e){}}
+ else if(page)showPage(page);
+}
+function bulkMarkAllRead(){
+ var read={};
+ try{read=JSON.parse(localStorage.getItem(BULK_READ_KEY)||'{}')||{};}catch(e){}
+ bulkNotifications().forEach(function(n){
+  if(!n.isRead){read[n.nkey]=1;bulkPersistNotifRead(n);}
+ });
+ try{localStorage.setItem(BULK_READ_KEY,JSON.stringify(read));}catch(e){}
+ renderBulk();
+}
+function openNotifCenter(){
+ showPage('bulk');
+ setTimeout(function(){
+  var el=document.getElementById('notifCard');
+  if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+ },80);
+}
+/* ---- bulk sending ---- */
+function bulkTemplate(kind){
+ msgTemplate(kind);
+ var mt=document.getElementById('msgText'),bt=document.getElementById('bulkText');
+ if(mt&&bt)bt.value=mt.value;
+ renderBulkEstimate();
+ if(bt)bt.focus();
+}
+function bulkToggle(cb){BULK_SEL[cb.getAttribute('data-bulk-st')]=cb.checked;renderBulkRecipients();}
+function bulkSelectAll(on){
+ bulkStudents().forEach(function(st){BULK_SEL[st.id]=on&&!!msgNormNumber(st.mobile);});
+ renderBulkRecipients();
+}
+function bulkNeedCheck(){
+ var bn=bulkBn(),r=bulkRecipients();
+ if(!r.list.length){alert(bn?'আগে অভিভাবক বাছো (মোবাইল নম্বর থাকতে হবে)।':'Select guardians with mobile numbers first.');return null;}
+ if(!bulkText().trim()){alert(bn?'আগে বার্তা লেখো।':'Write the message first.');return null;}
+ return r;
+}
+async function bulkSendGateway(){
+ var bn=bulkBn();
+ var r=bulkNeedCheck();if(!r)return;
+ msgGwLoad();
+ var g=msgGwConfig();
+ if(!g.url){alert(bn?'আগে "বার্তা পাঠাও" সেকশনে SMS গেটওয়ের API URL বসাও।':'Set the SMS gateway API URL in the Send Message section first.');showPage('messages');return;}
+ var est=bulkEstimateData(),bal=bulkBalance();
+ var msg=bn?num(r.list.length)+' জনকে SMS পাঠাবে?\nমোট '+num(est.parts)+'টা SMS, খরচ প্রায় '+taka(Math.round(est.cost*100)/100)+'।\nব্যালেন্স বাকি: '+num(bal.remaining)+'টা।'
+   :'Send SMS to '+r.list.length+' guardians?\nTotal '+est.parts+' SMS, about '+taka(Math.round(est.cost*100)/100)+'.\nBalance left: '+bal.remaining+'.';
+ if(bal.purchased>0&&bal.remaining<est.parts)
+  msg+='\n'+(bn?'সতর্কতা: ব্যালেন্স কম আছে!':'Warning: balance is low!');
+ if(!confirm(msg))return;
+ var okCount=0,failCount=0,doneFlags=[];
+ for(var i=0;i<r.list.length;i++){
+  bulkSetText('bulkStatus',(bn?'পাঠানো হচ্ছে ':'Sending ')+num(i+1)+' / '+num(r.list.length));
+  try{
+   var ok=await msgGwSendOne(g,r.list[i].number,msgFill(bulkText(),r.list[i].st));
+   doneFlags.push(!!ok);if(ok)okCount++;else failCount++;
+  }catch(e){doneFlags.push(false);failCount++;}
+ }
+ var entry=bulkMakeEntry('gateway',bulkText(),r.list,
+  okCount===r.list.length?'sent':(okCount?'queued':'failed'),doneFlags);
+ await bulkPersistLog(entry);
+ bulkSetText('bulkStatus',bn?'হয়ে গেছে। সফল: '+num(okCount)+' জন, ব্যর্থ: '+num(failCount)+' জন। ডেলিভারি লগে দেখো।'
+  :'Done. Sent: '+okCount+', failed: '+failCount+'. See the delivery log.');
+ renderBulk();
+}
+function bulkSendPhone(){
+ var bn=bulkBn();
+ var r=bulkNeedCheck();if(!r)return;
+ var generic=msgGenericText(bulkText());
+ var est=bulkEstimateData();
+ if(!confirm(bn?num(r.list.length)+'টি নম্বরে ফোনের SMS অ্যাপ খুলবে। মোট প্রায় '+num(est.phoneParts)+'টা SMS লাগবে। সবার জন্য একই লেখা যাবে। ঠিক আছে?'
+   :'Open the phone SMS app for '+r.list.length+' numbers (about '+est.phoneParts+' SMS). Same text for everyone. OK?'))return;
+ var entry=bulkMakeEntry('phone',generic,r.list,'queued',r.list.map(function(){return false;}));
+ entry.parts=est.phoneParts;entry.cost=est.phoneParts*bulkCfg().rate;
+ bulkPersistLog(entry).then(function(){renderBulk();});
+ window.location.href=smsAppLink(r.list.map(function(x){return x.number;}),generic);
+}
+function bulkMakeWaQueue(){
+ var bn=bulkBn();
+ var r=bulkNeedCheck();if(!r)return;
+ var entry=bulkMakeEntry('whatsapp',bulkText(),r.list,'queued',r.list.map(function(){return false;}));
+ BULK_WA_LOG_ID=entry.id;
+ bulkPersistLog(entry).then(function(){renderBulk();});
+ bulkSetText('bulkStatus',bn?'WhatsApp কিউ তৈরি। একটা একটা করে পাঠাও, পাঠানো হলে টিক দাও।'
+  :'WhatsApp queue ready. Send one by one and tick when sent.');
+ renderBulk();
+}
+function bulkLogTick(logId,idx,checked){
+ var entry=(DB.smsLog||[]).find(function(x){return String(x.id)===String(logId);});
+ if(!entry||!entry.recipients[idx])return;
+ entry.recipients[idx].done=!!checked;
+ var doneCount=entry.recipients.filter(function(x){return x.done;}).length;
+ if(doneCount===entry.recipients.length)entry.status='sent';
+ else if(entry.channel==='gateway'&&doneCount===0&&entry.status==='failed')entry.status='failed';
+ else entry.status='queued';
+ bulkUpdateLog(entry);
+ renderBulk();
+}
+/* ---- rendering ---- */
+function bulkChannelLabel(ch){
+ var bn=bulkBn();
+ if(ch==='gateway')return bn?'SMS গেটওয়ে':'SMS gateway';
+ if(ch==='phone')return bn?'ফোনের SMS':'Phone SMS';
+ if(ch==='whatsapp')return 'WhatsApp';
+ return ch;
+}
+function bulkStatusLabel(st){
+ var bn=bulkBn();
+ if(st==='sent')return bn?'পাঠানো হয়েছে':'Sent';
+ if(st==='failed')return bn?'ব্যর্থ':'Failed';
+ return bn?'অপেক্ষায়':'Queued';
+}
+function renderBulkRecipients(){
+ var list=document.getElementById('bulkList');if(!list)return;
+ var bn=bulkBn(),sts=bulkStudents();
+ if(!sts.length){list.innerHTML='<p class="empty">'+esc(bn?'এই শ্রেণিতে শিক্ষার্থী নেই।':'No students in this class.')+'</p>';}
+ else list.innerHTML=sts.map(function(st){
+  var n=msgNormNumber(st.mobile);
+  var who=esc(st.name||'')+' • '+esc(t('classX',{x:(LANG==='bn'?bnNum(st.cls||''):st.cls||'')}))+(st.roll?' • '+esc(t('roll'))+' '+esc(num(st.roll)):'');
+  var sub=st.guardian?esc(st.guardian)+' • ':'';
+  sub+=n?esc(num('0'+n.slice(3))):'<span class="msgBad">'+esc(t('msgNoNumber'))+(st.mobile?' ('+esc(st.mobile)+')':'')+'</span>';
+  return '<label class="msgRow"><input type="checkbox" data-bulk-st="'+esc(st.id)+'" '+(bulkIsSelected(st)?'checked':'')+' onchange="bulkToggle(this)"><span class="msgWho"><b>'+who+'</b><span>'+sub+'</span></span></label>';
+ }).join('');
+ renderBulkEstimate();
+}
+function renderBulkEstimate(){
+ var el=document.getElementById('bulkEstimate');if(!el)return;
+ var bn=bulkBn(),est=bulkEstimateData(),bal=bulkBalance();
+ var cnt=document.getElementById('bulkCount');
+ if(cnt){
+  var txt=bn?'বাছাই করা: '+num(est.selected)+' জন • পাঠানো যাবে: '+num(est.recipients)+'টি নম্বরে'
+             :'Selected: '+est.selected+' • Sendable numbers: '+est.recipients;
+  if(est.skipped)txt+=bn?' • বাদ: '+num(est.skipped)+' জন (নম্বর নেই/ভুল)':' • Skipped: '+est.skipped+' (no/bad number)';
+  if(est.dups)txt+=bn?' • একই নম্বর '+num(est.dups)+'টি বাদ':' • '+est.dups+' duplicate numbers removed';
+  cnt.textContent=txt;
+ }
+ el.innerHTML=bn
+  ?'বার্তা: '+num(est.chars)+' অক্ষর (প্রতি SMS '+num(est.perPart)+' অক্ষর)<br>মোট SMS: <b>'+num(est.parts)+'টা</b> • আনুমানিক খরচ: <b>'+taka(Math.round(est.cost*100)/100)+'</b> (প্রতি SMS '+num(est.rate)+' টাকা)<br>ব্যালেন্স বাকি: '+num(bal.remaining)+'টা SMS'
+  :'Message: '+est.chars+' characters ('+est.perPart+' per SMS)<br>Total SMS: <b>'+est.parts+'</b> • Estimated cost: <b>'+taka(Math.round(est.cost*100)/100)+'</b> ('+est.rate+' taka/SMS)<br>Balance left: '+bal.remaining+' SMS';
+}
+function renderBulkQueue(){
+ var q=document.getElementById('bulkQueue');if(!q)return;
+ var bn=bulkBn();
+ var entry=(DB.smsLog||[]).find(function(x){return String(x.id)===String(BULK_WA_LOG_ID);});
+ if(!entry){q.innerHTML='';bulkSetText('bulkWaProgress','');return;}
+ var done=entry.recipients.filter(function(x){return x.done;}).length;
+ bulkSetText('bulkWaProgress',bn?'WhatsApp পাঠানো: '+num(done)+' / '+num(entry.recipients.length)
+  :'WhatsApp sent: '+done+' / '+entry.recipients.length);
+ q.innerHTML=entry.recipients.map(function(x,i){
+  var st=DB.students.find(function(s){return msgNormNumber(s.mobile)===x.number;})||{name:x.name,cls:'',roll:''};
+  return '<div class="msgQueueRow'+(x.done?' done':'')+'"><span class="msgWho"><b>'+esc(x.name||'')+'</b><span>'+esc(num('0'+String(x.number).slice(3)))+'</span></span>'
+   +'<a class="waBtn" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(x.number,msgFill(entry.message,st)))+'"><span class="waIcon">✆</span><span>'+esc(t('msgWaSend'))+'</span></a>'
+   +'<label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" '+(x.done?'checked':'')
+   +' onchange="bulkLogTick(\''+esc(entry.id)+'\','+i+',this.checked)">'+esc(t('msgSentMark'))+'</label></div>';
+ }).join('');
+}
+function renderBulkLog(){
+ var el=document.getElementById('bulkLogList');if(!el)return;
+ var bn=bulkBn(),logs=(DB.smsLog||[]).slice(0,50);
+ if(!logs.length){el.innerHTML='<p class="empty">'+esc(bn?'এখনো কোনো বার্তা পাঠানো হয়নি।':'No messages sent yet.')+'</p>';return;}
+ el.innerHTML=logs.map(function(e){
+  var done=(e.recipients||[]).filter(function(x){return x.done;}).length;
+  var dateTxt=e.createdAt?String(e.createdAt).slice(0,16).replace('T',' '):'';
+  var recips=(e.recipients||[]).map(function(x,i){
+   return '<label><input type="checkbox" '+(x.done?'checked':'')
+    +' onchange="bulkLogTick(\''+esc(e.id)+'\','+i+',this.checked)">'+esc(x.name||num('0'+String(x.number).slice(3)))+'</label>';
+  }).join('');
+  return '<div class="logItem '+esc(e.status)+'"><div class="logHead"><b>'+esc(bulkChannelLabel(e.channel))+' • '+esc(num(dateTxt))+'</b>'
+   +'<span class="logPill '+esc(e.status)+'">'+esc(bulkStatusLabel(e.status))+'</span></div>'
+   +'<div class="muted" style="margin-top:4px">'
+   +(bn?num(e.count)+' জন • '+num(done)+' জন পেয়েছে • '+num(e.parts)+'টা SMS • খরচ '+taka(Math.round((e.cost||0)*100)/100)
+       :e.count+' people • '+done+' delivered • '+e.parts+' SMS • cost '+taka(Math.round((e.cost||0)*100)/100))
+   +'</div><div class="logMsg">'+esc(String(e.message||'').slice(0,220))+'</div>'
+   +(recips?'<div class="logRecips">'+recips+'</div>':'')+'</div>';
+ }).join('');
+}
+function renderNotifCenter(){
+ var el=document.getElementById('notifList');
+ var notifs=bulkNotifications();
+ var badge=document.getElementById('notifBellBadge');
+ var unread=notifs.filter(function(n){return !n.isRead;}).length;
+ if(badge){badge.style.display=unread?'flex':'none';badge.textContent=num(unread);}
+ if(!el)return;
+ var bn=bulkBn();
+ if(!notifs.length){el.innerHTML='<p class="empty">'+esc(bn?'কোনো নোটিফিকেশন নেই। সব ঠিক আছে।':'No notifications. All good.')+'</p>';return;}
+ el.innerHTML=notifs.map(function(n){
+  return '<div class="notifItem'+(n.isRead?'':' unread')+'"><span class="notifIcon">'+esc(n.icon)+'</span>'
+   +'<span style="flex:1;min-width:0"><b>'+esc(n.title)+'</b><span class="muted" style="display:block">'+esc(n.body)+'</span></span>'
+   +'<button type="button" class="sec small" onclick="bulkMarkRead(\''+esc(n.nkey)+'\',\''+esc(n.page)+'\')">'
+   +esc(n.page?(bn?'দেখো':'View'):(bn?'পড়েছি':'Read'))+'</button></div>';
+ }).join('');
+}
+function renderBulk(){
+ if(!document.getElementById('pg-bulk'))return;
+ var bn=bulkBn(),cfg=bulkCfg(),bal=bulkBalance();
+ bulkSetText('bulkNavLabel',bn?'বাল্ক SMS ও নোটিফিকেশন':'Bulk SMS & Notifications');
+ bulkSetText('bulkNavLabelM',bn?'বাল্ক SMS':'Bulk SMS');
+ bulkSetText('bulkNewBadge',bn?'নতুন':'New');
+ bulkSetText('bulkTitle',bn?'বাল্ক SMS ও নোটিফিকেশন':'Bulk SMS & Notifications');
+ bulkSetText('bulkNote',bn?'একসাথে অনেক অভিভাবককে SMS/WhatsApp পাঠাও, SMS ব্যালেন্স আর ডেলিভারি লগ দেখো।'
+  :'Send SMS/WhatsApp to many guardians at once, track SMS balance and the delivery log.');
+ var warn=document.getElementById('bulkSqlWarn');
+ if(warn){
+  if(DB.smsMissing){warn.style.display='';
+   warn.textContent=bn?'লগ আর ব্যালেন্স এখন এই ডিভাইসেই সেভ হচ্ছে। সব ডিভাইসে একই হিসাব পেতে Supabase SQL Editor-এ supabase-update-v2172.sql একবার চালাও — তারপর হিসাব নিজে নিজে অনলাইনে উঠে যাবে।'
+    :'Log and balance are saved on this device for now. Run supabase-update-v2172.sql once in the Supabase SQL Editor to sync to all devices; records will upload automatically.';}
+  else warn.style.display='none';
+ }
+ bulkSetText('bulkBalTitle',bn?'SMS ব্যালেন্স':'SMS Balance');
+ bulkSetText('bulkPurchased',num(bal.purchased));
+ bulkSetText('bulkUsed',num(bal.used));
+ bulkSetText('bulkRemaining',num(bal.remaining));
+ bulkSetText('bulkPurchasedLabel',bn?'কেনা SMS':'Purchased SMS');
+ bulkSetText('bulkUsedLabel',bn?'ব্যবহার হয়েছে':'Used');
+ bulkSetText('bulkRemainingLabel',bn?'বাকি আছে':'Remaining');
+ var low=document.getElementById('bulkLowWarn');
+ if(low){
+  if(bal.purchased>0&&bal.remaining<=cfg.threshold){low.style.display='';
+   low.textContent=bn?'⚠ SMS ব্যালেন্স কম! মাত্র '+num(bal.remaining)+'টা বাকি আছে। রিচার্জ করো।'
+    :'⚠ Low SMS balance! Only '+bal.remaining+' left. Please recharge.';}
+  else low.style.display='none';
+ }
+ bulkSetText('bulkRateLabel',bn?'প্রতি SMS-এর দাম (টাকা)':'Price per SMS (taka)');
+ bulkSetText('bulkThresholdLabel',bn?'ব্যালেন্স কম হলে সতর্কতা (SMS)':'Low balance warning at (SMS)');
+ bulkSetText('bulkRechargeLabel',bn?'রিচার্জ যোগ করো (কত SMS কিনলে)':'Add recharge (SMS bought)');
+ bulkSetText('bulkRechargeNoteLabel',bn?'নোট (কোম্পানির নাম ইত্যাদি)':'Note (company name etc.)');
+ bulkSetText('bulkRechargeBtn',bn?'রিচার্জ যোগ করো':'Add recharge');
+ var rateEl=document.getElementById('bulkRate'),thEl=document.getElementById('bulkThreshold');
+ if(rateEl&&document.activeElement!==rateEl)rateEl.value=cfg.rate;
+ if(thEl&&document.activeElement!==thEl)thEl.value=cfg.threshold;
+ var hist=(DB.smsRecharges||[]).slice(-5).reverse();
+ bulkSetText('bulkRechargeHistory',hist.length
+  ?(bn?'শেষ রিচার্জ: ':'Last recharges: ')+hist.map(function(r){
+     return num(r.amount)+' SMS'+(r.note?' ('+r.note+')':'')+(r.createdAt?' • '+num(String(r.createdAt).slice(0,10)):'');
+    }).join(' | ')
+  :(bn?'এখনো রিচার্জ যোগ করা হয়নি। SMS কিনলে এখানে যোগ করো।':'No recharge added yet. Add it here when you buy SMS.'));
+ bulkSetText('bulkSendTitle',bn?'বাল্ক বার্তা পাঠাও':'Send bulk message');
+ bulkSetText('bulkClassLabel',bn?'শ্রেণি বাছো':'Choose class');
+ bulkSetText('bulkSelectAllBtn',bn?'সবাইকে বাছো':'Select all');
+ bulkSetText('bulkSelectNoneBtn',bn?'কারো না':'Select none');
+ bulkSetText('bulkTplLabel',bn?'টেমপ্লেট বাছো, তারপর চাইলে বদলে নাও:':'Pick a template, then edit if you like:');
+ document.querySelectorAll('[data-bulk-tpl]').forEach(function(b){
+  var k=b.getAttribute('data-bulk-tpl');
+  b.textContent=t('msgTpl'+k.charAt(0).toUpperCase()+k.slice(1));
+ });
+ bulkSetText('bulkVarHint',bn?'{নাম} {শ্রেণি} {রোল} {বকেয়া} লিখলে প্রত্যেকের জন্য নিজে নিজে বসে যাবে। বাংলা SMS: প্রতি ৭০ অক্ষরে ১টা SMS।'
+  :'{name} {class} {roll} {due} fill in per student. Bangla SMS: 1 SMS per 70 characters.');
+ bulkSetText('bulkGwBtn',bn?'গেটওয়ে দিয়ে সবাইকে SMS পাঠাও':'Send SMS to all via gateway');
+ bulkSetText('bulkPhoneBtn',bn?'ফোনের SMS অ্যাপে পাঠাও':'Send via phone SMS app');
+ bulkSetText('bulkWaBtn',bn?'WhatsApp কিউ বানাও (ফ্রি)':'Make WhatsApp queue (free)');
+ bulkSetText('bulkGwHint',bn?'গেটওয়ের API URL/key বসাতে "বার্তা পাঠাও" সেকশনে যাও।'
+  :'Set the gateway API URL/key in the Send Message section.');
+ bulkSetText('notifTitle',bn?'🔔 নোটিফিকেশন':'🔔 Notifications');
+ bulkSetText('notifReadAllBtn',bn?'সব পড়া হয়েছে':'Mark all read');
+ bulkSetText('bulkLogTitle',bn?'ডেলিভারি লগ':'Delivery Log');
+ bulkSetText('bulkLogNote',bn?'কবে, কোন মাধ্যমে, কতজনকে বার্তা গেছে — সব হিসাব এখানে। WhatsApp/ফোন SMS-এ পাঠানো হলে টিক দাও।'
+  :'When, by which channel, and to how many people — all recorded here. Tick WhatsApp/phone SMS when sent.');
+ renderBulkRecipients();
+ renderBulkQueue();
+ renderBulkLog();
+ renderNotifCenter();
+ try{bulkMaybeSyncLocal();}catch(e){}
+}
+/* ===== v2.17.2 Bulk SMS END ===== */
 
 /* ===== v2.15.0 NITI BAKKO (50 moral quotes, AI images) ===== */
 var NITI_ADMIN=true;
