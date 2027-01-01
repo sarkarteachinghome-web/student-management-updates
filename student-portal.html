@@ -183,7 +183,7 @@ tr:nth-child(even) td{background:#f0fdf4}
 <label id="lMobile"></label>
 <input id="inMobile" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
 <label id="lClass"></label>
-<input id="inClass" autocomplete="off">
+<input id="inClass" list="standardClassList" autocomplete="off">
 <label id="lRoll"></label>
 <input id="inRoll" inputmode="numeric" autocomplete="off">
 <div class="btnrow"><button class="act" id="btnView" onclick="lookup()"></button></div>
@@ -875,5 +875,5 @@ function scheduleSchoolChatPopup(){
 }
 try{renderChatWidget();scheduleSchoolChatPopup();}catch(e){}
 </script>
-</body>
+<datalist id="standardClassList"><option value="প্লে"></option><option value="নার্সারি"></option><option value="কেজি"></option><option value="১"></option><option value="২"></option><option value="৩"></option><option value="৪"></option><option value="৫"></option><option value="৬"></option><option value="৭"></option><option value="৮"></option><option value="৯"></option><option value="১০"></option></datalist></body>
 </html>
