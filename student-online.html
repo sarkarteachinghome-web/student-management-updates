@@ -621,6 +621,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <button data-pg="docs" onclick="showPage('docs')"><span class="snIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="snIcon">✉</span><span data-i18n="navMessages">বার্তা পাঠাও</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="snIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
+<button data-pg="excel" onclick="showPage('excel')"><span class="snIcon">Xl</span><span id="excelNavLabel">Excel ডাউনলোড</span></button>
 <button data-pg="settings" onclick="showPage('settings')"><span class="snIcon">⚙</span><span data-i18n="navSettings">সেটিংস</span></button>
 <div class="snFoot">
 <a class="waBtn" id="sideWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return openWhatsapp(event)" style="width:100%;justify-content:center;margin-bottom:8px;display:none"><span class="waIcon">✆</span><span data-i18n="whatsappBtn">WhatsApp</span></a>
@@ -649,7 +650,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <span class="onlinePill" id="onlinePill"><i></i><span id="onlinePillText" data-i18n="onlineWord">অনলাইন</span></span>
 <button id="logoutBtn" style="display:none" onclick="doLogout()" title="Logout"><span class="adminAvatar" id="adminAvatar"><span id="adminAvatarIcon">👤</span><img id="adminAvatarImg" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"></span><span><span class="adminName" data-i18n="adminWord">Admin</span><br><span class="adminRole" data-i18n="adminRole">প্রশাসক</span></span></button>
 <div class="langSwitch headLang"><button type="button" data-lang="bn" onclick="setLang('bn')">বাংলা</button><button type="button" data-lang="en" onclick="setLang('en')">English</button></div>
-<button type="button" class="headUpdateBtn" id="headUpdateBtn" onclick="headerUpdateClick()" title="আপডেট"><span aria-hidden="true">⬆</span><span id="headUpdateLabel">আপডেট</span><span class="huVer" id="headUpdateVer">v2.16.3</span><span class="headUpdateBadge" id="headUpdateBadge"></span></button>
+<button type="button" class="headUpdateBtn" id="headUpdateBtn" onclick="headerUpdateClick()" title="আপডেট"><span aria-hidden="true">⬆</span><span id="headUpdateLabel">আপডেট</span><span class="huVer" id="headUpdateVer">v2.16.4</span><span class="headUpdateBadge" id="headUpdateBadge"></span></button>
 </div>
 </div>
 </div>
@@ -722,10 +723,12 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 </div>
 <div class="btnrow">
 <button data-i18n="addStudent" onclick="openStudentForm()">+ শিক্ষার্থী যোগ করো</button>
-<button class="sec" data-i18n="csvDownload" onclick="exportCSV()">CSV ডাউনলোড</button>
+<button class="sec" data-i18n="csvDownload" onclick="exportCSV()">CSV ডাউনলোড</button><button class="sec" onclick="downloadExcel('students')">Excel ডাউনলোড</button>
 <button class="sec" data-i18n="printList" onclick="printStudentList()">তালিকা প্রিন্ট</button>
 <button class="sec" data-i18n="navMigration" onclick="showPage('migration')">শ্রেণি মাইগ্রেশন</button>
 </div>
+<div id="idDesignSel" style="margin-top:10px"></div>
+<div id="idDesignPreview" style="margin-top:8px"></div>
 </div>
 <div class="card" id="studentFormCard" style="display:none">
 <h2 id="formTitle">নতুন শিক্ষার্থী</h2>
@@ -772,7 +775,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <input id="galSearch" data-i18n-ph="gallerySearchPh" placeholder="নাম খোঁজো" oninput="renderGallery()">
 <select id="galClass" onchange="renderGallery()"><option value="">সব শ্রেণি</option></select>
 </div>
-<p class="muted" id="galCount" style="margin-top:10px"></p>
+<p class="muted" id="galCount" style="margin-top:10px"></p><div class="btnrow"><button class="sec" onclick="downloadExcel('gallery')">Excel ডাউনলোড</button></div>
 </div>
 <div class="card"><div id="galGrid"></div></div>
 </section>
@@ -789,7 +792,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <button class="sec" data-i18n="allPresent" onclick="markAll('P')">সবাই উপস্থিত</button>
 <button class="sec" data-i18n="allAbsent" onclick="markAll('A')">সবাই অনুপস্থিত</button>
 </div>
-<p class="muted" id="attSummary" style="margin-top:10px"></p>
+<p class="muted" id="attSummary" style="margin-top:10px"></p><div class="btnrow"><button class="sec" onclick="downloadExcel('attendance')">Excel ডাউনলোড</button></div>
 </div>
 <div class="card"><div id="attList"></div></div>
 </section>
@@ -802,7 +805,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <div><label data-i18n="month">মাস</label><input type="month" id="feeMonth" onchange="renderFees()"></div>
 <div><label data-i18n="classPlain">শ্রেণি</label><select id="feeClass" onchange="renderFees()"><option value="">সব শ্রেণি</option></select></div>
 </div>
-<p class="muted" id="feeSummary" style="margin-top:10px"></p>
+<p class="muted" id="feeSummary" style="margin-top:10px"></p><div class="btnrow"><button class="sec" onclick="downloadExcel('fees')">Excel ডাউনলোড</button></div>
 </div>
 <div class="card"><div id="feeList"></div></div>
 </section>
@@ -828,7 +831,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <div><label data-i18n="exam">পরীক্ষা</label><select id="rExam" onchange="renderResult()"></select></div>
 <div><label data-i18n="classPlain">শ্রেণি</label><select id="rClass" onchange="renderResult()"><option value="">সব শ্রেণি</option></select></div>
 </div>
-<div id="resultList" style="margin-top:12px"></div>
+<div class="btnrow"><button class="sec" onclick="downloadExcel('results')">Excel ডাউনলোড</button></div><div id="resultList" style="margin-top:12px"></div>
 </div>
 </section>
 
@@ -839,8 +842,10 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <h2 data-i18n="teachersTitle">শিক্ষক ব্যবস্থাপনা</h2>
 <p class="muted" id="teacherCount"></p>
 <input id="teacherSearch" data-i18n-ph="teacherSearchPh" placeholder="নাম / পদবি / বিষয় / মোবাইল খোঁজো" oninput="renderTeachers()" style="margin-top:10px">
-<div class="btnrow"><button data-i18n="addTeacher" onclick="openTeacherForm()">+ শিক্ষক যোগ করো</button></div>
+<div class="btnrow"><button data-i18n="addTeacher" onclick="openTeacherForm()">+ শিক্ষক যোগ করো</button><button class="sec" onclick="downloadExcel('teachers')">Excel ডাউনলোড</button></div>
 <div id="designSel-teacherId" style="margin-top:10px"></div>
+<div id="teacherIdDesignSel" style="margin-top:10px"></div>
+<div id="teacherIdDesignPreview" style="margin-top:8px"></div>
 </div>
 <div class="card" id="teacherFormCard" style="display:none">
 <h2 id="teacherFormTitle">নতুন শিক্ষক</h2>
@@ -1154,6 +1159,15 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 </div>
 </section>
 
+<!-- EXCEL -->
+<section class="page" id="pg-excel">
+<div class="card">
+<h2 id="excelTitle">Excel ডাউনলোড</h2>
+<p class="muted" id="excelNote">যে তালিকা দরকার সেটা Excel (.xlsx) ফাইলে ডাউনলোড করো। প্রতিটা সেকশনে ফিল্টার বসালে সেই ফিল্টারের ডেটাই আসবে।</p>
+<div class="btnrow" id="excelBtns"></div>
+</div>
+</section>
+
 <!-- SETTINGS -->
 <section class="page" id="pg-settings">
 <div class="card" id="appUpdateCard">
@@ -1410,6 +1424,7 @@ function setLang(l){
  if(typeof tickHeadClock==='function')try{tickHeadClock();}catch(e){}
 }
 function applyLang(){
+ try{renderIdDesignSelectors();renderExcelPage();}catch(e){}
  document.documentElement.lang=(LANG==='bn'?'bn':'en');
  document.title=t('appTitle')+' Online';
  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
@@ -2637,6 +2652,7 @@ function removeStudentPhoto(){formPhoto='';renderFormPhoto();}
 
 /* STUDENTS */
 function renderStudents(){
+ try{renderIdDesignSelectors();}catch(e){}
  var q=(document.getElementById('searchBox').value||'').toLowerCase();
  var cf=document.getElementById('classFilter').value;
  var list=sortedStudents(DB.students.filter(function(st){
@@ -2827,6 +2843,98 @@ function openGallery(id){
 }
 function closeGallery(){document.getElementById('galModal').style.display='none';}
 
+
+/* ===== v2.16.4 ID card designs (existing green + 4 new) ===== */
+var ID_DESIGNS={
+ 0:{primary:'#14713c',dark:'#0e5a2f',accent:'#0e5a2f',soft:'#ffffff',grad:'#14713c,#14713c',serif:false},
+ 1:{primary:'#0788d8',dark:'#0568ad',accent:'#f58220',soft:'#ffffff',grad:'#0a9be8,#0673c4',serif:false},
+ 2:{primary:'#7a1020',dark:'#5c0b18',accent:'#c9a227',soft:'#fff8e8',grad:'#8e1f3c,#5c0b18',serif:true},
+ 3:{primary:'#a100c8',dark:'#6d00a8',accent:'#ff2e88',soft:'#ffffff',grad:'#c400d8,#7b00b8',serif:false},
+ 4:{primary:'#07808a',dark:'#05616a',accent:'#f58220',soft:'#fffaf0',grad:'#0a9aa3,#05616a',serif:false}
+};
+var ID_DESIGN_KEY='schoolIdDesignV1';
+var idDesigns={student:0,teacher:0};
+try{var _id=JSON.parse(localStorage.getItem(ID_DESIGN_KEY)||'{}');['student','teacher'].forEach(function(k){if(ID_DESIGNS[_id[k]])idDesigns[k]=_id[k];});}catch(e){}
+function idDesign(kind){return ID_DESIGNS[idDesigns[kind]]||ID_DESIGNS[0];}
+function idDesignName(n){
+ if(LANG==='bn')return n===0?'আগের সবুজ':'নতুন ডিজাইন '+num(n);
+ return n===0?'Original green':'New design '+n;
+}
+function idDesignSelectorHtml(kind){
+ var html='<label>'+(LANG==='bn'?'আইডি কার্ডের ডিজাইন':'ID card design')+'</label><div class="designRow">';
+ [0,1,2,3,4].forEach(function(n){
+  var d=ID_DESIGNS[n],on=idDesigns[kind]===n;
+  html+='<button type="button" class="designBtn'+(on?' on':'')+'" onclick="setIdDesign(\''+kind+'\','+n+')" style="border-color:'+d.primary+';'+(on?'background:'+d.primary+';color:#fff':'color:'+d.primary)+'">'+
+   '<span class="designChip" style="background:linear-gradient(135deg,'+d.primary+' 60%,'+d.accent+' 60%)"></span>'+esc(idDesignName(n))+'</button>';
+ });
+ return html+'</div>';
+}
+function setIdDesign(kind,n){
+ if(!ID_DESIGNS[n]&&n!==0)return;
+ idDesigns[kind]=n;
+ try{localStorage.setItem(ID_DESIGN_KEY,JSON.stringify(idDesigns));}catch(e){}
+ renderIdDesignSelectors();
+}
+function demoIdPerson(kind){
+ if(kind==='teacher')return{name:LANG==='bn'?'নমুনা শিক্ষক':'Demo Teacher',photo:'',title:t('teacherIdCard'),
+  rows:[[t('designation'),LANG==='bn'?'সহকারী শিক্ষক':'Assistant Teacher'],[t('subject'),LANG==='bn'?'বাংলা':'Bangla'],[t('mobile'),'01XXXXXXXXX'],[t('address'),LANG==='bn'?'স্বাধীনাবাড়ী, সরিষাবাড়ী, জামালপুর':'Shadhinabari, Sarishabari, Jamalpur']]};
+ return{name:LANG==='bn'?'নমুনা শিক্ষার্থী':'Demo Student',photo:'',title:t('idCard'),
+  rows:[[t('classPlain'),num(9)], [t('roll'),num('01')],[t('guardian'),LANG==='bn'?'অভিভাবকের নাম':'Guardian name'],[t('mobile'),'01XXXXXXXXX'],[t('address'),LANG==='bn'?'স্বাধীনাবাড়ী, সরিষাবাড়ী, জামালপুর':'Shadhinabari, Sarishabari, Jamalpur']]};
+}
+function renderIdDesignSelectors(){
+ var a=document.getElementById('idDesignSel');if(a)a.innerHTML=idDesignSelectorHtml('student');
+ var b=document.getElementById('teacherIdDesignSel');if(b)b.innerHTML=idDesignSelectorHtml('teacher');
+ var pa=document.getElementById('idDesignPreview');
+ if(pa)pa.innerHTML='<div style="transform:scale(.62);transform-origin:top left;height:360px;overflow:hidden">'+idCardHtml(demoIdPerson('student'),'student')+'</div>';
+ var pb=document.getElementById('teacherIdDesignPreview');
+ if(pb)pb.innerHTML='<div style="transform:scale(.62);transform-origin:top left;height:360px;overflow:hidden">'+idCardHtml(demoIdPerson('teacher'),'teacher')+'</div>';
+}
+function idCardHtml(person,kind){
+ var d=idDesign(kind),n=idDesigns[kind];
+ var nameSize=person.name.length>24?19:(person.name.length>17?22:26);
+ var photo=person.photo?'<img src="'+esc(person.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover">':
+  '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:'+d.primary+';background:'+d.soft+'">'+esc(initialOf(person.name))+'</div>';
+ var rows=person.rows.map(function(r){
+  var val=String(r[1]==null||r[1]===''?'—':r[1]);
+  var fs=val.length>34?11.5:(val.length>27?13:15);
+  return '<div style="display:flex;gap:6px;align-items:baseline;margin:5px 0;font-size:15px;line-height:1.3">'+
+   '<b style="color:'+d.primary+';width:82px;flex:none;text-align:left">'+esc(r[0])+'</b><span>:</span>'+
+   '<span style="flex:1;text-align:left;font-size:'+fs+'px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+esc(val)+'">'+esc(val)+'</span></div>';
+ }).join('');
+ var dots=(n===4)?'<div style="display:flex;justify-content:space-around;padding:7px 18px 0">'+
+   ['#f58220','#ffc107','#f58220','#ffc107','#f58220','#ffc107','#f58220'].map(function(c){return '<span style="width:17px;height:17px;border-radius:50%;background:'+c+';display:inline-block"></span>';}).join('')+'</div>':'';
+ return '<div class="idcardNew" style="width:340px;min-height:560px;margin:10px auto;background:'+d.soft+';border:3px solid '+d.primary+';border-radius:18px;overflow:hidden;display:flex;flex-direction:column;color:#1c2b21;position:relative;'+(d.serif?"font-family:Georgia,'Noto Serif Bengali',serif;":'')+'">'+
+  '<img src="'+esc(logoSrc())+'" alt="" style="position:absolute;left:50%;top:62%;width:230px;height:230px;object-fit:contain;transform:translate(-50%,-50%);opacity:.10;pointer-events:none">'+
+  '<div style="background:linear-gradient(135deg,'+d.grad+');color:#fff;text-align:center;padding:14px 16px 16px;position:relative">'+
+   '<div style="width:76px;height:76px;margin:0 auto;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="'+esc(logoSrc())+'" alt="" style="width:70px;height:70px;object-fit:contain"></div>'+
+   '<div style="font-size:12.5px;margin-top:8px;line-height:1.35">'+esc(schoolSlogan())+'</div>'+
+   '<div style="font-size:21px;font-weight:800;line-height:1.3;margin-top:2px">'+esc(schoolDisplayName('school'))+'</div>'+
+   '<div style="display:inline-block;background:'+d.accent+';color:#fff;border-radius:18px;padding:4px 22px;font-weight:700;margin-top:8px;font-size:15px">'+esc(person.title)+'</div>'+
+  '</div>'+dots+
+  '<div style="text-align:center;padding:16px 22px 0;position:relative">'+
+   '<div style="width:112px;height:112px;margin:0 auto;border:4px solid '+d.primary+';border-radius:'+(n===2?'16px':'50%')+';overflow:hidden;background:#fff">'+photo+'</div>'+
+   '<div style="font-size:'+nameSize+'px;font-weight:800;color:'+d.dark+';margin-top:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(person.name)+'</div>'+
+   '<div style="margin-top:10px">'+rows+'</div>'+
+  '</div>'+
+  '<div style="flex:1;min-height:44px"></div>'+
+  '<div style="text-align:center;padding:0 22px 18px;position:relative">'+
+   (signatureSrc()?signatureImgHtml(150):'<div style="height:46px"></div>')+
+   '<div style="border-top:2px solid '+d.primary+';width:190px;margin:0 auto;padding-top:5px;font-size:14px;color:'+d.dark+'">'+esc(t('headSign'))+'</div>'+
+  '</div></div>';
+}
+function studentIdPerson(st){
+ return{name:st.name,photo:st.photo||'',title:t('idCard'),rows:[
+  [t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
+  [t('roll'),num(st.roll||'-')],[t('guardian'),st.guardian||'-'],
+  [t('mobile'),num(st.mobile||'-')],[t('address'),st.address||'-']]};
+}
+function teacherIdPerson(tc){
+ return{name:tc.name,photo:tc.photo||'',title:t('teacherIdCard'),rows:[
+  [t('designation'),tc.designation||t('teacherWord')],[t('subject'),tc.subject||'-'],
+  [t('classTeacherOf'),tc.classTeacherOf||'-'],[t('mobile'),num(tc.mobile||'-')],
+  [t('address'),tc.address||'-']]};
+}
+
 /* PRINT */
 function doPrint(html){
  document.getElementById('printArea').innerHTML=html;
@@ -2835,18 +2943,7 @@ function doPrint(html){
 }
 function printIdCard(id){
  var st=byId(id);if(!st)return;
- doPrint('<div class="idcard"><img class="printLogo" src="'+esc(logoSrc())+'" alt="">'+
- sloganHtml()+'<h3>'+esc(schoolDisplayName('school'))+'</h3>'+contactHtml()+
- '<div class="muted">'+esc(t('idCard'))+'</div><div class="photo">'+(st.photo?'<img src="'+esc(st.photo)+'" alt="">':esc(initialOf(st.name)))+'</div>'+
- '<h2>'+esc(st.name)+'</h2><table>'+
- '<tr><td>'+esc(t('classPlain'))+'</td><td>: '+esc(st.cls)+(st.section?' ('+esc(st.section)+')':'')+'</td></tr>'+
- '<tr><td>'+esc(t('roll'))+'</td><td>: '+esc(st.roll||'-')+'</td></tr>'+
- '<tr><td>'+esc(t('guardian'))+'</td><td>: '+esc(st.guardian||'-')+'</td></tr>'+
- '<tr><td>'+esc(t('mobile'))+'</td><td>: '+esc(st.mobile||'-')+'</td></tr>'+
- '<tr><td>'+esc(t('address'))+'</td><td>: '+esc(st.address||'-')+'</td></tr></table>'+
- (signatureSrc()?'<div style="margin-top:10px;text-align:center">'+signatureImgHtml(140)+
-  '<div style="border-top:1.5px solid #333;width:170px;margin:0 auto;padding-top:4px;font-size:13px">'+esc(t('headSign'))+'</div></div>':'')+
- '</div>');
+ doPrint(idCardHtml(studentIdPerson(st),'student'));
 }
 function printMarksheet(id){
  var exam=document.getElementById('rExam').value;
@@ -2993,79 +3090,72 @@ function canvasToPdf(canvas,pageW,pageH,name){
  var jpeg=canvas.toDataURL('image/jpeg',0.92).split(',')[1];
  saveBase64File(name,jpegToPdfBase64(jpeg,pageW,pageH,canvas.width,canvas.height),'application/pdf');
 }
+async function idCardCanvas(person,kind){
+ var d=idDesign(kind),n=idDesigns[kind];
+ var logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var photo=person.photo?await loadImg(person.photo):null;
+ var W=638,H=1012,c=document.createElement('canvas');c.width=W;c.height=H;
+ var x=c.getContext('2d');
+ x.save();rr(x,4,4,W-8,H-8,30);x.clip();
+ x.fillStyle=d.soft;x.fillRect(0,0,W,H);
+ if(logo){x.save();x.globalAlpha=.10;drawContain(x,logo,W/2-210,430,420,420);x.restore();}
+ var g=x.createLinearGradient(0,0,W,292);
+ var parts=d.grad.split(',');g.addColorStop(0,parts[0]);g.addColorStop(1,parts[1]||parts[0]);
+ x.fillStyle=g;x.fillRect(0,0,W,292);
+ if(logo){x.fillStyle='#fff';x.beginPath();x.arc(W/2,78,58,0,7);x.fill();drawContain(x,logo,W/2-52,26,104,104);}
+ x.fillStyle='#fff';x.textAlign='center';
+ x.font=pdfFont(400,20);x.fillText(wrapLines(x,schoolSlogan(),W-80,1)[0]||'',W/2,158);
+ var school=schoolDisplayName('school');
+ var ss=fitSize(x,school,700,40,W-64,23);
+ x.fillText(wrapLines(x,school,W-64,1)[0],W/2,202);
+ x.font=pdfFont(600,25);
+ var pw=Math.min(W-160,x.measureText(person.title).width+90);
+ x.fillStyle=d.accent;rr(x,(W-pw)/2,222,pw,44,22);x.fill();
+ x.fillStyle='#fff';x.fillText(person.title,W/2,252);
+ var py=292;
+ if(n===4){['#f58220','#ffc107','#f58220','#ffc107','#f58220','#ffc107','#f58220'].forEach(function(col,i){x.fillStyle=col;x.beginPath();x.arc(70+i*83,py+24,16,0,7);x.fill();});py+=42;}
+ /* photo circle (rounded square design 2) */
+ var pcx=W/2,pcy=py+92,pr=82;
+ x.save();
+ if(n===2){rr(x,pcx-pr,pcy-pr,pr*2,pr*2,24);}else{x.beginPath();x.arc(pcx,pcy,pr,0,7);}
+ x.clip();
+ if(photo)drawCover(x,photo,pcx-pr,pcy-pr,pr*2,pr*2);
+ else{x.fillStyle='#eef3f0';x.fillRect(pcx-pr,pcy-pr,pr*2,pr*2);x.fillStyle=d.primary;x.font=pdfFont(800,72);x.textBaseline='middle';x.fillText(initialOf(person.name),pcx,pcy+2);x.textBaseline='alphabetic';}
+ x.restore();
+ x.strokeStyle=d.primary;x.lineWidth=7;
+ if(n===2){rr(x,pcx-pr,pcy-pr,pr*2,pr*2,24);x.stroke();}else{x.beginPath();x.arc(pcx,pcy,pr,0,7);x.stroke();}
+ var ny=pcy+pr+52;
+ x.fillStyle=d.dark;x.textAlign='center';
+ fitSize(x,person.name,800,44,W-76,24);
+ x.fillText(wrapLines(x,person.name,W-76,1)[0],W/2,ny);
+ var dy=ny+48;
+ person.rows.forEach(function(r){
+  var val=String(r[1]==null||r[1]===''?'—':r[1]);
+  x.textAlign='left';x.font=pdfFont(700,27);x.fillStyle=d.primary;
+  x.fillText(r[0],54,dy);x.fillText(':',212,dy);
+  /* one line, shrink to fit — never wraps onto signature */
+  var vs=fitSize(x,val,400,27,W-238-44,16);
+  x.fillStyle='#1c2b21';
+  x.fillText(wrapLines(x,val,W-238-44,1)[0],238,dy);
+  dy+=42;
+ });
+ /* signature pinned bottom with big gap (dy max ~800, line 948) */
+ var sigLineY=H-64;
+ if(sig)drawSignatureAbove(x,sig,W/2,sigLineY,205);
+ x.strokeStyle=d.primary;x.lineWidth=3;
+ x.beginPath();x.moveTo(W/2-150,sigLineY);x.lineTo(W/2+150,sigLineY);x.stroke();
+ x.fillStyle=d.dark;x.font=pdfFont(400,24);x.textAlign='center';
+ x.fillText(t('headSign'),W/2,H-28);
+ x.restore();
+ x.strokeStyle=d.primary;x.lineWidth=6;rr(x,7,7,W-14,H-14,28);x.stroke();
+ return c;
+}
 async function downloadIdCardPdf(id){
  var st=byId(id);if(!st)return;
  try{
-  var logo=await loadImg(logoSrc());
-  var sig=await loadImg(signatureSrc());
-  var photo=st.photo?await loadImg(st.photo):null;
-  var W=638,H=1012; /* CR80 portrait card at 300dpi */
-  var c=document.createElement('canvas');c.width=W;c.height=H;
-  var x=c.getContext('2d');
-  x.save();rr(x,4,4,W-8,H-8,30);x.clip();
-  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
-  x.fillStyle='#14713c';x.fillRect(0,0,W,292);
-  if(logo){
-   x.fillStyle='#ffffff';rr(x,W/2-58,22,116,116,20);x.fill();
-   drawContain(x,logo,W/2-52,28,104,104);
-  }
-  var school=schoolDisplayName('school');
-  x.fillStyle='#ffffff';x.textAlign='center';
-  x.font=pdfFont(400,21);x.fillText(wrapLines(x,schoolSlogan(),W-90,1)[0]||'',W/2,156);
-  var ss=fitSize(x,school,700,42,W-70,24);
-  var sl=wrapLines(x,school,W-70,2);
-  if(sl.length>1){ss=32;x.font=pdfFont(700,ss);}
-  var sy=sl.length>1?186:202;
-  sl.forEach(function(l){x.fillText(l,W/2,sy);sy+=ss+8;});
-  x.fillStyle='#0e5a2f';rr(x,W/2-118,236,236,42,21);x.fill();
-  x.fillStyle='#ffffff';x.font=pdfFont(600,25);
-  x.fillText(t('idCard'),W/2,265);
-  drawPhotoBox(x,photo,st.name,W/2-98,sig?298:316,196,sig?196:210);
-  x.fillStyle='#1c2b21';x.textAlign='center';
-  var ns=fitSize(x,st.name,700,46,W-80,26);
-  var nl=wrapLines(x,st.name,W-80,2);
-  if(nl.length>1){ns=36;x.font=pdfFont(700,ns);}
-  var ny=sig?532:582;
-  nl.forEach(function(l){x.fillText(l,W/2,ny);ny+=ns+10;});
-  var rows=[
-   [t('classPlain'),num(st.cls)+(st.section?' ('+st.section+')':'')],
-   [t('roll'),st.roll||'-'],
-   [t('guardian'),st.guardian||'-'],
-   [t('mobile'),st.mobile||'-'],
-   [t('address'),st.address||'-']
-  ];
-  var dy=ny+22;
-  x.textAlign='left';x.font=pdfFont(400,29);
-  rows.forEach(function(r){
-   x.font=pdfFont(700,29);x.fillStyle='#43544a';
-   x.fillText(r[0],64,dy);
-   x.fillText(':',232,dy);
-   x.font=pdfFont(400,29);x.fillStyle='#1c2b21';
-   wrapLines(x,r[1],W-256-56,2).forEach(function(l){
-    x.fillText(l,256,dy);dy+=40;
-   });
-   dy+=5;
-  });
-  if(sig){
-   var sigLineY=H-64;
-   drawSignatureAbove(x,sig,W/2,sigLineY,205);
-   x.strokeStyle='#333';x.lineWidth=2;
-   x.beginPath();x.moveTo(W/2-140,sigLineY);x.lineTo(W/2+140,sigLineY);x.stroke();
-   x.fillStyle='#1c2b21';x.font=pdfFont(400,24);x.textAlign='center';
-   x.fillText(t('headSign'),W/2,H-28);
-  }else if(dy<H-84){
-   x.strokeStyle='#dbe6dd';x.lineWidth=2;
-   x.beginPath();x.moveTo(64,H-72);x.lineTo(W-64,H-72);x.stroke();
-   x.fillStyle='#6b7d70';x.font=pdfFont(400,23);x.textAlign='center';
-   x.fillText(wrapLines(x,DB.settings.email||school,W-140,1)[0],W/2,H-38);
-  }
-  x.restore();
-  x.strokeStyle='#14713c';x.lineWidth=6;
-  rr(x,7,7,W-14,H-14,28);x.stroke();
-  canvasToPdf(c,153,243,'id-card-'+rollSlug(st)+'.pdf'); /* 54x86mm */
- }catch(e){
-  alert(t('pdfFail'));
- }
+  var c=await idCardCanvas(studentIdPerson(st),'student');
+  canvasToPdf(c,153,243,'id-card-'+rollSlug(st)+'.pdf');
+ }catch(e){alert(t('pdfFail'));}
 }
 async function downloadMarksheetPdf(id){
  var exam=document.getElementById('rExam').value;
@@ -3820,7 +3910,8 @@ function teacherIdHtml(tc){
 }
 function printTeacherId(id){
  var tc=teacherById(id);if(!tc)return;
- doPrint(teacherIdHtml(tc));
+ if(idDesigns.teacher>0)doPrint(idCardHtml(teacherIdPerson(tc),'teacher'));
+ else doPrint(teacherIdHtml(tc));
 }
 async function teacherIdCanvas(tc){
  var d=docDesign('teacherId'),logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
@@ -3847,6 +3938,7 @@ async function teacherIdCanvas(tc){
 async function downloadTeacherIdPdf(id){
  var tc=teacherById(id);if(!tc)return;
  try{
+  if(idDesigns.teacher>0){var cc=await idCardCanvas(teacherIdPerson(tc),'teacher');canvasToPdf(cc,153,243,'teacher-id-'+rollSlug({roll:tc.name})+'.pdf');return;}
   var c=await teacherIdCanvas(tc);
   canvasesToPdf([{canvas:c,pageW:595,pageH:842}],'teacher-id-'+rollSlug({roll:tc.name})+'.pdf');
  }catch(e){alert(t('pdfFail'));}
@@ -4861,6 +4953,140 @@ function saveFile(name,content,mime){
  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 }
 function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+
+/* ===== v2.16.4 Excel (.xlsx) download, no CDN ===== */
+function xlLabel(kind){
+ var bn={students:'শিক্ষার্থীর তালিকা',teachers:'শিক্ষকের তালিকা',attendance:'হাজিরা',fees:'বেতন',results:'ফলাফল',gallery:'ছবি গ্যালারি'};
+ var en={students:'Student list',teachers:'Teacher list',attendance:'Attendance',fees:'Fees',results:'Results',gallery:'Photo gallery'};
+ return (LANG==='bn'?bn:en)[kind]||kind;
+}
+function renderExcelPage(){
+ var nav=document.getElementById('excelNavLabel');if(nav)nav.textContent=LANG==='bn'?'Excel ডাউনলোড':'Excel download';
+ var ti=document.getElementById('excelTitle');if(ti)ti.textContent=LANG==='bn'?'Excel ডাউনলোড':'Excel Download';
+ var no=document.getElementById('excelNote');if(no)no.textContent=LANG==='bn'?'যে তালিকা দরকার সেটা Excel (.xlsx) ফাইলে ডাউনলোড করো। প্রতিটা সেকশনে ফিল্টার বসালে সেই ফিল্টারের ডেটাই আসবে।':'Download any list as an Excel (.xlsx) file. Filters set in each section apply to its download.';
+ var box=document.getElementById('excelBtns');
+ if(box)box.innerHTML=['students','teachers','attendance','fees','results','gallery'].map(function(k){
+  return '<button class="sec" onclick="downloadExcel(\''+k+'\')">'+esc(xlLabel(k))+' Excel</button>';}).join('');
+ document.querySelectorAll('button[onclick^="downloadExcel"]').forEach(function(b){
+  if(b.parentNode&&b.parentNode.id==='excelBtns')return;
+  b.textContent=LANG==='bn'?'Excel ডাউনলোড':'Excel download';});
+}
+function xlEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function xlCol(n){var s='';n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
+var XL_CRC=null;
+function xlCrc32(bytes){
+ if(!XL_CRC){XL_CRC=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);XL_CRC[n]=c>>>0;}}
+ var crc=0xFFFFFFFF;
+ for(var i=0;i<bytes.length;i++)crc=XL_CRC[(crc^bytes[i])&255]^(crc>>>8);
+ return (crc^0xFFFFFFFF)>>>0;
+}
+function xlZip(files){
+ var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+ function u16(v){return [v&255,(v>>8)&255];}
+ function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255];}
+ files.forEach(function(f){
+  var name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data;
+  var crc=xlCrc32(data);
+  var head=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0)));
+  chunks.push(head,name,data);
+  var cen=new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset)));
+  central.push(cen,name);
+  offset+=head.length+name.length+data.length;
+ });
+ var cenSize=central.reduce(function(a,c){return a+c.length;},0);
+ var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(offset),u16(0)));
+ var all=chunks.concat(central,[end]);
+ var total=all.reduce(function(a,c){return a+c.length;},0),out=new Uint8Array(total),pos=0;
+ all.forEach(function(c){out.set(c,pos);pos+=c.length;});
+ return out;
+}
+function xlsxBase64(rows,sheetName){
+ var cols=rows.length?rows[0].length:1;
+ var widths=[];
+ for(var c=0;c<cols;c++){var mx=10;rows.forEach(function(r){mx=Math.max(mx,String(r[c]==null?'':r[c]).length+2);});widths.push(Math.min(42,mx));}
+ var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+ '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+ '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+
+ '<cols>'+widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join('')+'</cols>'+
+ '<sheetData>'+rows.map(function(r,ri){
+  return '<row r="'+(ri+1)+'">'+r.map(function(v,ci){
+   var ref=xlCol(ci)+(ri+1),style=ri===0?' s="1"':'';
+   if(typeof v==='number'&&isFinite(v))return '<c r="'+ref+'"'+style+'><v>'+v+'</v></c>';
+   return '<c r="'+ref+'"'+style+' t="inlineStr"><is><t xml:space="preserve">'+xlEsc(v)+'</t></is></c>';
+  }).join('')+'</row>';}).join('')+'</sheetData>'+
+ (rows.length>1?'<autoFilter ref="A1:'+xlCol(cols-1)+rows.length+'"/>':'')+'</worksheet>';
+ var files=[
+  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+  {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+  {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+xlEsc(String(sheetName||'Sheet1').slice(0,31))+'" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+  {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:'xl/styles.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14713C"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>'},
+  {name:'xl/worksheets/sheet1.xml',data:sheet}
+ ];
+ var bytes=xlZip(files),bin='';
+ for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+ return btoa(bin);
+}
+function xlNum(v){var n=Number(String(v==null?'':v).replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);}));return isFinite(n)&&String(v).trim()!==''?n:(v||'');}
+function excelRows(kind){
+ var bn=LANG==='bn';
+ if(kind==='students'||kind==='gallery'){
+  var qEl=document.getElementById(kind==='gallery'?'galSearch':'searchBox');
+  var cfEl=document.getElementById(kind==='gallery'?'galClass':'classFilter');
+  var q=qEl?qEl.value.trim().toLowerCase():'',cf=cfEl?cfEl.value:'';
+  var list=sortedStudents(DB.students.filter(function(st){
+   if(cf&&st.cls!==cf)return false;
+   if(q&&(st.name+' '+(st.roll||'')+' '+(st.mobile||'')).toLowerCase().indexOf(q)<0)return false;
+   return true;}));
+  if(kind==='gallery')return{rows:[[bn?'নাম':'Name',bn?'শ্রেণি':'Class',bn?'শাখা':'Section',bn?'রোল':'Roll',bn?'ছবি আছে':'Has photo']]
+   .concat(list.map(function(st){return[st.name,st.cls,st.section||'',xlNum(st.roll),st.photo?(bn?'হ্যাঁ':'Yes'):(bn?'না':'No')];}))};
+  return{rows:[[bn?'নাম':'Name',bn?'শ্রেণি':'Class',bn?'শাখা':'Section',bn?'রোল':'Roll',bn?'অভিভাবক':'Guardian',bn?'মোবাইল':'Mobile',bn?'ঠিকানা':'Address',bn?'জন্ম তারিখ':'Date of birth',bn?'মাসিক বেতন':'Monthly fee']]
+   .concat(list.map(function(st){return[st.name,st.cls,st.section||'',xlNum(st.roll),st.guardian||'',st.mobile||'',st.address||'',st.dob||'',feeOf(st)];}))};
+ }
+ if(kind==='teachers'){
+  var tq=(document.getElementById('teacherSearch')||{}).value||'';tq=tq.trim().toLowerCase();
+  var tl=sortedTeachers().filter(function(tc){return !tq||(tc.name+' '+(tc.designation||'')+' '+(tc.subject||'')+' '+(tc.mobile||'')).toLowerCase().indexOf(tq)>=0;});
+  return{rows:[[bn?'নাম':'Name',bn?'পদবি':'Designation',bn?'বিষয়':'Subject',bn?'শ্রেণি শিক্ষক':'Class teacher of',bn?'মোবাইল':'Mobile',bn?'ইমেইল':'Email',bn?'ঠিকানা':'Address',bn?'যোগদানের তারিখ':'Joining date',bn?'বেতন':'Salary']]
+   .concat(tl.map(function(tc){return[tc.name,tc.designation||'',tc.subject||'',tc.classTeacherOf||'',tc.mobile||'',tc.email||'',tc.address||'',tc.joiningDate||'',xlNum(tc.salary)];}))};
+ }
+ if(kind==='attendance'){
+  var date=(document.getElementById('attDate')||{}).value||today();
+  var day=DB.attendance[date]||{};
+  return{rows:[[bn?'তারিখ':'Date',bn?'নাম':'Name',bn?'শ্রেণি':'Class',bn?'শাখা':'Section',bn?'রোল':'Roll',bn?'হাজিরা':'Attendance']]
+   .concat(attStudents().map(function(st){var v=day[st.id];return[date,st.name,st.cls,st.section||'',xlNum(st.roll),v==='P'?(bn?'উপস্থিত':'Present'):v==='A'?(bn?'অনুপস্থিত':'Absent'):(bn?'বাকি':'Not marked')];}))};
+ }
+ if(kind==='fees'){
+  var month=(document.getElementById('feeMonth')||{}).value||thisMonth();
+  var fcf=(document.getElementById('feeClass')||{}).value||'';
+  var fl=sortedStudents(DB.students.filter(function(st){return !fcf||st.cls===fcf;}));
+  return{rows:[[bn?'মাস':'Month',bn?'নাম':'Name',bn?'শ্রেণি':'Class',bn?'রোল':'Roll',bn?'বেতন':'Fee',bn?'জমা':'Paid',bn?'বকেয়া':'Due']]
+   .concat(fl.map(function(st){var fee=dueOf(st,month),paid=paidOf(month,st.id);return[month,st.name,st.cls,xlNum(st.roll),fee,paid,Math.max(0,fee-paid)];}))};
+ }
+ if(kind==='results'){
+  var exam=(document.getElementById('rExam')||{}).value||'';
+  var rcf=(document.getElementById('rClass')||{}).value||'';
+  var rr=resultRows(exam,rcf),subjects=[];
+  rr.forEach(function(r){r.subjects.forEach(function(m){if(subjects.indexOf(m.subject)<0)subjects.push(m.subject);});});
+  var head=[bn?'মেধা':'Merit',bn?'নাম':'Name',bn?'শ্রেণি':'Class',bn?'রোল':'Roll'].concat(subjects)
+   .concat([bn?'মোট':'Total',bn?'পূর্ণমান':'Full marks',bn?'শতাংশ':'Percentage',bn?'গ্রেড':'Grade']);
+  return{rows:[head].concat(rr.map(function(r){
+   var bySub={};r.subjects.forEach(function(m){bySub[m.subject]=Number(m.marks)||0;});
+   return[r.merit,r.st.name,r.st.cls,xlNum(r.st.roll)]
+    .concat(subjects.map(function(sub){return bySub[sub]==null?'':bySub[sub];}))
+    .concat([r.total,r.full,Math.round(r.pct*10)/10,r.grade]);}))};
+ }
+ return{rows:[[]]};
+}
+function downloadExcel(kind){
+ try{
+  var data=excelRows(kind);
+  if(!data.rows||data.rows.length<2){alert(LANG==='bn'?'ডাউনলোড করার মতো ডেটা নেই।':'No data to download.');return;}
+  var names={students:'student-list',teachers:'teacher-list',attendance:'attendance',fees:'fees',results:'results',gallery:'photo-gallery'};
+  saveBase64File((names[kind]||kind)+'-'+today()+'.xlsx',xlsxBase64(data.rows,xlLabel(kind)),
+   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+ }catch(e){alert(LANG==='bn'?'Excel ডাউনলোড করা যায়নি।':'Could not download Excel.');}
+}
+
 function exportCSV(){
  if(!DB.students.length){alert(t('noStudent'));return;}
  var lines=[t('csvHeaders').join(',')];
@@ -4962,7 +5188,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.16.3';
+var APP_VERSION='2.16.4';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
