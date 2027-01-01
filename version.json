@@ -1,9 +1,9 @@
 {
-  "version": "2.16.1",
-  "versionCode": 26,
+  "version": "2.16.2",
+  "versionCode": 27,
   "shellVersionCode": 20,
-  "notes_bn": "App update ekhon upore dan dike: header e Update button (version soho), notun update thakle lal dot dekhabe. Settings page eo App Update card sobar upore. Update koro chap dao.",
-  "notes_en": "App update is now at the top right: an Update button in the header showing the version, with a red dot when a new update is available. The App Update card is also at the top of Settings. Tap Update now.",
+  "notes_bn": "Sreni ekhon Play theke Doshom porjonto: student form, filter, hazira, beton, result, migration, message, kagojpotro ar portal e Play, Nursery, KG, 1-10 sob sreni paba. Update koro chap dao.",
+  "notes_en": "Classes now run from Play to Class 10: Play, Nursery, KG and 1-10 in the student form, filters, attendance, fees, results, migration, messages, documents and portal. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
