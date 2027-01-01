@@ -1,9 +1,9 @@
 {
-  "version": "2.15.0",
-  "versionCode": 23,
+  "version": "2.15.1",
+  "versionCode": 24,
   "shellVersionCode": 20,
-  "notes_bn": "Shikkhaarthider jonno notun Niti Bakko section: rongin AI chobi shoho 50ti niti bakko, protidin ajker bakko, PNG download/share, nijer bakko jog kora jabe. Update koro chap dao.",
-  "notes_en": "New Moral Quotes section for students: 50 quotes with colourful AI pictures, a daily quote, PNG download/share, and add your own quotes. Tap Update now.",
+  "notes_bn": "Login er meyad sesh hole ekhon sundor kore login page e niye jabe, bhoyer English error ar atke thaka loading thakbe na. Update koro chap dao, tarpor abar login koro.",
+  "notes_en": "When your login expires, the app now takes you to the login page with a friendly message — no scary English error, no stuck loading. Tap Update now, then log in again.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
