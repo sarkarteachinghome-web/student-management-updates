@@ -194,6 +194,7 @@ tr:nth-child(even) td{background:#f0fdf4}
 
 <div class="card" id="calendarCard"><div id="portalCalendar"></div></div>
 <div class="card" id="eventCard" style="display:none"><div class="secHead"><h2 id="tEvents"></h2><button type="button" class="seeAllBtn" id="seeAllEventsBtn" onclick="openAllEvents()">সব দেখুন</button></div><div id="eventList"></div></div>
+<div class="card" id="notifCard" style="display:none"><h2 id="tNotifications"></h2><div id="notifList"></div></div>
 <div class="card" id="noticeCard" style="display:none"><h2 id="tNotices"></h2><div id="noticeList"></div></div>
 <div id="allEventsModal" class="evModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeAllEvents()"><div class="evModalBox"><div class="secHead"><h2 id="tEventsAll">ইভেন্ট / অনুষ্ঠান</h2><button type="button" class="evModalClose" onclick="closeAllEvents()" aria-label="Close">✕</button></div><div id="allEventsList"></div></div></div>
 
@@ -290,7 +291,7 @@ classTeacher:'শ্রেণি শিক্ষকের স্বাক্ষ�
 errGeneric:'তথ্য মিলছে না। মোবাইল নম্বর, শ্রেণি আর রোল ঠিক করে আবার দাও।',
 errNet:'ইন্টারনেট পাওয়া যাচ্ছে না, আবার চেষ্টা করো।',errSetup:'লিংকটা ঠিক নেই। স্কুল অফিস থেকে নতুন লিংক নাও।',
 loading:'খোঁজা হচ্ছে…',examNote:'প্রবেশপত্র ও সিট প্ল্যান পরীক্ষার আগে স্কুল থেকে দেওয়া হবে। এখানে নম্বরপত্র, বেতন রশিদ আর হাজিরা দেখা যাবে।',
-schoolDefault:'শিক্ষার্থী পোর্টাল',taka:'টাকা মাত্র',facebookPage:'ফেসবুক পেজ',whatsapp:'WhatsApp',notices:'নোটিশ বোর্ড',events:'ইভেন্ট / অনুষ্ঠান',noNotices:'এখনো কোনো নোটিশ নেই।',noEvents:'কোনো ইভেন্ট নেই'},
+schoolDefault:'শিক্ষার্থী পোর্টাল',taka:'টাকা মাত্র',facebookPage:'ফেসবুক পেজ',whatsapp:'WhatsApp',notices:'নোটিশ বোর্ড',events:'ইভেন্ট / অনুষ্ঠান',notifications:'🔔 নোটিফিকেশন',noNotifications:'কোনো নোটিফিকেশন নেই।',noticeWord:'নোটিশ',eventWord:'অনুষ্ঠান',noNotices:'এখনো কোনো নোটিশ নেই।',noEvents:'কোনো ইভেন্ট নেই'},
 en:{title:'View student information',note:'Enter the guardian mobile number, class and roll to see the marksheet, fee receipt and attendance. No password needed. If one mobile number has several students, class and roll tell them apart.',
 mobile:'Guardian mobile number',cls:'Class (as written in school records)',roll:'Roll',view:'View information',
 setupSummary:'Tap here if the link does not work',setupNote:'Use the link given by the school. If you lost it, ask the school office for a new one.',
@@ -303,7 +304,7 @@ classTeacher:'Class Teacher',receiver:'Received by',date:'Date',amountWords:'In 
 errGeneric:'Information does not match. Check the mobile number, class and roll, then try again.',
 errNet:'No internet connection. Please try again.',errSetup:'This link is not valid. Please get a new link from the school office.',
 loading:'Searching…',examNote:'Admit card and seat plan will be given by the school before the exam. Here you can see the marksheet, fee receipt and attendance.',
-schoolDefault:'Student Portal',taka:'taka only',facebookPage:'Facebook Page',whatsapp:'WhatsApp',notices:'Notice Board',events:'Events',noNotices:'No notices yet.',noEvents:'No events'}};
+schoolDefault:'Student Portal',taka:'taka only',facebookPage:'Facebook Page',whatsapp:'WhatsApp',notices:'Notice Board',events:'Events',notifications:'🔔 Notifications',noNotifications:'No notifications.',noticeWord:'Notice',eventWord:'Event',noNotices:'No notices yet.',noEvents:'No events'}};
 Object.assign(I18N.bn,{navNiti:'নীতি বাক্য',nitiTitle:'নীতি বাক্য',nitiNote:'শিক্ষার্থীদের জন্য ছবিসহ ৫০টি নীতি বাক্য। প্রতিদিন একটি করে বদলে যাবে। কার্ড PNG ডাউনলোড বা শেয়ার করা যাবে।',nitiDailyTitle:'আজকের নীতি বাক্য',nitiAllTitle:'সব নীতি বাক্য',nitiSearchPh:'বাক্য খোঁজো…',nitiAllCat:'সব বিষয়',nitiDownload:'PNG ডাউনলোড',nitiShare:'শেয়ার করো',nitiDelete:'মুছে দাও',nitiNone:'কোনো বাক্য পাওয়া যায়নি।',nitiCount:'{x}টি দেখাচ্ছে (মোট {y}টি)',nitiAddTitle:'নিজের নীতি বাক্য যোগ করো',nitiBnLabel:'বাংলা বাক্য *',nitiEnLabel:'English (চাইলে)',nitiCatLabel:'বিষয় (যেমন: সততা)',nitiImgLabel:'ছবি (চাইলে)',nitiAddBtn:'যোগ করো',nitiCustomNote:'নিজের যোগ করা বাক্য শুধু এই ডিভাইসেই সেভ থাকবে।',nitiNeedBn:'আগে বাংলা বাক্যটা লেখো।',nitiAdded:'নীতি বাক্য যোগ হয়েছে।',nitiConfirmDelete:'এই বাক্যটা মুছে দেবে?',nitiStorageFull:'ডিভাইসে জায়গা নেই। ছোট ছবি দিয়ে আবার চেষ্টা করো।',nitiShowAll:'সব নীতি বাক্য দেখো',nitiHideAll:'নীতি বাক্য লুকাও'});
 Object.assign(I18N.en,{navNiti:'Moral Quotes',nitiTitle:'Moral Quotes',nitiNote:'50 moral quotes with pictures for students. A new one is highlighted every day. Download a card as PNG or share it.',nitiDailyTitle:"Today's moral quote",nitiAllTitle:'All moral quotes',nitiSearchPh:'Search quotes…',nitiAllCat:'All topics',nitiDownload:'Download PNG',nitiShare:'Share',nitiDelete:'Delete',nitiNone:'No quote found.',nitiCount:'Showing {x} of {y}',nitiAddTitle:'Add your own moral quote',nitiBnLabel:'Bangla quote *',nitiEnLabel:'English (optional)',nitiCatLabel:'Topic (e.g. Honesty)',nitiImgLabel:'Picture (optional)',nitiAddBtn:'Add quote',nitiCustomNote:'Your own quotes are saved on this device only.',nitiNeedBn:'Write the Bangla quote first.',nitiAdded:'Quote added.',nitiConfirmDelete:'Delete this quote?',nitiStorageFull:'No space on this device. Try a smaller picture.',nitiShowAll:'Show all moral quotes',nitiHideAll:'Hide moral quotes'});
 Object.assign(I18N.bn,{seeAll:'সব দেখুন',todayWord:'আজ',pastEvent:'শেষ হয়ে গেছে',upcomingWord:'আসন্ন',pastEventsWord:'আগের ইভেন্ট',noEventThisDay:'এই তারিখে কোনো ইভেন্ট নেই',prevMonth:'আগের মাস',nextMonth:'পরের মাস'});
@@ -460,6 +461,15 @@ function renderPublic(){
   document.getElementById('noticeList').innerHTML=ns.length?ns.slice(0,5).map(function(n){
    return '<div class="neItem"><b>'+esc(n.title||'')+'</b>'+(n.date?' <span class="muted">'+esc(fmtDate(n.date))+'</span>':'')+(n.body?'<div>'+esc(n.body)+'</div>':'')+'</div>';
   }).join(''):'<p class="muted">'+esc(t('noNotices'))+'</p>';}
+ var nfc=document.getElementById('notifCard');
+ if(nfc){nfc.style.display='block';
+  document.getElementById('tNotifications').textContent=t('notifications');
+  var items=[];
+  ns.slice(0,5).forEach(function(n){items.push({icon:'📌',kind:t('noticeWord'),title:n.title||'',body:n.body||'',date:n.date||''});});
+  evs.slice(0,5).forEach(function(e){items.push({icon:'📅',kind:t('eventWord'),title:e.title||'',body:(e.place||'')+(e.time?' • '+e.time:''),date:e.date||''});});
+  document.getElementById('notifList').innerHTML=items.length?items.map(function(n){
+   return '<div class="neItem">'+n.icon+' <b>'+esc(n.title)+'</b> <span class="muted">'+esc(n.kind)+(n.date?' • '+esc(fmtDate(n.date)):'')+'</span>'+(n.body?'<div>'+esc(n.body)+'</div>':'')+'</div>';
+  }).join(''):'<p class="muted">'+esc(t('noNotifications'))+'</p>';}
  if(ec){ec.style.display='block';
   document.getElementById('tEvents').textContent=t('events');
   var sb=document.getElementById('seeAllEventsBtn');if(sb)sb.textContent=t('seeAll');
