@@ -1,9 +1,9 @@
 {
-  "version": "2.16.2",
-  "versionCode": 27,
+  "version": "2.16.3",
+  "versionCode": 28,
   "shellVersionCode": 20,
-  "notes_bn": "Sreni ekhon Play theke Doshom porjonto: student form, filter, hazira, beton, result, migration, message, kagojpotro ar portal e Play, Nursery, KG, 1-10 sob sreni paba. Update koro chap dao.",
-  "notes_en": "Classes now run from Play to Class 10: Play, Nursery, KG and 1-10 in the student form, filters, attendance, fees, results, migration, messages, documents and portal. Tap Update now.",
+  "notes_bn": "Dashboard e ekhon 12 masher calendar ache: age-pore mashe jaoa jabe, ajker tarikh sobuj gol, event thakle tarikhe dot, tarikhe chap dile sei diner event dekhabe. Pashe Event / Onusthan section: sobuj date box shoho asonno event, Sob Dekhun chap dile sob event. Update koro chap dao.",
+  "notes_en": "The dashboard now has a 12-month calendar: move between months, today is circled in green, event dates have a dot, and tapping a date shows that day's events. Beside it, an Events section with green date boxes and See all for the full list. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
