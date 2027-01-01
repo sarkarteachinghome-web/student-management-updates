@@ -1,9 +1,9 @@
 {
-  "version": "2.16.0",
-  "versionCode": 25,
+  "version": "2.16.1",
+  "versionCode": 26,
   "shellVersionCode": 20,
-  "notes_bn": "Notun chat widget esheche: niche dane sobuj chat button, lal 1 badge ar shagotom popup. Chat e chap dile WhatsApp khulbe. Settings theke on/off ar shagotom barta bodlano jabe. Update koro chap dao.",
-  "notes_en": "New chat widget: green chat button at bottom right with a red 1 badge and a welcome popup. Tap chat to open WhatsApp. Turn it on/off and edit the welcome message in Settings. Tap Update now.",
+  "notes_bn": "App update ekhon upore dan dike: header e Update button (version soho), notun update thakle lal dot dekhabe. Settings page eo App Update card sobar upore. Update koro chap dao.",
+  "notes_en": "App update is now at the top right: an Update button in the header showing the version, with a red dot when a new update is available. The App Update card is also at the top of Settings. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
