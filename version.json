@@ -1,9 +1,9 @@
 {
-  "version": "2.15.1",
-  "versionCode": 24,
+  "version": "2.16.0",
+  "versionCode": 25,
   "shellVersionCode": 20,
-  "notes_bn": "Login er meyad sesh hole ekhon sundor kore login page e niye jabe, bhoyer English error ar atke thaka loading thakbe na. Update koro chap dao, tarpor abar login koro.",
-  "notes_en": "When your login expires, the app now takes you to the login page with a friendly message — no scary English error, no stuck loading. Tap Update now, then log in again.",
+  "notes_bn": "Notun chat widget esheche: niche dane sobuj chat button, lal 1 badge ar shagotom popup. Chat e chap dile WhatsApp khulbe. Settings theke on/off ar shagotom barta bodlano jabe. Update koro chap dao.",
+  "notes_en": "New chat widget: green chat button at bottom right with a red 1 badge and a welcome popup. Tap chat to open WhatsApp. Turn it on/off and edit the welcome message in Settings. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
