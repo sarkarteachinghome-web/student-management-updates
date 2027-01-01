@@ -605,6 +605,32 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 @media(min-width:900px){#schoolChatWidget{bottom:24px}}
 @media(max-width:520px){#schoolChatWidget{right:14px;bottom:88px}#schoolChatBubble{width:60px;height:60px}}
 @media print{#schoolChatWidget{display:none!important}}
+/* ===== v2.17.0 AI assistant ===== */
+.aiHead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.aiHead h2{margin:0}
+.aiPill{display:inline-block;background:#e7f4ec;color:#0b6e3c;border:1px solid #9fd3ae;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.aiGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.aiCard{background:#fff;border:1px solid #dce8de;border-top:8px solid var(--aiC,#16a34a);border-radius:14px;padding:16px;text-align:left;color:#1d2b21;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;gap:12px;align-items:center;width:100%}
+.aiCard.on{outline:3px solid var(--aiC,#16a34a);outline-offset:-3px}
+.aiIcon{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--aiC,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.aiCard b{display:block;font-size:17px}
+.aiCard small{color:#6b7d70;font-size:13px}
+.aiFormGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.aiFormGrid .wide{grid-column:1/-1}
+#aiOutput{line-height:1.7;font-size:16px;background:#fbfdfb}
+.aiChatLog{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:4px 2px}
+.aiBubble{max-width:88%;padding:12px 16px;border-radius:16px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.aiBubble.me{align-self:flex-end;background:#d9f2e2;color:#12351f;border-bottom-right-radius:4px}
+.aiBubble.bot{align-self:flex-start;background:#f2f7f3;border:1px solid #dce8de;color:#1d2b21;border-bottom-left-radius:4px}
+.aiBubble b.aiWho{display:block;color:#0b6e3c;margin-bottom:4px}
+.aiChatRow{display:flex;gap:10px;margin-top:12px}
+.aiChatRow input{flex:1}
+.aiChatRow button{flex:0 0 auto}
+.aiNewBadge{background:#d92d20;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px;margin-left:auto}
+#sideNav button[data-pg="ai"].on{background:#f5a300;color:#17351f}
+nav button[data-pg="ai"] .navIcon{font-weight:800}
+@media print{#pg-ai{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -622,6 +648,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <button data-pg="messages" onclick="showPage('messages')"><span class="snIcon">✉</span><span data-i18n="navMessages">বার্তা পাঠাও</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="snIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
 <button data-pg="excel" onclick="showPage('excel')"><span class="snIcon">Xl</span><span id="excelNavLabel">Excel ডাউনলোড</span></button>
+<button data-pg="ai" onclick="showPage('ai')"><span class="snIcon">AI</span><span id="aiNavLabel">AI সহায়ক</span><span class="aiNewBadge" id="aiNewBadge">নতুন</span></button>
 <button data-pg="settings" onclick="showPage('settings')"><span class="snIcon">⚙</span><span data-i18n="navSettings">সেটিংস</span></button>
 <div class="snFoot">
 <a class="waBtn" id="sideWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return openWhatsapp(event)" style="width:100%;justify-content:center;margin-bottom:8px;display:none"><span class="waIcon">✆</span><span data-i18n="whatsappBtn">WhatsApp</span></a>
@@ -1168,6 +1195,48 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 </div>
 </section>
 
+<!-- AI ASSISTANT -->
+<section class="page" id="pg-ai">
+<div class="card aiHead">
+<div><h2 id="aiTitle">AI সহায়ক</h2><p class="muted" id="aiNote" style="margin-top:6px">এক ক্লিকে লেখালেখির কাজ সহজে — নোটিশ, প্রশ্ন, ক্যাপশন, চিঠি আরও অনেক কিছু।</p></div>
+<span class="aiPill" id="aiFreePill">ফ্রি টেমপ্লেট + নিজের Gemini Key</span>
+</div>
+<div class="aiGrid" id="aiToolGrid"></div>
+<div class="card" id="aiToolCard">
+<h2 id="aiToolTitle">নোটিশ লেখো</h2>
+<p class="muted" id="aiToolDesc" style="margin-bottom:8px"></p>
+<div class="aiFormGrid" id="aiForm"></div>
+<div class="btnrow">
+<button type="button" id="aiGenBtn" onclick="aiGenerate()">তৈরি করো</button>
+<button type="button" class="sec" id="aiClearBtn" onclick="aiClearForm()">মুছে ফেলো</button>
+</div>
+<label id="aiOutputLabel" style="margin-top:16px">তৈরি লেখা (চাইলে বদলে নাও)</label>
+<textarea id="aiOutput" rows="11"></textarea>
+<div class="btnrow">
+<button type="button" class="sec" id="aiCopyBtn" onclick="aiCopyOutput()">কপি করো</button>
+<button type="button" class="sec" id="aiDownloadBtn" onclick="aiDownloadOutput()">ডাউনলোড</button>
+<button type="button" class="sec" id="aiPrintBtn" onclick="aiPrintOutput()">প্রিন্ট</button>
+<button type="button" id="aiSaveNoticeBtn" onclick="aiSaveAsNotice()" style="display:none">নোটিশ হিসেবে সেভ করো</button>
+<button type="button" id="aiToMsgBtn" onclick="aiSendToMessages()" style="display:none">বার্তা পাঠাও-তে নাও</button>
+<button type="button" class="sec" id="aiImproveBtn" onclick="aiImproveOutput()" style="display:none">Gemini দিয়ে সুন্দর করো</button>
+</div>
+<p class="muted" id="aiStatus" style="margin-top:10px"></p>
+</div>
+<div class="card">
+<h2 id="aiChatTitle">AI-এর সাথে কথা বলুন</h2>
+<p class="muted" id="aiChatNote" style="margin:6px 0 12px"></p>
+<div class="aiChatLog" id="aiChatLog"></div>
+<div class="aiChatRow">
+<input id="aiChatInput" placeholder="এখানে লিখুন… যেমন: আগামীকাল স্কুল বন্ধের নোটিশ লিখে দাও" onkeydown="if(event.key==='Enter')aiChatSend()">
+<button type="button" id="aiChatSendBtn" onclick="aiChatSend()">পাঠাও</button>
+</div>
+<div class="btnrow">
+<button type="button" class="sec small" id="aiKeySettingsBtn" onclick="showPage('settings')">Settings-এ Gemini Key বসাও</button>
+<a class="sec small" id="aiStudioLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:#e7f4ec;color:#0b6e3c;font-weight:700;text-decoration:none">AI Studio থেকে ফ্রি Key নাও</a>
+</div>
+</div>
+</section>
+
 <!-- SETTINGS -->
 <section class="page" id="pg-settings">
 <div class="card" id="appUpdateCard">
@@ -1209,6 +1278,19 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <label id="chatMsgEnLabel">Welcome message (English)</label>
 <textarea id="chatMsgEn" rows="3"></textarea>
 <div class="btnrow"><button type="button" id="chatSaveBtn" onclick="saveChatSettings()">সেভ করো</button></div>
+</div>
+
+<div class="card" id="geminiCard">
+<h2 id="geminiTitle">AI সহায়ক — Gemini Key</h2>
+<p class="muted" id="geminiNote" style="margin-bottom:10px">AI চ্যাটে আসল AI উত্তর পেতে নিজের Gemini API Key বসাও। Key শুধু এই ডিভাইসেই সেভ থাকবে — ব্যাকআপে, অনলাইনে বা অন্য কোথাও যাবে না। Key না থাকলেও ফ্রি টেমপ্লেটগুলো চলবে।</p>
+<label id="geminiKeyLabel">Gemini API Key</label>
+<input id="geminiKeyInput" type="password" autocomplete="off" placeholder="AIza…">
+<div class="btnrow">
+<button type="button" id="geminiSaveBtn" onclick="saveGeminiKey()">Key সেভ করো</button>
+<button type="button" class="sec" id="geminiRemoveBtn" onclick="removeGeminiKey()">Key মুছে ফেলো</button>
+<a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" id="geminiStudioLink" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;background:#e7f4ec;color:#0b6e3c;font-weight:700;text-decoration:none">AI Studio থেকে ফ্রি Key নাও</a>
+</div>
+<p class="muted" id="geminiStatus" style="margin-top:10px"></p>
 </div>
 <div class="card">
 <h2 data-i18n="themeTitle">প্রথম পেজের ডিজাইন</h2>
@@ -1347,6 +1429,7 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 <button data-pg="docs" onclick="showPage('docs')"><span class="navIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="navIcon">✉</span><span data-i18n="navMessages">বার্তা</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="navIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
+<button data-pg="ai" onclick="showPage('ai')"><span class="navIcon">AI</span><span id="aiNavLabelM">AI সহায়ক</span></button>
 <button data-pg="settings" onclick="showPage('settings')"><span class="navIcon" data-nav-icon="settings">⚙</span><span data-i18n="navSettings">সেটিংস</span></button>
 </nav>
 <div id="galModal" onclick="if(event.target===this)closeGallery()"><div class="box" id="galModalBox"></div></div>
@@ -1424,7 +1507,7 @@ function setLang(l){
  if(typeof tickHeadClock==='function')try{tickHeadClock();}catch(e){}
 }
 function applyLang(){
- try{renderIdDesignSelectors();renderExcelPage();}catch(e){}
+ try{renderIdDesignSelectors();renderExcelPage();}catch(e){}try{renderAiPage();}catch(e){}
  document.documentElement.lang=(LANG==='bn'?'bn':'en');
  document.title=t('appTitle')+' Online';
  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
@@ -1432,7 +1515,7 @@ function applyLang(){
  document.querySelectorAll('.langSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===LANG);});
  /* preserve unsaved inputs that refreshAll/renderers would wipe */
  var keep={};
- ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sWhatsapp','chatMsgBn','chatMsgEn','sSchoolCode','sPemis','sFee','galSearch','teacherSearch','nTitle','nBody','eTitle','eTime','ePlace','eDesc','migToCustom','nitiNewBn','nitiNewEn','nitiNewCat','nitiSearch','driveUrl','driveToken','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows','tsConduct','tsText','trReason','trConduct','trText','admClass','admSession','admPrevSchool'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
+ ['sSchool','sSchoolEn','sSlogan','sSloganEn','sAddress','sEmail','sPhone','sFacebook','sWhatsapp','chatMsgBn','chatMsgEn','sSchoolCode','sPemis','sFee','galSearch','teacherSearch','nTitle','nBody','eTitle','eTime','ePlace','eDesc','migToCustom','nitiNewBn','nitiNewEn','nitiNewCat','nitiSearch','driveUrl','driveToken','aiOutput','aiChatInput','geminiKeyInput','adExam','adSession','admitRoutine','seatExam','seatSession','seatRoom','seatCols','seatRows','tsConduct','tsText','trReason','trConduct','trText','admClass','admSession','admPrevSchool'].forEach(function(id){var el=document.getElementById(id);if(el)keep[id]=el.value;});
  document.querySelectorAll('input[id^="mk-"],input[id^="pay-"]').forEach(function(el){keep[el.id]=el.value;});
  var formOpen=document.getElementById('studentFormCard').style.display!=='none';
  var editing=!!document.getElementById('fId').value;
@@ -1554,7 +1637,7 @@ function refreshAll(){
  var _sc=document.getElementById('schoolContact');
  _sc.textContent=_contact;_sc.style.display=_contact?'':'none';
  applyLogo();applySignature();
- fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}
+ fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}
  document.getElementById('sSchool').value=DB.settings.schoolName||'';
  document.getElementById('sSchoolEn').value=DB.settings.schoolNameEn||'';
  document.getElementById('sSlogan').value=DB.settings.slogan||DEFAULT_SLOGAN_BN;
@@ -5095,6 +5178,410 @@ function exportCSV(){
  });
  saveFile('student-list-'+today()+'.csv','\ufeff'+lines.join('\n'),'text/csv');
 }
+/* ===== v2.17.0 AI assistant: free templates + optional own Gemini key ===== */
+var GEMINI_KEY_STORAGE='schoolGeminiKeyV1';
+var AI_TOOL='notice',AI_FORM_KEY='';
+function aiBn(){return LANG!=='en';}
+function aiSchool(){try{return schoolDisplayName('appTitle');}catch(e){return aiBn()?'ইউরিকা কিন্ডারগার্টেন এ্যান্ড স্কুল':'Eureka Kindergarten & School';}}
+function aiAddr(){return (DB.settings&&DB.settings.address)||DEFAULT_ADDRESS;}
+function aiDate(v){return v?fmtDocDate(v):fmtDocDate(today());}
+function aiNum(v){return num(v);}
+function geminiKey(){try{return (localStorage.getItem(GEMINI_KEY_STORAGE)||'').trim();}catch(e){return '';}}
+var AI_CLASS_OPTS=function(){return STANDARD_CLASSES.map(function(c){return{v:c,bn:'শ্রেণি: '+c,en:'Class: '+c};});};
+var AI_TOOLS=[
+ {id:'notice',icon:'✎',color:'#16a34a',bn:'নোটিশ লেখো',en:'Write a notice',dBn:'এক ক্লিকে সুন্দর নোটিশ',dEn:'A neat notice in one click',
+  fields:[{id:'topic',bn:'নোটিশের বিষয় *',en:'Notice topic *',phBn:'যেমন: আগামীকাল স্কুল বন্ধ',phEn:'e.g. School closed tomorrow'},
+   {id:'date',type:'date',bn:'তারিখ',en:'Date'},
+   {id:'audience',type:'select',bn:'কার জন্য',en:'For whom',opts:[{v:'all',bn:'সকল শিক্ষার্থী ও অভিভাবক',en:'All students and guardians'},{v:'teachers',bn:'শিক্ষকবৃন্দ',en:'Teachers'},{v:'class',bn:'নির্দিষ্ট শ্রেণি',en:'A specific class'}]},
+   {id:'cls',bn:'শ্রেণি (নির্দিষ্ট হলে)',en:'Class (if specific)',phBn:'যেমন: পঞ্চম',phEn:'e.g. Class 5'},
+   {id:'details',type:'textarea',wide:1,bn:'বিস্তারিত লেখো',en:'Details',phBn:'যেমন: অনিবার্য কারণবশত আগামীকাল সকল কার্যক্রম বন্ধ থাকবে। পরের দিন থেকে নিয়মিত ক্লাস চলবে।',phEn:'Write the details here'}]},
+ {id:'question',icon:'?',color:'#2563eb',bn:'প্রশ্ন তৈরি',en:'Make questions',dBn:'শ্রেণি অনুযায়ী প্রশ্নপত্র',dEn:'Question paper by class',
+  fields:[{id:'cls',type:'select',bn:'শ্রেণি',en:'Class',opts:'classes'},
+   {id:'subject',bn:'বিষয় *',en:'Subject *',phBn:'যেমন: গণিত',phEn:'e.g. Mathematics'},
+   {id:'chapter',bn:'অধ্যায় / টপিক',en:'Chapter / topic',phBn:'যেমন: ভগ্নাংশ',phEn:'e.g. Fractions'},
+   {id:'qtype',type:'select',bn:'প্রশ্নের ধরন',en:'Question type',opts:[{v:'mixed',bn:'মিশ্র',en:'Mixed'},{v:'mcq',bn:'বহুনির্বাচনি',en:'Multiple choice'},{v:'short',bn:'সংক্ষিপ্ত',en:'Short'},{v:'creative',bn:'সৃজনশীল',en:'Creative'}]},
+   {id:'count',type:'number',bn:'কয়টি প্রশ্ন',en:'How many questions',def:'10'},
+   {id:'marks',type:'number',bn:'পূর্ণমান',en:'Full marks',def:'50'}]},
+ {id:'comment',icon:'★',color:'#d97706',bn:'ফলাফলের মন্তব্য',en:'Result comment',dBn:'রিপোর্ট কার্ডের মন্তব্য',dEn:'Report-card comment',
+  fields:[{id:'name',bn:'শিক্ষার্থীর নাম',en:'Student name',phBn:'যেমন: আরিফ',phEn:'e.g. Arif'},
+   {id:'cls',type:'select',bn:'শ্রেণি',en:'Class',opts:'classes'},
+   {id:'level',type:'select',bn:'ফলাফল কেমন',en:'Result level',opts:[{v:'excellent',bn:'অসাধারণ',en:'Excellent'},{v:'good',bn:'ভালো',en:'Good'},{v:'average',bn:'মোটামুটি',en:'Average'},{v:'weak',bn:'দুর্বল — যত্ন দরকার',en:'Weak — needs care'}]},
+   {id:'strength',bn:'ভালো দিক',en:'Strength',phBn:'যেমন: গণিতে খুব ভালো, নিয়মিত হাজির',phEn:'e.g. Great at maths, regular'},
+   {id:'improve',bn:'উন্নতির জায়গা',en:'Needs improvement',phBn:'যেমন: ইংরেজি পড়ায় আরও মনোযোগ',phEn:'e.g. More focus on English reading'}]},
+ {id:'caption',icon:'f',color:'#7c3aed',bn:'Facebook ক্যাপশন',en:'Facebook caption',dBn:'পোস্টের আকর্ষণীয় লেখা',dEn:'Attractive post text',
+  fields:[{id:'topic',bn:'পোস্টের বিষয় *',en:'Post topic *',phBn:'যেমন: ভর্তি চলছে',phEn:'e.g. Admission open'},
+   {id:'details',type:'textarea',wide:1,bn:'বিস্তারিত',en:'Details',phBn:'যেমন: প্লে থেকে দশম শ্রেণি পর্যন্ত ভর্তি চলছে',phEn:'Write the details'},
+   {id:'tone',type:'select',bn:'ভঙ্গি',en:'Tone',opts:[{v:'happy',bn:'আনন্দের',en:'Happy'},{v:'formal',bn:'আনুষ্ঠানিক',en:'Formal'},{v:'islamic',bn:'ইসলামিক শুভেচ্ছা',en:'Islamic greeting'}]}]},
+ {id:'letter',icon:'✉',color:'#db2777',bn:'চিঠি / দরখাস্ত',en:'Letter / application',dBn:'ছুটি ও অফিসিয়াল চিঠি',dEn:'Leave and official letters',
+  fields:[{id:'ltype',type:'select',bn:'চিঠির ধরন',en:'Letter type',opts:[{v:'leave',bn:'ছুটির দরখাস্ত',en:'Leave application'},{v:'guardian',bn:'অভিভাবকের চিঠি',en:'Letter to guardian'},{v:'official',bn:'অফিসিয়াল চিঠি',en:'Official letter'},{v:'recommend',bn:'সুপারিশপত্র',en:'Recommendation'}]},
+   {id:'from',bn:'কার পক্ষ থেকে / নাম',en:'From / name',phBn:'যেমন: মোঃ আরিফ সরকার',phEn:'Your name'},
+   {id:'to',bn:'কার কাছে',en:'To whom',phBn:'যেমন: প্রধান শিক্ষক',phEn:'e.g. Head Teacher'},
+   {id:'subject',bn:'বিষয় *',en:'Subject *',phBn:'যেমন: তিন দিনের ছুটির আবেদন',phEn:'e.g. Application for three days leave'},
+   {id:'date',type:'date',bn:'তারিখ',en:'Date'},
+   {id:'details',type:'textarea',wide:1,bn:'কারণ / বিস্তারিত',en:'Reason / details',phBn:'যেমন: অসুস্থতার কারণে…',phEn:'Write the reason'}]},
+ {id:'quiz',icon:'Q',color:'#0891b2',bn:'কুইজ তৈরি',en:'Make a quiz',dBn:'প্রতিদিনের কুইজ প্রশ্ন',dEn:'Daily quiz questions',
+  fields:[{id:'topic',bn:'বিষয় / টপিক *',en:'Subject / topic *',phBn:'যেমন: বাংলাদেশের জাতীয় বিষয়',phEn:'e.g. National symbols of Bangladesh'},
+   {id:'cls',type:'select',bn:'শ্রেণি',en:'Class',opts:'classes'},
+   {id:'count',type:'number',bn:'কয়টি প্রশ্ন',en:'How many questions',def:'5'}]},
+ {id:'lesson',icon:'☰',color:'#ea580c',bn:'পাঠ পরিকল্পনা',en:'Lesson plan',dBn:'শিক্ষকের লেসন প্ল্যান',dEn:'Teacher lesson plan',
+  fields:[{id:'cls',type:'select',bn:'শ্রেণি',en:'Class',opts:'classes'},
+   {id:'subject',bn:'বিষয় *',en:'Subject *',phBn:'যেমন: বাংলা',phEn:'e.g. Bangla'},
+   {id:'chapter',bn:'অধ্যায় / পাঠ *',en:'Chapter / lesson *',phBn:'যেমন: আমার বাড়ি',phEn:'e.g. My home'},
+   {id:'duration',type:'select',bn:'সময়',en:'Duration',opts:[{v:'40',bn:'৪০ মিনিট',en:'40 minutes'},{v:'45',bn:'৪৫ মিনিট',en:'45 minutes'},{v:'60',bn:'৬০ মিনিট',en:'60 minutes'}]},
+   {id:'objective',type:'textarea',wide:1,bn:'শিখনফল (চাইলে)',en:'Learning outcomes (optional)',phBn:'শিক্ষার্থীরা যা শিখবে…',phEn:'What students will learn'}]},
+ {id:'guardian',icon:'✆',color:'#059669',bn:'অভিভাবক বার্তা',en:'Guardian message',dBn:'WhatsApp / SMS বার্তা',dEn:'WhatsApp / SMS message',
+  fields:[{id:'gtype',type:'select',bn:'বার্তার ধরন',en:'Message type',opts:[{v:'notice',bn:'সাধারণ নোটিশ',en:'General notice'},{v:'fee',bn:'বেতন বকেয়া',en:'Fee due'},{v:'absent',bn:'অনুপস্থিত',en:'Absent'},{v:'exam',bn:'পরীক্ষা',en:'Exam'},{v:'holiday',bn:'ছুটি',en:'Holiday'},{v:'meeting',bn:'অভিভাবক সমাবেশ',en:'Guardian meeting'}]},
+   {id:'date',type:'date',bn:'তারিখ',en:'Date'},
+   {id:'details',type:'textarea',wide:1,bn:'বিস্তারিত',en:'Details',phBn:'যেমন: সকাল ১০টায় স্কুল প্রাঙ্গণে',phEn:'Write the details'}]}
+];
+function aiToolDef(id){return AI_TOOLS.find(function(x){return x.id===id;})||AI_TOOLS[0];}
+function aiSetText(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function renderAiPage(){
+ var bn=aiBn();
+ aiSetText('aiNavLabel',bn?'AI সহায়ক':'AI Assistant');
+ aiSetText('aiNavLabelM',bn?'AI সহায়ক':'AI');
+ aiSetText('aiNewBadge',bn?'নতুন':'New');
+ aiSetText('aiTitle',bn?'AI সহায়ক':'AI Assistant');
+ aiSetText('aiNote',bn?'এক ক্লিকে লেখালেখির কাজ সহজে — নোটিশ, প্রশ্ন, ক্যাপশন, চিঠি আরও অনেক কিছু। টেমপ্লেট ফ্রি, ইন্টারনেট ছাড়াই চলবে।':'Writing made easy — notices, questions, captions, letters and more. Templates are free and work offline.');
+ aiSetText('aiFreePill',bn?'ফ্রি টেমপ্লেট + নিজের Gemini Key':'Free templates + your Gemini Key');
+ aiSetText('aiGenBtn',bn?'তৈরি করো':'Generate');
+ aiSetText('aiClearBtn',bn?'মুছে ফেলো':'Clear');
+ aiSetText('aiOutputLabel',bn?'তৈরি লেখা (চাইলে বদলে নাও)':'Generated text (edit if you like)');
+ aiSetText('aiCopyBtn',bn?'কপি করো':'Copy');
+ aiSetText('aiDownloadBtn',bn?'ডাউনলোড':'Download');
+ aiSetText('aiPrintBtn',bn?'প্রিন্ট':'Print');
+ aiSetText('aiSaveNoticeBtn',bn?'নোটিশ হিসেবে সেভ করো':'Save as notice');
+ aiSetText('aiToMsgBtn',bn?'বার্তা পাঠাও-তে নাও':'Take to Send Message');
+ aiSetText('aiImproveBtn',bn?'Gemini দিয়ে সুন্দর করো':'Polish with Gemini');
+ aiSetText('aiChatTitle',bn?'AI-এর সাথে কথা বলুন':'Chat with AI');
+ aiSetText('aiChatSendBtn',bn?'পাঠাও':'Send');
+ aiSetText('aiKeySettingsBtn',bn?'Settings-এ Gemini Key বসাও':'Add Gemini Key in Settings');
+ aiSetText('aiStudioLink',bn?'AI Studio থেকে ফ্রি Key নাও':'Get a free Key from AI Studio');
+ var ci=document.getElementById('aiChatInput');
+ if(ci)ci.placeholder=bn?'এখানে লিখুন… যেমন: আগামীকাল স্কুল বন্ধের নোটিশ লিখে দাও':'Type here… e.g. Write a notice: school closed tomorrow';
+ /* settings card */
+ aiSetText('geminiTitle',bn?'AI সহায়ক — Gemini Key':'AI Assistant — Gemini Key');
+ aiSetText('geminiNote',bn?'AI চ্যাটে আসল AI উত্তর পেতে নিজের Gemini API Key বসাও। Key শুধু এই ডিভাইসেই সেভ থাকবে — ব্যাকআপে, অনলাইনে বা অন্য কোথাও যাবে না। Key না থাকলেও ফ্রি টেমপ্লেটগুলো চলবে।':'Add your own Gemini API Key for real AI chat answers. The key stays only on this device — never in backup or online. Free templates work without a key.');
+ aiSetText('geminiKeyLabel','Gemini API Key');
+ aiSetText('geminiSaveBtn',bn?'Key সেভ করো':'Save key');
+ aiSetText('geminiRemoveBtn',bn?'Key মুছে ফেলো':'Remove key');
+ aiSetText('geminiStudioLink',bn?'AI Studio থেকে ফ্রি Key নাও':'Get a free Key from AI Studio');
+ var gi=document.getElementById('geminiKeyInput');
+ if(gi&&document.activeElement!==gi&&!gi.value&&geminiKey())gi.value=geminiKey();
+ aiGeminiStatus();
+ /* tool grid */
+ var grid=document.getElementById('aiToolGrid');
+ if(grid)grid.innerHTML=AI_TOOLS.map(function(x){
+  return '<button type="button" class="aiCard'+(x.id===AI_TOOL?' on':'')+'" style="--aiC:'+x.color+'" onclick="aiPickTool(\''+x.id+'\')">'
+   +'<span class="aiIcon">'+esc(x.icon)+'</span><span><b>'+esc(bn?x.bn:x.en)+'</b><small>'+esc(bn?x.dBn:x.dEn)+'</small></span></button>';
+ }).join('');
+ var def=aiToolDef(AI_TOOL);
+ aiSetText('aiToolTitle',bn?def.bn:def.en);
+ aiSetText('aiToolDesc',bn?def.dBn:def.dEn);
+ var key=AI_TOOL+'|'+LANG;
+ if(key!==AI_FORM_KEY){AI_FORM_KEY=key;aiRenderForm(def);}
+ var sn=document.getElementById('aiSaveNoticeBtn');if(sn)sn.style.display=(AI_TOOL==='notice')?'':'none';
+ var tm=document.getElementById('aiToMsgBtn');if(tm)tm.style.display=(AI_TOOL==='guardian')?'':'none';
+ var im=document.getElementById('aiImproveBtn');if(im)im.style.display=geminiKey()?'':'none';
+ aiChatNote();
+}
+function aiRenderForm(def){
+ var bn=aiBn(),box=document.getElementById('aiForm');if(!box)return;
+ var keep={};
+ box.querySelectorAll('[id^="ai-f-"]').forEach(function(el){keep[el.id]=el.value;});
+ box.innerHTML=def.fields.map(function(f){
+  var id='ai-f-'+f.id,label=esc(bn?f.bn:f.en),val=keep[id]!=null?keep[id]:(f.def||'');
+  var inner='';
+  if(f.type==='select'){
+   var opts=(f.opts==='classes')?AI_CLASS_OPTS():f.opts;
+   inner='<select id="'+id+'">'+opts.map(function(o){return '<option value="'+esc(o.v)+'"'+(String(o.v)===String(val)?' selected':'')+'>'+esc(bn?o.bn:o.en)+'</option>';}).join('')+'</select>';
+  }else if(f.type==='textarea'){
+   inner='<textarea id="'+id+'" rows="3" placeholder="'+esc(bn?(f.phBn||''):(f.phEn||''))+'">'+esc(val)+'</textarea>';
+  }else{
+   inner='<input id="'+id+'" type="'+(f.type||'text')+'" value="'+esc(val)+'" placeholder="'+esc(bn?(f.phBn||''):(f.phEn||''))+'"'+(f.type==='number'?' inputmode="numeric" min="1" max="100"':'')+'>';
+  }
+  return '<div'+(f.wide?' class="wide"':'')+'><label>'+label+'</label>'+inner+'</div>';
+ }).join('');
+}
+function aiPickTool(id){AI_TOOL=id;renderAiPage();var c=document.getElementById('aiToolCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});}
+function aiClearForm(){
+ document.querySelectorAll('#aiForm [id^="ai-f-"]').forEach(function(el){if(el.tagName!=='SELECT')el.value='';});
+ var o=document.getElementById('aiOutput');if(o)o.value='';
+ aiStatus('');
+}
+function aiStatus(msg){aiSetText('aiStatus',msg||'');}
+function aiV(id){var el=document.getElementById('ai-f-'+id);return el?String(el.value||'').trim():'';}
+function aiClsName(v){if(!v)return '';return aiBn()?(isNaN(Number(v))?v:bnNum(v)+'ম শ্রেণি'):('Class '+v);}
+function aiGenerate(){
+ var out='';
+ try{out=AI_GEN[AI_TOOL]();}catch(e){out='';}
+ var el=document.getElementById('aiOutput');
+ if(el){el.value=out;el.focus();}
+ aiStatus(out?(aiBn()?'তৈরি হয়ে গেছে। চাইলে লেখাটা বদলে নাও, তারপর কপি / ডাউনলোড / প্রিন্ট করো।':'Done. Edit if you like, then copy / download / print.'):'');
+ return out;
+}
+var AI_GEN={
+ notice:function(){
+  var bn=aiBn(),topic=aiV('topic')||(bn?'জরুরি নোটিশ':'Important notice'),date=aiV('date'),det=aiV('details'),aud=aiV('audience'),cls=aiV('cls');
+  if(bn){
+   var who=aud==='teachers'?'সম্মানিত শিক্ষকবৃন্দ':(aud==='class'&&cls?aiClsName(cls)+'র সকল শিক্ষার্থী ও অভিভাবকবৃন্দ':'সকল শিক্ষার্থী ও সম্মানিত অভিভাবকবৃন্দ');
+   return 'নোটিশ\n'+aiSchool()+'\n'+aiAddr()+'\nতারিখ: '+aiDate(date)+'\n\nবিষয়: '+topic+'\n\n'+who+',\nআসসালামু আলাইকুম। '+(det||topic+' সম্পর্কে সবাইকে জানানো যাচ্ছে।')+'\n\nসকলের সহযোগিতা কামনা করছি।\n\nধন্যবাদান্তে,\nপ্রধান শিক্ষক\n'+aiSchool();
+  }
+  var whoEn=aud==='teachers'?'Dear teachers':(aud==='class'&&cls?'Dear students and guardians of '+aiClsName(cls):'Dear students and guardians');
+  return 'NOTICE\n'+aiSchool()+'\n'+aiAddr()+'\nDate: '+aiDate(date)+'\n\nSubject: '+topic+'\n\n'+whoEn+',\nAssalamu alaikum. '+(det||('This is to inform everyone about: '+topic+'.'))+'\n\nThank you for your cooperation.\n\nHead Teacher\n'+aiSchool();
+ },
+ question:function(){
+  var bn=aiBn(),cls=aiV('cls'),sub=aiV('subject')||(bn?'বিষয়':'Subject'),ch=aiV('chapter'),type=aiV('qtype');
+  var count=Math.max(1,Math.min(50,Number(aiV('count'))||10)),marks=Number(aiV('marks'))||50;
+  var topic=ch||sub,lines=[],i;
+  var head=bn?(aiSchool()+'\n'+aiClsName(cls)+' — '+sub+(ch?' ('+ch+')':'')+'\nপূর্ণমান: '+aiNum(marks)+'    সময়: '+aiNum(Math.max(30,marks))+' মিনিট\n')
+             :(aiSchool()+'\n'+aiClsName(cls)+' — '+sub+(ch?' ('+ch+')':'')+'\nFull marks: '+marks+'    Time: '+Math.max(30,marks)+' minutes\n');
+  var mcqBn=['"'+topic+'" বলতে কী বোঝায়?','নিচের কোনটি "'+topic+'" এর সঠিক উদাহরণ?','"'+topic+'" সম্পর্কে সঠিক তথ্য কোনটি?','"'+topic+'" এর প্রধান বৈশিষ্ট্য কোনটি?','কোনটি "'+topic+'" এর সঙ্গে সম্পর্কিত নয়?'];
+  var shortBn=['"'+topic+'" কাকে বলে? উদাহরণ দাও।','"'+topic+'" এর দুটি বৈশিষ্ট্য লেখো।','"'+topic+'" কেন গুরুত্বপূর্ণ? সংক্ষেপে লেখো।','"'+topic+'" এর একটি উদাহরণ ব্যাখ্যা করো।','"'+topic+'" সম্পর্কে যা জানো লেখো।'];
+  var creBn=['উদ্দীপক: শিক্ষক ক্লাসে "'+topic+'" নিয়ে আলোচনা করলেন।\nক) "'+topic+'" কাকে বলে?\nখ) উদ্দীপকের আলোকে ব্যাখ্যা করো।\nগ) নিজের ভাষায় উদাহরণ দাও।\nঘ) "'+topic+'" এর গুরুত্ব বিশ্লেষণ করো।'];
+  var mcqEn=['What does "'+topic+'" mean?','Which is a correct example of "'+topic+'"?','Which statement about "'+topic+'" is correct?','What is the main feature of "'+topic+'"?','Which is NOT related to "'+topic+'"?'];
+  var shortEn=['Define "'+topic+'" with an example.','Write two features of "'+topic+'".','Why is "'+topic+'" important? Write briefly.','Explain one example of "'+topic+'".','Write what you know about "'+topic+'".'];
+  var creEn=['Stimulus: The teacher discussed "'+topic+'" in class.\na) Define "'+topic+'".\nb) Explain with reference to the stimulus.\nc) Give an example in your own words.\nd) Analyse the importance of "'+topic+'".'];
+  function pick(arr,i){return arr[i%arr.length];}
+  for(i=1;i<=count;i++){
+   var kind=type==='mixed'?(i%3===1?'mcq':(i%3===2?'short':'creative')):type;
+   var q=kind==='mcq'?pick(bn?mcqBn:mcqEn,i-1):(kind==='short'?pick(bn?shortBn:shortEn,i-1):pick(bn?creBn:creEn,i-1));
+   lines.push(aiNum(i)+'. '+q);
+   if(kind==='mcq')lines.push(bn?'   ক) ______   খ) ______   গ) ______   ঘ) ______':'   a) ______   b) ______   c) ______   d) ______');
+  }
+  return head+'\n'+lines.join('\n')+'\n\n'+(bn?'— শুভকামনা রইল। উত্তর নিজের ভাষায়, পরিষ্কার করে লেখো।':'— Best of luck. Write answers clearly in your own words.');
+ },
+ comment:function(){
+  var bn=aiBn(),name=aiV('name'),level=aiV('level'),str=aiV('strength'),imp=aiV('improve');
+  var who=name||(bn?'শিক্ষার্থী':'The student');
+  if(bn){
+   var main={excellent:who+' অত্যন্ত মেধাবী ও পরিশ্রমী। ফলাফল অসাধারণ, এ ধারা ধরে রাখতে হবে।',
+    good:who+' ভালো ফলাফল করেছে। নিয়মিত পড়াশোনা করলে আরও এগিয়ে যাবে, ইনশাআল্লাহ।',
+    average:who+' মোটামুটি ফলাফল করেছে। একটু বেশি মনোযোগ ও নিয়মিত অনুশীলন করলেই ভালো করা সম্ভব।',
+    weak:who+'-এর ফলাফলে আরও যত্ন দরকার। বাসায় নিয়মিত পড়ার অভ্যাস ও অভিভাবকের নজরদারি জরুরি।'}[level]||'';
+   return main+(str?' ভালো দিক: '+str+'।':'')+(imp?' উন্নতির জন্য: '+imp+'।':'')+' আমরা তার উজ্জ্বল ভবিষ্যৎ কামনা করি।';
+  }
+  var mainEn={excellent:who+' is very talented and hardworking. Excellent result — keep it up.',
+   good:who+' has done well. Regular study will take them further, InshaAllah.',
+   average:who+' has an average result. A little more focus and regular practice will bring improvement.',
+   weak:who+' needs more care in studies. Regular study at home and guardian attention are important.'}[level]||'';
+  return mainEn+(str?' Strength: '+str+'.':'')+(imp?' To improve: '+imp+'.':'')+' We wish them a bright future.';
+ },
+ caption:function(){
+  var bn=aiBn(),topic=aiV('topic')||(bn?'আজকের খবর':'Today at our school'),det=aiV('details'),tone=aiV('tone');
+  if(bn){
+   var open=tone==='islamic'?'আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ। 🌿':(tone==='formal'?'সম্মানিত অভিভাবক ও শুভাকাঙ্ক্ষীবৃন্দ,':'আনন্দের সাথে জানাচ্ছি! 🎉');
+   return open+'\n\n'+topic+(det?'\n\n'+det:'')+'\n\n'+aiSchool()+'\n'+aiAddr()+'\nবাস্তবমুখী সৃজনশীল শিক্ষা ব্যবস্থাই আমাদের মূল লক্ষ্য।\n\n#ইউরিকা_কিন্ডারগার্টেন_এ্যান্ড_স্কুল #EurekaKindergartenAndSchool #সরিষাবাড়ী #জামালপুর';
+  }
+  var openEn=tone==='islamic'?'Assalamu alaikum wa rahmatullah. 🌿':(tone==='formal'?'Dear guardians and well-wishers,':'We are happy to share! 🎉');
+  return openEn+'\n\n'+topic+(det?'\n\n'+det:'')+'\n\n'+aiSchool()+'\n'+aiAddr()+'\n\n#EurekaKindergartenAndSchool #Sarishabari #Jamalpur';
+ },
+ letter:function(){
+  var bn=aiBn(),type=aiV('ltype'),from=aiV('from'),to=aiV('to'),sub=aiV('subject')||(bn?'আবেদন':'Application'),date=aiV('date'),det=aiV('details');
+  if(bn){
+   var body={leave:'বিনীত নিবেদন এই যে, '+(det||'ব্যক্তিগত কারণে')+' আমাকে ছুটি মঞ্জুর করার জন্য অনুরোধ করছি। ছুটিকালীন পড়াশোনার ক্ষতি পুষিয়ে নেওয়ার চেষ্টা করব, ইনশাআল্লাহ।',
+    guardian:'আপনার সন্তানের বিষয়ে জানানো যাচ্ছে যে, '+(det||'বিষয়টি আপনার নজরে আনা প্রয়োজন মনে করছি।')+' এ বিষয়ে আপনার সহযোগিতা কামনা করছি।',
+    official:'উপরোক্ত বিষয়ে জানানো যাচ্ছে যে, '+(det||'প্রয়োজনীয় ব্যবস্থা গ্রহণের অনুরোধ করছি।')+' আপনার সদয় দৃষ্টি ও সহযোগিতা কামনা করছি।',
+    recommend:'আমি প্রত্যয়ন করছি যে, '+(from||'উক্ত ব্যক্তি')+' '+(det||'আমার পরিচিত ও সৎ চরিত্রের অধিকারী।')+' তার সার্বিক মঙ্গল কামনা করি।'}[type]||det;
+   return 'তারিখ: '+aiDate(date)+'\nবরাবর,\n'+(to||'প্রধান শিক্ষক')+'\n'+aiSchool()+'\n'+aiAddr()+'\n\nবিষয়: '+sub+'।\n\nজনাব,\n'+body+'\n\nঅতএব, মহোদয়ের নিকট বিনীত প্রার্থনা, বিষয়টি সদয় বিবেচনা করবেন।\n\nবিনীত নিবেদক,\n'+(from||'____________');
+  }
+  var bodyEn={leave:'I respectfully request leave because '+(det||'of a personal reason')+'. I will try to make up the missed lessons, InshaAllah.',
+   guardian:'This is to inform you about your child: '+(det||'the matter needs your attention.')+' Your cooperation is requested.',
+   official:'Regarding the above subject, '+(det||'necessary action is requested.')+' Your kind attention and cooperation are requested.',
+   recommend:'I certify that '+(from||'the person')+' '+(det||'is known to me and of good character.')+' I wish them all the best.'}[type]||det;
+  return 'Date: '+aiDate(date)+'\nTo,\n'+(to||'The Head Teacher')+'\n'+aiSchool()+'\n'+aiAddr()+'\n\nSubject: '+sub+'.\n\nSir/Madam,\n'+bodyEn+'\n\nI therefore request you to kindly consider the matter.\n\nYours faithfully,\n'+(from||'____________');
+ },
+ quiz:function(){
+  var bn=aiBn(),topic=aiV('topic')||(bn?'সাধারণ জ্ঞান':'General knowledge'),cls=aiV('cls');
+  var count=Math.max(1,Math.min(20,Number(aiV('count'))||5)),lines=[],i;
+  var qsBn=['"'+topic+'" সম্পর্কে সঠিক উত্তর কোনটি?','নিচের কোনটি "'+topic+'" এর সঙ্গে মেলে?','"'+topic+'" নিয়ে কোন তথ্যটি ঠিক?','"'+topic+'" এর সবচেয়ে পরিচিত উদাহরণ কোনটি?','কোনটি "'+topic+'" নয়?'];
+  var qsEn=['Which answer about "'+topic+'" is correct?','Which one matches "'+topic+'"?','Which fact about "'+topic+'" is right?','What is the best-known example of "'+topic+'"?','Which is NOT "'+topic+'"?'];
+  lines.push(bn?('আজকের কুইজ — '+topic+(cls?' ('+aiClsName(cls)+')':'')+'\nসঠিক উত্তরটি কমেন্টে লেখো! 👇')
+               :("Today's quiz — "+topic+(cls?' ('+aiClsName(cls)+')':'')+'\nWrite the correct answer in the comments! 👇'));
+  for(i=1;i<=count;i++){
+   lines.push('\n'+aiNum(i)+'. '+(bn?qsBn:qsEn)[(i-1)%5]);
+   lines.push(bn?'ক) ______\nখ) ______\nগ) ______\nঘ) ______':'a) ______\nb) ______\nc) ______\nd) ______');
+  }
+  lines.push('\n'+(bn?'— '+aiSchool():'— '+aiSchool()));
+  lines.push(bn?'\n[শিক্ষকের জন্য: সঠিক উত্তর এখানে লিখে রাখো — ১)  ২)  ৩) ]':'\n[For the teacher: write the correct answers here — 1)  2)  3) ]');
+  return lines.join('\n');
+ },
+ lesson:function(){
+  var bn=aiBn(),cls=aiV('cls'),sub=aiV('subject')||(bn?'বিষয়':'Subject'),ch=aiV('chapter')||(bn?'আজকের পাঠ':'Today\'s lesson'),dur=aiV('duration')||'40',obj=aiV('objective');
+  if(bn)return 'পাঠ পরিকল্পনা\n'+aiSchool()+'\nশ্রেণি: '+aiClsName(cls)+'    বিষয়: '+sub+'    সময়: '+aiNum(dur)+' মিনিট\nপাঠ: '+ch+'\n\nশিখনফল:\n'+(obj||'• শিক্ষার্থীরা "'+ch+'" সম্পর্কে জানতে ও বলতে পারবে।\n• উদাহরণ দিয়ে ব্যাখ্যা করতে পারবে।')+'\n\nপাঠদান ধাপ:\n১) ভূমিকা ('+aiNum(5)+' মিনিট): আগের পাঠের প্রশ্ন ও আজকের পাঠের পরিচিতি।\n২) মূল পাঠ ('+aiNum(Math.max(15,Number(dur)-20))+' মিনিট): বোর্ডে লিখে উদাহরণসহ বোঝানো, শিক্ষার্থীদের প্রশ্ন করা।\n৩) অনুশীলন ('+aiNum(10)+' মিনিট): জোড়ায়/একক কাজ, খাতায় লেখা।\n৪) মূল্যায়ন ও সারসংক্ষেপ ('+aiNum(5)+' মিনিট): মৌখিক প্রশ্ন, বাড়ির কাজ দেওয়া।\n\nউপকরণ: বোর্ড, চক/মার্কার, পাঠ্যবই, ছবি/চার্ট।\nবাড়ির কাজ: "'+ch+'" থেকে ৫টি প্রশ্নের উত্তর লিখে আনা।';
+  return 'Lesson Plan\n'+aiSchool()+'\nClass: '+aiClsName(cls)+'    Subject: '+sub+'    Duration: '+dur+' minutes\nLesson: '+ch+'\n\nLearning outcomes:\n'+(obj||'• Students will know and talk about "'+ch+'".\n• Students will explain with examples.')+'\n\nSteps:\n1) Introduction (5 min): recap questions and introduce today\'s lesson.\n2) Main lesson ('+Math.max(15,Number(dur)-20)+' min): explain on the board with examples, ask questions.\n3) Practice (10 min): pair/individual work in notebooks.\n4) Assessment and summary (5 min): oral questions, set homework.\n\nMaterials: board, marker, textbook, pictures/chart.\nHomework: write answers to 5 questions from "'+ch+'".';
+ },
+ guardian:function(){
+  var bn=aiBn(),type=aiV('gtype'),date=aiV('date'),det=aiV('details');
+  var d=date?aiDate(date):(bn?'[তারিখ]':'[date]');
+  if(bn){
+   var body={notice:'{নাম}-এর অভিভাবককে জানানো যাচ্ছে যে, '+(det||'[নোটিশ এখানে লেখো]')+'।',
+    fee:'{নাম} (শ্রেণি {শ্রেণি}, রোল {রোল})-এর বেতন বকেয়া {বকেয়া}। অনুগ্রহ করে দ্রুত পরিশোধ করুন।'+(det?' '+det:''),
+    absent:'{নাম} (শ্রেণি {শ্রেণি}, রোল {রোল}) আজ স্কুলে অনুপস্থিত। কারণ জানালে ভালো হয়।'+(det?' '+det:''),
+    exam:'{নাম} (শ্রেণি {শ্রেণি}, রোল {রোল})-এর পরীক্ষা শুরু হবে '+d+' থেকে। রুটিন স্কুল থেকে নিয়ে যাবেন।'+(det?' '+det:''),
+    holiday:d+' স্কুল ছুটি থাকবে।'+(det?' '+det:'')+' পরের দিন থেকে নিয়মিত ক্লাস চলবে, ইনশাআল্লাহ।',
+    meeting:d+' অভিভাবক সমাবেশ অনুষ্ঠিত হবে। {নাম}-এর অভিভাবককে উপস্থিত থাকার অনুরোধ করা হলো।'+(det?' '+det:'')}[type]||det;
+   return 'আসসালামু আলাইকুম। '+body+' — '+aiSchool();
+  }
+  var bodyEn={notice:'Notice for the guardian of {name}: '+(det||'[write the notice here]')+'.',
+   fee:'{name} (class {class}, roll {roll}) has fee due {due}. Please pay soon.'+(det?' '+det:''),
+   absent:'{name} (class {class}, roll {roll}) is absent today. Please let us know the reason.'+(det?' '+det:''),
+   exam:'Exams for {name} (class {class}, roll {roll}) start on '+d+'. Please collect the routine from school.'+(det?' '+det:''),
+   holiday:'School will be closed on '+d+'.'+(det?' '+det:'')+' Classes resume the next day, InshaAllah.',
+   meeting:'A guardian meeting will be held on '+d+'. The guardian of {name} is requested to attend.'+(det?' '+det:'')}[type]||det;
+  return 'Assalamu alaikum. '+bodyEn+' — '+aiSchool();
+ }
+};
+function aiOutputText(){var el=document.getElementById('aiOutput');return el?el.value.trim():'';}
+async function aiCopyOutput(){
+ var txt=aiOutputText();if(!txt){aiStatus(aiBn()?'আগে লেখা তৈরি করো।':'Generate text first.');return;}
+ try{await navigator.clipboard.writeText(txt);aiStatus(aiBn()?'কপি হয়েছে।':'Copied.');}
+ catch(e){var el=document.getElementById('aiOutput');el.focus();el.select();try{document.execCommand('copy');aiStatus(aiBn()?'কপি হয়েছে।':'Copied.');}catch(e2){aiStatus(aiBn()?'কপি হয়নি — লেখাটা সিলেক্ট করে কপি করো।':'Copy failed — select the text and copy.');}}
+}
+function aiDownloadOutput(){
+ var txt=aiOutputText();if(!txt){aiStatus(aiBn()?'আগে লেখা তৈরি করো।':'Generate text first.');return;}
+ saveFile('ai-'+AI_TOOL+'-'+today()+'.txt',txt,'text/plain');
+ aiStatus(aiBn()?'ডাউনলোড হচ্ছে।':'Downloading.');
+}
+function aiPrintOutput(){
+ var txt=aiOutputText();if(!txt){aiStatus(aiBn()?'আগে লেখা তৈরি করো।':'Generate text first.');return;}
+ doPrint('<div style="max-width:760px;margin:0 auto;font-family:inherit;color:#111">'
+  +'<div style="text-align:center;border-bottom:3px solid #0b6e3c;padding-bottom:10px;margin-bottom:18px">'
+  +'<div style="font-style:italic;font-size:13px">'+esc(schoolSlogan())+'</div>'
+  +'<div style="font-size:24px;font-weight:800;color:#0b6e3c">'+esc(aiSchool())+'</div>'
+  +'<div style="font-size:14px">'+esc(aiAddr())+'</div></div>'
+  +'<div style="white-space:pre-wrap;line-height:1.8;font-size:16px">'+esc(txt)+'</div></div>');
+}
+async function aiSaveAsNotice(){
+ var txt=aiOutputText();if(!txt){aiStatus(aiBn()?'আগে নোটিশ তৈরি করো।':'Generate the notice first.');return;}
+ var title=aiV('topic')||(aiBn()?'নোটিশ':'Notice');
+ try{
+  await withBusy(t('savingSettings'),async function(){
+   await sbApi('notices',{method:'POST',body:{title:title,body:txt,date:aiV('date')||today()},prefer:'return=minimal'});
+   await refreshData();
+  });
+  aiStatus(aiBn()?'নোটিশ সেভ হয়েছে — ড্যাশবোর্ড আর পোর্টালে দেখাবে।':'Notice saved — it will show on the dashboard and portal.');
+ }catch(e){aiStatus(DB.noticesMissing?t('neNeedsSql'):(aiBn()?'নোটিশ সেভ হয়নি। আবার চেষ্টা করো।':'Could not save the notice. Try again.'));}
+}
+function aiSendToMessages(){
+ var txt=aiOutputText();if(!txt){aiStatus(aiBn()?'আগে বার্তা তৈরি করো।':'Generate the message first.');return;}
+ showPage('messages');
+ var el=document.getElementById('msgText');if(el)el.value=txt;
+ try{renderMsgQueue();}catch(e){}
+}
+/* ---- Gemini key (device only) ---- */
+function aiGeminiStatus(){
+ var st=document.getElementById('geminiStatus');if(!st)return;
+ st.textContent=geminiKey()
+  ?(aiBn()?'Key সেভ আছে এই ডিভাইসে। AI চ্যাটে আসল AI উত্তর আসবে।':'Key saved on this device. AI chat will give real AI answers.')
+  :(aiBn()?'এখনো Key বসানো হয়নি। টেমপ্লেট ফ্রি চলবে, চ্যাটে টেমপ্লেট উত্তর আসবে।':'No key yet. Templates are free; chat will reply from templates.');
+}
+function saveGeminiKey(){
+ var el=document.getElementById('geminiKeyInput'),v=el?el.value.trim():'';
+ if(!v){alert(aiBn()?'আগে Key বসাও।':'Paste the key first.');return;}
+ try{localStorage.setItem(GEMINI_KEY_STORAGE,v);}catch(e){}
+ renderAiPage();
+ alert(aiBn()?'Key সেভ হয়েছে। শুধু এই ডিভাইসেই থাকবে।':'Key saved. It stays only on this device.');
+}
+function removeGeminiKey(){
+ try{localStorage.removeItem(GEMINI_KEY_STORAGE);}catch(e){}
+ var el=document.getElementById('geminiKeyInput');if(el)el.value='';
+ renderAiPage();
+ alert(aiBn()?'Key মুছে ফেলা হয়েছে।':'Key removed.');
+}
+function aiChatNote(){
+ var el=document.getElementById('aiChatNote');if(!el)return;
+ el.textContent=geminiKey()
+  ?(aiBn()?'Gemini Key বসানো আছে — আসল AI উত্তর আসবে। ইন্টারনেট লাগবে।':'Gemini Key is set — real AI answers. Internet needed.')
+  :(aiBn()?'এখন টেমপ্লেট উত্তর আসবে (ফ্রি)। আসল AI চাইলে Settings-এ নিজের Gemini Key বসাও — AI Studio থেকে ফ্রি পাওয়া যায়।':'Template answers for now (free). For real AI, add your Gemini Key in Settings — free from AI Studio.');
+}
+async function aiGeminiAsk(prompt){
+ var key=geminiKey();
+ if(!key)throw new Error('no-key');
+ var system='You are the AI assistant of '+aiSchool()+', '+aiAddr()+'. Slogan: '+schoolSlogan()
+  +' Help with school writing: notices, questions, captions, letters, lesson plans, guardian messages. '
+  +(aiBn()?'Reply in simple, clear Bangla (Bengali script) unless the user writes in English.':'Reply in simple, clear English unless the user writes in Bangla.')
+  +' Keep it practical and ready to copy. Never invent fees, dates or results that were not given.';
+ var res;
+ try{
+  res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','x-goog-api-key':key},
+   body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:prompt}]}]})
+  });
+ }catch(e){throw new Error('network');}
+ if(res.status===400||res.status===401||res.status===403)throw new Error('bad-key');
+ if(res.status===429)throw new Error('quota');
+ if(!res.ok)throw new Error('http-'+res.status);
+ var data=await res.json();
+ var parts=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts;
+ var txt=parts?parts.map(function(x){return x.text||'';}).join('').trim():'';
+ if(!txt)throw new Error('empty');
+ return txt;
+}
+function aiGeminiErrorText(e){
+ var bn=aiBn(),m=String(e&&e.message||'');
+ if(m==='bad-key')return bn?'Gemini Key ঠিক নেই মনে হচ্ছে। Settings-এ গিয়ে Key আবার বসাও, অথবা AI Studio থেকে নতুন Key নাও।':'The Gemini Key looks wrong. Re-add it in Settings, or get a new key from AI Studio.';
+ if(m==='quota')return bn?'আজকের ফ্রি Gemini সীমা শেষ। পরে আবার চেষ্টা করো — টেমপ্লেটগুলো এখনো ফ্রি চলবে।':'Today\'s free Gemini limit is finished. Try later — templates still work free.';
+ if(m==='network')return bn?'ইন্টারনেট পাওয়া যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করো।':'No internet. Turn on the internet and try again.';
+ return bn?'AI উত্তর দিতে পারেনি। একটু পরে আবার চেষ্টা করো।':'AI could not answer. Please try again in a bit.';
+}
+async function aiImproveOutput(){
+ var txt=aiOutputText();if(!txt){aiStatus(aiBn()?'আগে লেখা তৈরি করো।':'Generate text first.');return;}
+ aiStatus(aiBn()?'Gemini সুন্দর করছে…':'Polishing with Gemini…');
+ try{
+  var better=await aiGeminiAsk((aiBn()?'নিচের লেখাটা আরও সুন্দর, পরিষ্কার ও পেশাদার করে দাও। মূল তথ্য বদলাবে না। শুধু তৈরি লেখাটাই দাও:\n\n':'Polish the text below to be clearer and more professional. Do not change the facts. Give only the finished text:\n\n')+txt);
+  document.getElementById('aiOutput').value=better;
+  aiStatus(aiBn()?'হয়ে গেছে।':'Done.');
+ }catch(e){aiStatus(aiGeminiErrorText(e));}
+}
+/* ---- AI chat ---- */
+function aiChatAdd(who,text){
+ var log=document.getElementById('aiChatLog');if(!log)return null;
+ var div=document.createElement('div');
+ div.className='aiBubble '+(who==='me'?'me':'bot');
+ if(who!=='me'){var b=document.createElement('b');b.className='aiWho';b.textContent=aiBn()?'AI সহায়ক':'AI Assistant';div.appendChild(b);}
+ div.appendChild(document.createTextNode(text));
+ log.appendChild(div);log.scrollTop=log.scrollHeight;
+ return div;
+}
+function aiTemplateReply(q){
+ var bn=aiBn(),s=q.toLowerCase();
+ var has=function(){for(var i=0;i<arguments.length;i++)if(s.indexOf(arguments[i])>=0)return true;return false;};
+ var school=aiSchool();
+ if(has('বন্ধ','ছুটি','holiday','closed','close')){
+  return bn?('নোটিশ\n'+school+'\nতারিখ: '+fmtDocDate(today())+'\n\nবিষয়: স্কুল বন্ধ\n\nসকল শিক্ষার্থী ও সম্মানিত অভিভাবকবৃন্দ,\nআসসালামু আলাইকুম। অনিবার্য কারণবশত আগামীকাল বিদ্যালয়ের সকল কার্যক্রম বন্ধ থাকবে। পরের দিন থেকে নিয়মিত ক্লাস চলবে, ইনশাআল্লাহ।\n\nধন্যবাদান্তে,\nপ্রধান শিক্ষক\n'+school+'\n\n(তারিখ/কারণ বদলাতে উপরের "নোটিশ লেখো" টুলটা ব্যবহার করো।)')
+           :('NOTICE\n'+school+'\nDate: '+fmtDocDate(today())+'\n\nSubject: School closed\n\nDear students and guardians,\nAssalamu alaikum. Due to unavoidable reasons, all school activities will remain closed tomorrow. Regular classes will resume the next day, InshaAllah.\n\nHead Teacher\n'+school);
+ }
+ if(has('নোটিশ','notice'))return bn?'নোটিশ বানাতে উপরের "নোটিশ লেখো" কার্ডে চাপ দাও, বিষয় আর বিস্তারিত লিখে "তৈরি করো" চাপ দিলেই সুন্দর নোটিশ তৈরি হবে। সেখান থেকে নোটিশ হিসেবে সেভও করা যাবে।':'Tap the "Write a notice" card above, write the topic and details, then Generate. You can also save it as a notice.';
+ if(has('প্রশ্ন','question'))return bn?'প্রশ্ন বানাতে "প্রশ্ন তৈরি" কার্ডে যাও — শ্রেণি, বিষয়, অধ্যায় বেছে দিলে প্রশ্নপত্রের কাঠামো তৈরি হবে। আসল AI প্রশ্ন চাইলে Settings-এ Gemini Key বসাও।':'Use the "Make questions" card — pick class, subject and chapter. For real AI questions, add a Gemini Key in Settings.';
+ if(has('কুইজ','quiz'))return bn?'কুইজের জন্য "কুইজ তৈরি" কার্ড আছে — বিষয় লিখলেই অপশনসহ প্রশ্ন তৈরি হবে, Facebook-এ দেওয়ার মতো করে।':'The "Make a quiz" card creates questions with options, ready for Facebook.';
+ if(has('ক্যাপশন','caption','facebook','ফেসবুক'))return bn?'Facebook ক্যাপশনের জন্য "Facebook ক্যাপশন" কার্ডে পোস্টের বিষয় লিখে দাও, হ্যাশট্যাগসহ তৈরি হয়ে যাবে।':'Use the "Facebook caption" card — write the post topic and get a caption with hashtags.';
+ if(has('চিঠি','দরখাস্ত','letter','application','ছুটির'))return bn?'চিঠি/দরখাস্তের জন্য ওই কার্ডটায় ধরন, নাম আর বিষয় দিলেই আনুষ্ঠানিক চিঠি তৈরি হবে।':'The letter card makes a formal letter from type, name and subject.';
+ if(has('বেতন','fee','অভিভাবক','guardian','whatsapp','sms','বার্তা'))return bn?'অভিভাবক বার্তার জন্য "অভিভাবক বার্তা" কার্ড আছে। তৈরি বার্তা "বার্তা পাঠাও" সেকশনে নিয়ে WhatsApp/SMS পাঠানো যাবে।':'Use the "Guardian message" card, then take it to Send Message for WhatsApp/SMS.';
+ if(has('পাঠ','lesson','লেসন'))return bn?'পাঠ পরিকল্পনার কার্ডে শ্রেণি, বিষয় আর পাঠের নাম দিলে ধাপে ধাপে লেসন প্ল্যান তৈরি হবে।':'The lesson plan card builds a step-by-step plan from class, subject and lesson.';
+ if(has('মন্তব্য','comment','রেজাল্ট','result'))return bn?'রিপোর্ট কার্ডের মন্তব্যের জন্য "ফলাফলের মন্তব্য" কার্ডে শিক্ষার্থীর নাম আর ফলাফল কেমন বেছে দাও।':'Use the "Result comment" card with the student name and result level.';
+ if(has('সালাম','hello','hi','হ্যালো'))return bn?'ওয়ালাইকুমুস সালাম! আমি '+school+'-এর AI সহায়ক। নোটিশ, প্রশ্ন, ক্যাপশন, চিঠি, কুইজ, পাঠ পরিকল্পনা, অভিভাবক বার্তা — যেকোনোটা বানাতে উপরের কার্ডগুলো ব্যবহার করো।':'Wa alaikumus salam! I am the AI assistant of '+school+'. Use the cards above for notices, questions, captions, letters, quizzes, lesson plans and guardian messages.';
+ return bn?'আমি এখন টেমপ্লেট মোডে আছি। উপরের ৮টা কার্ড দিয়ে নোটিশ, প্রশ্ন, ফলাফলের মন্তব্য, Facebook ক্যাপশন, চিঠি, কুইজ, পাঠ পরিকল্পনা আর অভিভাবক বার্তা বানানো যাবে। আসল AI চ্যাট চাইলে Settings-এ নিজের Gemini Key বসাও — AI Studio থেকে ফ্রি পাওয়া যায়।'
+          :'I am in template mode now. The 8 cards above make notices, questions, result comments, Facebook captions, letters, quizzes, lesson plans and guardian messages. For real AI chat, add your Gemini Key in Settings — free from AI Studio.';
+}
+async function aiChatSend(){
+ var input=document.getElementById('aiChatInput');if(!input)return;
+ var q=input.value.trim();if(!q)return;
+ input.value='';
+ aiChatAdd('me',q);
+ if(!geminiKey()){aiChatAdd('bot',aiTemplateReply(q));return;}
+ var wait=aiChatAdd('bot',aiBn()?'ভাবছি…':'Thinking…');
+ try{
+  var ans=await aiGeminiAsk(q);
+  if(wait)wait.remove();
+  aiChatAdd('bot',ans);
+ }catch(e){
+  if(wait)wait.remove();
+  aiChatAdd('bot',aiGeminiErrorText(e)+'\n\n'+aiTemplateReply(q));
+ }
+}
+
 function exportBackup(){
  saveFile('student-backup-'+today()+'.json',backupJsonString(),'application/json');
 }
@@ -5188,7 +5675,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.16.4';
+var APP_VERSION='2.17.0';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
