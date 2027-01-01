@@ -630,6 +630,22 @@ body[data-theme="6"] .healthyCard>div,body[data-theme="7"] .healthyCard>div,body
 #sideNav button[data-pg="ai"].on{background:#f5a300;color:#17351f}
 nav button[data-pg="ai"] .navIcon{font-weight:800}
 @media print{#pg-ai{display:none!important}}
+/* ===== v2.17.1 Question Bank ===== */
+.qbGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.qbGrid .wide{grid-column:1/-1}
+.qbFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}
+.qbItem{border:1px solid #dce8de;border-left:6px solid #2563eb;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fbfdfb;display:flex;gap:12px;align-items:flex-start}
+.qbItem input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:3px}
+.qbBadges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.qbBadge{background:#e8f0fb;color:#0b4ea2;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.qbBadge.sample{background:#fff3d6;color:#8a5a00}
+.qbBadge.marks{background:#e7f4ec;color:#0b6e3c}
+.qbQ{font-size:16px;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.qbOpts{color:#43544a;font-size:14px;margin-top:4px;white-space:pre-wrap}
+.qbAns{color:#0b6e3c;font-size:14px;font-weight:700;margin-top:4px}
+.qbWarn{background:#fff8e6;border:1px solid #f0d48a;color:#6b5200;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+#sideNav button[data-pg="qbank"].on{background:#2563eb;color:#fff}
+@media print{#pg-qbank{display:none!important}}
 
 </style>
 </head>
@@ -649,6 +665,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button data-pg="niti" onclick="showPage('niti')"><span class="snIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
 <button data-pg="excel" onclick="showPage('excel')"><span class="snIcon">Xl</span><span id="excelNavLabel">Excel ডাউনলোড</span></button>
 <button data-pg="ai" onclick="showPage('ai')"><span class="snIcon">AI</span><span id="aiNavLabel">AI সহায়ক</span><span class="aiNewBadge" id="aiNewBadge">নতুন</span></button>
+<button data-pg="qbank" onclick="showPage('qbank')"><span class="snIcon">?</span><span id="qbNavLabel">প্রশ্ন ব্যাংক</span><span class="aiNewBadge" id="qbNewBadge">নতুন</span></button>
 <button data-pg="settings" onclick="showPage('settings')"><span class="snIcon">⚙</span><span data-i18n="navSettings">সেটিংস</span></button>
 <div class="snFoot">
 <a class="waBtn" id="sideWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return openWhatsapp(event)" style="width:100%;justify-content:center;margin-bottom:8px;display:none"><span class="waIcon">✆</span><span data-i18n="whatsappBtn">WhatsApp</span></a>
@@ -1218,6 +1235,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button type="button" class="sec" id="aiPrintBtn" onclick="aiPrintOutput()">প্রিন্ট</button>
 <button type="button" id="aiSaveNoticeBtn" onclick="aiSaveAsNotice()" style="display:none">নোটিশ হিসেবে সেভ করো</button>
 <button type="button" id="aiToMsgBtn" onclick="aiSendToMessages()" style="display:none">বার্তা পাঠাও-তে নাও</button>
+<button type="button" id="aiSaveQbankBtn" onclick="aiSaveToQBank()" style="display:none">প্রশ্ন ব্যাংকে সেভ করো</button>
 <button type="button" class="sec" id="aiImproveBtn" onclick="aiImproveOutput()" style="display:none">Gemini দিয়ে সুন্দর করো</button>
 </div>
 <p class="muted" id="aiStatus" style="margin-top:10px"></p>
@@ -1234,6 +1252,77 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button type="button" class="sec small" id="aiKeySettingsBtn" onclick="showPage('settings')">Settings-এ Gemini Key বসাও</button>
 <a class="sec small" id="aiStudioLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:#e7f4ec;color:#0b6e3c;font-weight:700;text-decoration:none">AI Studio থেকে ফ্রি Key নাও</a>
 </div>
+</div>
+</section>
+
+
+<!-- QUESTION BANK -->
+<section class="page" id="pg-qbank">
+<div class="card aiHead">
+<div><h2 id="qbTitle">প্রশ্ন ব্যাংক</h2><p class="muted" id="qbNote" style="margin-top:6px">প্রশ্ন জমা রাখো, বেছে নিয়ে প্রশ্নপত্র বানাও — প্রিন্ট, PDF, উত্তরপত্র সব হবে।</p></div>
+<span class="aiPill" id="qbCountPill"></span>
+</div>
+<div class="qbWarn" id="qbSqlWarn" style="display:none"></div>
+<div class="card">
+<h2 id="qbFormTitle">নতুন প্রশ্ন যোগ করো</h2>
+<input type="hidden" id="qbId">
+<div class="qbGrid">
+<div><label id="qbClassLabel">শ্রেণি</label><select id="qbClass"></select></div>
+<div><label id="qbSubjectLabel">বিষয় *</label><input id="qbSubject" list="qbSubjectList" placeholder="যেমন: গণিত"><datalist id="qbSubjectList"></datalist></div>
+<div><label id="qbChapterLabel">অধ্যায় / টপিক</label><input id="qbChapter" placeholder="যেমন: ভগ্নাংশ"></div>
+<div><label id="qbTypeLabel">প্রশ্নের ধরন</label><select id="qbType" onchange="qbTypeChange()"></select></div>
+<div class="wide"><label id="qbQuestionLabel">প্রশ্ন *</label><textarea id="qbQuestion" rows="3" placeholder="প্রশ্নটা এখানে লেখো"></textarea></div>
+<div id="qbOptWrap1"><label>ক) অপশন</label><input id="qbOpt1"></div>
+<div id="qbOptWrap2"><label>খ) অপশন</label><input id="qbOpt2"></div>
+<div id="qbOptWrap3"><label>গ) অপশন</label><input id="qbOpt3"></div>
+<div id="qbOptWrap4"><label>ঘ) অপশন</label><input id="qbOpt4"></div>
+<div id="qbCorrectWrap"><label id="qbCorrectLabel">সঠিক অপশন</label><select id="qbCorrect"><option value="ক">ক</option><option value="খ">খ</option><option value="গ">গ</option><option value="ঘ">ঘ</option></select></div>
+<div><label id="qbAnswerLabel">সঠিক উত্তর</label><input id="qbAnswer" placeholder="উত্তরপত্রের জন্য"></div>
+<div><label id="qbMarksLabel">নম্বর</label><input id="qbMarks" type="number" min="0" step="0.5" value="1"></div>
+</div>
+<div class="btnrow">
+<button type="button" id="qbSaveBtn" onclick="qbSave()">প্রশ্ন সেভ করো</button>
+<button type="button" class="sec" id="qbClearBtn" onclick="qbClearForm()">মুছে ফেলো</button>
+</div>
+<p class="muted" id="qbStatus" style="margin-top:10px"></p>
+</div>
+<div class="card">
+<h2 id="qbListTitle">সব প্রশ্ন</h2>
+<div class="qbFilters">
+<div><label id="qbSearchLabel">খোঁজো</label><input id="qbSearch" oninput="renderQBank()" placeholder="প্রশ্ন / অধ্যায় লিখে খোঁজো"></div>
+<div><label id="qbFClassLabel">শ্রেণি</label><select id="qbFClass" onchange="renderQBank()"></select></div>
+<div><label id="qbFSubjectLabel">বিষয়</label><select id="qbFSubject" onchange="renderQBank()"></select></div>
+<div><label id="qbFTypeLabel">ধরন</label><select id="qbFType" onchange="renderQBank()"></select></div>
+</div>
+<div class="btnrow">
+<button type="button" class="sec small" id="qbSelectAllBtn" onclick="qbSelectFiltered()">দেখানো সব বেছে নাও</button>
+<button type="button" class="sec small" id="qbClearSelBtn" onclick="qbClearSelection()">বাছাই মুছে দাও</button>
+<button type="button" class="sec small" id="qbExcelBtn" onclick="downloadExcel('qbank')">Excel ডাউনলোড</button>
+<button type="button" class="sec small" id="qbTemplateBtn" onclick="qbExcelTemplate()">Excel টেমপ্লেট</button>
+<button type="button" class="sec small" id="qbImportBtn" onclick="document.getElementById('qbImportFile').click()">Excel / CSV থেকে আনো</button>
+<input type="file" id="qbImportFile" accept=".xlsx,.csv" style="display:none" onchange="qbImportFile(event)">
+</div>
+<p class="muted" id="qbSelInfo" style="margin:10px 0"></p>
+<div id="qbList"></div>
+</div>
+<div class="card">
+<h2 id="qbPaperTitle">প্রশ্নপত্র বানাও</h2>
+<p class="muted" id="qbPaperNote" style="margin:6px 0 4px">উপরে প্রশ্ন বেছে নাও, তারপর এখানে পরীক্ষার নাম দিয়ে প্রিন্ট / PDF করো। মোট নম্বর নিজে নিজে যোগ হবে।</p>
+<div class="qbGrid">
+<div><label id="qbExamLabel">পরীক্ষার নাম</label><input id="qbPaperExam" oninput="renderQBankPaper()" placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৭"></div>
+<div><label id="qbPaperClassLabel">শ্রেণি</label><input id="qbPaperClass" oninput="renderQBankPaper()" placeholder="খালি রাখলে বাছাই থেকে নেবে"></div>
+<div><label id="qbPaperSubjectLabel">বিষয়</label><input id="qbPaperSubject" oninput="renderQBankPaper()" placeholder="খালি রাখলে বাছাই থেকে নেবে"></div>
+<div><label id="qbTimeLabel">সময়</label><input id="qbPaperTime" oninput="renderQBankPaper()" placeholder="যেমন: ২ ঘণ্টা"></div>
+<div><label id="qbDateLabel">তারিখ</label><input id="qbPaperDate" type="date" onchange="renderQBankPaper()"></div>
+</div>
+<div id="qbDesignSel"></div>
+<div class="btnrow">
+<button type="button" id="qbPrintBtn" onclick="qbPrintPaper()">প্রশ্নপত্র প্রিন্ট</button>
+<button type="button" class="sec" id="qbPdfBtn" onclick="qbPdfPaper()">প্রশ্নপত্র PDF</button>
+<button type="button" class="sec" id="qbAnsPrintBtn" onclick="qbPrintAnswerKey()">উত্তরপত্র প্রিন্ট</button>
+<button type="button" class="sec" id="qbAnsPdfBtn" onclick="qbPdfAnswerKey()">উত্তরপত্র PDF</button>
+</div>
+<div class="docPreviewWrap" style="margin-top:14px"><div id="qbPreview"></div></div>
 </div>
 </section>
 
@@ -1430,6 +1519,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button data-pg="messages" onclick="showPage('messages')"><span class="navIcon">✉</span><span data-i18n="navMessages">বার্তা</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="navIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
 <button data-pg="ai" onclick="showPage('ai')"><span class="navIcon">AI</span><span id="aiNavLabelM">AI সহায়ক</span></button>
+<button data-pg="qbank" onclick="showPage('qbank')"><span class="navIcon">?</span><span id="qbNavLabelM">প্রশ্ন ব্যাংক</span></button>
 <button data-pg="settings" onclick="showPage('settings')"><span class="navIcon" data-nav-icon="settings">⚙</span><span data-i18n="navSettings">সেটিংস</span></button>
 </nav>
 <div id="galModal" onclick="if(event.target===this)closeGallery()"><div class="box" id="galModalBox"></div></div>
@@ -1507,7 +1597,7 @@ function setLang(l){
  if(typeof tickHeadClock==='function')try{tickHeadClock();}catch(e){}
 }
 function applyLang(){
- try{renderIdDesignSelectors();renderExcelPage();}catch(e){}try{renderAiPage();}catch(e){}
+ try{renderIdDesignSelectors();renderExcelPage();}catch(e){}try{renderAiPage();}catch(e){}try{renderQBank();}catch(e){}
  document.documentElement.lang=(LANG==='bn'?'bn':'en');
  document.title=t('appTitle')+' Online';
  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
@@ -1637,7 +1727,7 @@ function refreshAll(){
  var _sc=document.getElementById('schoolContact');
  _sc.textContent=_contact;_sc.style.display=_contact?'':'none';
  applyLogo();applySignature();
- fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}
+ fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}try{if(typeof renderQBank==='function')renderQBank();}catch(e){}
  document.getElementById('sSchool').value=DB.settings.schoolName||'';
  document.getElementById('sSchoolEn').value=DB.settings.schoolNameEn||'';
  document.getElementById('sSlogan').value=DB.settings.slogan||DEFAULT_SLOGAN_BN;
@@ -2016,7 +2106,7 @@ async function sbLoadAll(){
   return {id:r.id,exam:r.exam,subject:r.subject,studentId:r.student_id,
    marks:Number(r.marks)||0,full:Number(r.full_marks)||100};
  });
- db.teachers=[];db.teacherAttendance={};db.notices=[];db.events=[];
+ db.teachers=[];db.teacherAttendance={};db.notices=[];db.events=[];db.questions=[];db.questionsMissing=false;
  db.teachersMissing=false;db.noticesMissing=false;db.eventsMissing=false;
  try{
   var trows=await sbApi('teachers?select=*&order=created_at.asc');
@@ -2036,6 +2126,10 @@ async function sbLoadAll(){
   var nrows=await sbApi('notices?select=*&order=date.desc');
   db.notices=(nrows||[]).map(function(r){return {id:r.id,title:r.title||'',body:r.body||'',date:r.date||''};});
  }catch(e){db.noticesMissing=true;}
+ try{
+  var qrows=await sbApi('question_bank?select=*&order=created_at.asc');
+  db.questions=(qrows||[]).map(qbFromRow);
+ }catch(e){db.questionsMissing=true;db.questions=qbLocalLoad();}
  try{
   var erows=await sbApi('events?select=*&order=date.asc');
   db.events=(erows||[]).map(function(r){return {id:r.id,title:r.title||'',date:r.date||'',time:r.time||'',place:r.place||'',description:r.description||''};});
@@ -4157,15 +4251,15 @@ var DOC_DESIGNS={
  4:{primary:'#6d28a8',dark:'#521d80',accent:'#f58220',soft:'#f1eafd',header:'stripe',serif:false}
 };
 var DOC_DESIGN_KEY='schoolDocDesignV1';
-var docDesigns={receipt:1,admit:1,seat:1,marksheet:1,testimonial:1,transfer:1,admission:1,teacherId:1};
-try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','marksheet','testimonial','transfer','admission','teacherId'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});}catch(e){}
+var docDesigns={receipt:1,admit:1,seat:1,marksheet:1,testimonial:1,transfer:1,admission:1,teacherId:1,qpaper:1};
+try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','marksheet','testimonial','transfer','admission','teacherId','qpaper'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});}catch(e){}
 var docTab='receipt';
 function docDesign(type){return DOC_DESIGNS[docDesigns[type]]||DOC_DESIGNS[1];}
 function setDocDesign(type,n){
  if(!DOC_DESIGNS[n])return;
  docDesigns[type]=n;
  try{localStorage.setItem(DOC_DESIGN_KEY,JSON.stringify(docDesigns));}catch(e){}
- renderDocs();
+ renderDocs();try{if(typeof renderQBankPaper==='function')renderQBankPaper();}catch(e){}
 }
 function showDocTab(tab){
  docTab=tab;
@@ -5039,8 +5133,8 @@ function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
 
 /* ===== v2.16.4 Excel (.xlsx) download, no CDN ===== */
 function xlLabel(kind){
- var bn={students:'শিক্ষার্থীর তালিকা',teachers:'শিক্ষকের তালিকা',attendance:'হাজিরা',fees:'বেতন',results:'ফলাফল',gallery:'ছবি গ্যালারি'};
- var en={students:'Student list',teachers:'Teacher list',attendance:'Attendance',fees:'Fees',results:'Results',gallery:'Photo gallery'};
+ var bn={students:'শিক্ষার্থীর তালিকা',teachers:'শিক্ষকের তালিকা',attendance:'হাজিরা',fees:'বেতন',results:'ফলাফল',gallery:'ছবি গ্যালারি',qbank:'প্রশ্ন ব্যাংক'};
+ var en={students:'Student list',teachers:'Teacher list',attendance:'Attendance',fees:'Fees',results:'Results',gallery:'Photo gallery',qbank:'Question bank'};
  return (LANG==='bn'?bn:en)[kind]||kind;
 }
 function renderExcelPage(){
@@ -5048,7 +5142,7 @@ function renderExcelPage(){
  var ti=document.getElementById('excelTitle');if(ti)ti.textContent=LANG==='bn'?'Excel ডাউনলোড':'Excel Download';
  var no=document.getElementById('excelNote');if(no)no.textContent=LANG==='bn'?'যে তালিকা দরকার সেটা Excel (.xlsx) ফাইলে ডাউনলোড করো। প্রতিটা সেকশনে ফিল্টার বসালে সেই ফিল্টারের ডেটাই আসবে।':'Download any list as an Excel (.xlsx) file. Filters set in each section apply to its download.';
  var box=document.getElementById('excelBtns');
- if(box)box.innerHTML=['students','teachers','attendance','fees','results','gallery'].map(function(k){
+ if(box)box.innerHTML=['students','teachers','attendance','fees','results','gallery','qbank'].map(function(k){
   return '<button class="sec" onclick="downloadExcel(\''+k+'\')">'+esc(xlLabel(k))+' Excel</button>';}).join('');
  document.querySelectorAll('button[onclick^="downloadExcel"]').forEach(function(b){
   if(b.parentNode&&b.parentNode.id==='excelBtns')return;
@@ -5158,13 +5252,18 @@ function excelRows(kind){
     .concat(subjects.map(function(sub){return bySub[sub]==null?'':bySub[sub];}))
     .concat([r.total,r.full,Math.round(r.pct*10)/10,r.grade]);}))};
  }
+ if(kind==='qbank'){
+  var ql=(typeof qbFiltered==='function')?qbFiltered():[];
+  return{rows:[[bn?'শ্রেণি':'Class',bn?'বিষয়':'Subject',bn?'অধ্যায়':'Chapter',bn?'ধরন':'Type',bn?'প্রশ্ন':'Question',bn?'অপশন ক':'Option A',bn?'অপশন খ':'Option B',bn?'অপশন গ':'Option C',bn?'অপশন ঘ':'Option D',bn?'সঠিক অপশন':'Correct option',bn?'সঠিক উত্তর':'Answer',bn?'নম্বর':'Marks']]
+   .concat(ql.map(function(q){var o=q.options||[];return[q.cls,q.subject,q.chapter||'',qbTypeLabel(q.qtype),q.question,o[0]||'',o[1]||'',o[2]||'',o[3]||'',q.correct||'',q.answer||'',Number(q.marks)||0];}))};
+ }
  return{rows:[[]]};
 }
 function downloadExcel(kind){
  try{
   var data=excelRows(kind);
   if(!data.rows||data.rows.length<2){alert(LANG==='bn'?'ডাউনলোড করার মতো ডেটা নেই।':'No data to download.');return;}
-  var names={students:'student-list',teachers:'teacher-list',attendance:'attendance',fees:'fees',results:'results',gallery:'photo-gallery'};
+  var names={students:'student-list',teachers:'teacher-list',attendance:'attendance',fees:'fees',results:'results',gallery:'photo-gallery',qbank:'question-bank'};
   saveBase64File((names[kind]||kind)+'-'+today()+'.xlsx',xlsxBase64(data.rows,xlLabel(kind)),
    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
  }catch(e){alert(LANG==='bn'?'Excel ডাউনলোড করা যায়নি।':'Could not download Excel.');}
@@ -5252,6 +5351,7 @@ function renderAiPage(){
  aiSetText('aiPrintBtn',bn?'প্রিন্ট':'Print');
  aiSetText('aiSaveNoticeBtn',bn?'নোটিশ হিসেবে সেভ করো':'Save as notice');
  aiSetText('aiToMsgBtn',bn?'বার্তা পাঠাও-তে নাও':'Take to Send Message');
+ aiSetText('aiSaveQbankBtn',bn?'প্রশ্ন ব্যাংকে সেভ করো':'Save to Question Bank');
  aiSetText('aiImproveBtn',bn?'Gemini দিয়ে সুন্দর করো':'Polish with Gemini');
  aiSetText('aiChatTitle',bn?'AI-এর সাথে কথা বলুন':'Chat with AI');
  aiSetText('aiChatSendBtn',bn?'পাঠাও':'Send');
@@ -5282,6 +5382,7 @@ function renderAiPage(){
  if(key!==AI_FORM_KEY){AI_FORM_KEY=key;aiRenderForm(def);}
  var sn=document.getElementById('aiSaveNoticeBtn');if(sn)sn.style.display=(AI_TOOL==='notice')?'':'none';
  var tm=document.getElementById('aiToMsgBtn');if(tm)tm.style.display=(AI_TOOL==='guardian')?'':'none';
+ var sq=document.getElementById('aiSaveQbankBtn');if(sq)sq.style.display=(AI_TOOL==='question')?'':'none';
  var im=document.getElementById('aiImproveBtn');if(im)im.style.display=geminiKey()?'':'none';
  aiChatNote();
 }
@@ -5582,6 +5683,535 @@ async function aiChatSend(){
  }
 }
 
+/* ===== v2.17.1 Question Bank ===== */
+var QB_LOCAL_KEY='schoolQuestionBankV1',QB_SEED_DELETED_KEY='schoolQbSeedDeletedV1';
+var QB_SELECTED={},QB_SYNCING=false;
+var QB_TYPES=[
+ {v:'mcq',bn:'বহুনির্বাচনি (MCQ)',en:'Multiple choice (MCQ)'},
+ {v:'creative',bn:'সৃজনশীল',en:'Creative'},
+ {v:'short',bn:'সংক্ষিপ্ত',en:'Short'},
+ {v:'essay',bn:'রচনামূলক',en:'Essay'},
+ {v:'fill',bn:'শূন্যস্থান',en:'Fill in the blank'},
+ {v:'tf',bn:'সত্য-মিথ্যা',en:'True / False'}];
+var QB_SUBJECTS=['বাংলা','ইংরেজি','গণিত','বিজ্ঞান','বাংলাদেশ ও বিশ্বপরিচয়','ইসলাম শিক্ষা','আরবি','তথ্য ও যোগাযোগ প্রযুক্তি','সাধারণ জ্ঞান','চারু ও কারুকলা','শারীরিক শিক্ষা'];
+/* sample questions (labelled নমুনা, deletable): [class,subject,chapter,type,question,options,correct,answer,marks] */
+var QB_SEEDS=[
+['১','বাংলা','জাতীয় বিষয়','mcq','বাংলাদেশের জাতীয় ফুল কোনটি?',['গোলাপ','শাপলা','জবা','সূর্যমুখী'],'খ','শাপলা',1],
+['১','গণিত','যোগ','mcq','২ + ৩ = কত?',['৪','৫','৬','৭'],'খ','৫',1],
+['১','ইংরেজি','Words','mcq','What is the meaning of "Apple"?',['কলা','আম','আপেল','কমলা'],'গ','আপেল',1],
+['১','সাধারণ জ্ঞান','বাংলাদেশ','mcq','বাংলাদেশের রাজধানী কোনটি?',['খুলনা','ঢাকা','চট্টগ্রাম','রাজশাহী'],'খ','ঢাকা',1],
+['১','বাংলা','বাক্য','fill','শূন্যস্থান পূরণ করো: আমি প্রতিদিন ______ যাই।',[],'','স্কুলে',1],
+['১','গণিত','যোগ','tf','সত্য নাকি মিথ্যা: ৪ + ১ = ৬',[],'','মিথ্যা',1],
+['২','বাংলা','বিপরীত শব্দ','mcq','"দিন" শব্দের বিপরীত শব্দ কোনটি?',['সকাল','রাত','দুপুর','বিকেল'],'খ','রাত',1],
+['২','গণিত','বিয়োগ','mcq','১৫ − ৭ = কত?',['৬','৭','৮','৯'],'গ','৮',1],
+['২','ইংরেজি','Animals','mcq','Which animal says "meow"?',['Dog','Cat','Cow','Goat'],'খ','Cat',1],
+['২','সাধারণ জ্ঞান','জাতীয় বিষয়','mcq','বাংলাদেশের জাতীয় পশু কোনটি?',['হাতি','রয়েল বেঙ্গল টাইগার','হরিণ','বানর'],'খ','রয়েল বেঙ্গল টাইগার',1],
+['২','গণিত','গুণ','mcq','৩ × ৪ = কত?',['৯','১০','১২','১৪'],'গ','১২',1],
+['২','ইংরেজি','Grammar','fill','Fill in the blank: I ______ a student.',[],'','am',1],
+['৩','বাংলা','সমার্থক শব্দ','mcq','"পানি" শব্দের সমার্থক শব্দ কোনটি?',['জল','আগুন','বাতাস','মাটি'],'ক','জল',1],
+['৩','গণিত','ভাগ','mcq','৪৫ ÷ ৫ = কত?',['৭','৮','৯','১০'],'গ','৯',1],
+['৩','ইংরেজি','Grammar','mcq','What is the plural of "child"?',['childs','children','childes','childrens'],'খ','children',1],
+['৩','সাধারণ জ্ঞান','মুক্তিযুদ্ধ','mcq','বাংলাদেশের মুক্তিযুদ্ধ কোন সালে হয়েছিল?',['১৯৫২','১৯৬৯','১৯৭১','১৯৯০'],'গ','১৯৭১',1],
+['৩','বিজ্ঞান','সূর্য','tf','সত্য নাকি মিথ্যা: সূর্য পূর্ব দিকে ওঠে।',[],'','সত্য',1],
+['৩','বাংলা','রচনা','short','তোমার প্রিয় বই সম্পর্কে ৩টি বাক্য লেখো।',[],'','নিজের ভাষায় লিখবে',3],
+['৪','গণিত','ভগ্নাংশ','mcq','১/২ + ১/২ = কত?',['১/৪','১','২','১/২'],'খ','১',1],
+['৪','ইংরেজি','Grammar','mcq','What is the past form of "go"?',['goed','went','gone','going'],'খ','went',1],
+['৪','সাধারণ জ্ঞান','বাংলাদেশ','mcq','আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?',['ঢাকা','রাঙ্গামাটি','খুলনা','সিলেট'],'খ','রাঙ্গামাটি',1],
+['৪','বাংলা','সৃজনশীল','creative','উদ্দীপক: রফিক প্রতিদিন সকালে ঘুম থেকে উঠে মনোযোগ দিয়ে পড়তে বসে। পরীক্ষায় সে ভালো ফল করে।\nক) রফিক কখন পড়তে বসে?\nখ) মনোযোগ দিয়ে পড়লে কী হয়, ব্যাখ্যা করো।\nগ) তুমি কীভাবে পড়াশোনা করো, লেখো।',[],'','উদ্দীপকের আলোকে উত্তর লিখবে',10],
+['৪','গণিত','শতকরা','mcq','১০০-এর অর্ধেক কত?',['২৫','৫০','৭৫','১০'],'খ','৫০',1],
+['৪','ইংরেজি','Grammar','fill','Fill in the blank: She ______ to school every day.',[],'','goes',1],
+['৫','গণিত','শতকরা','mcq','২০০ টাকার ২৫% কত টাকা?',['২৫','৪০','৫০','৭৫'],'গ','৫০',1],
+['৫','ইংরেজি','Grammar','mcq','What is the comparative form of "big"?',['biggest','bigger','more big','bigly'],'খ','bigger',1],
+['৫','সাধারণ জ্ঞান','বাংলাদেশ','mcq','জাতীয় সংসদ ভবন কোথায় অবস্থিত?',['চট্টগ্রাম','খুলনা','ঢাকা','বরিশাল'],'গ','ঢাকা',1],
+['৫','বাংলা','রচনা','essay','"আমার দেশ" সম্পর্কে ১০টি বাক্য লেখো।',[],'','নিজের ভাষায় লিখবে',10],
+['৫','গণিত','লসাগু','short','৬ ও ৮-এর লসাগু নির্ণয় করো।',[],'','২৪',3],
+['৫','বিজ্ঞান','পানি','mcq','পানির রাসায়নিক সংকেত কোনটি?',['CO2','H2O','O2','NaCl'],'খ','H2O',1]
+];
+function qbBn(){return LANG!=='en';}
+function qbTypeLabel(v){var t=QB_TYPES.find(function(x){return x.v===v;});return t?(qbBn()?t.bn:t.en):(v||'');}
+function qbFromRow(r){return{id:r.id,cls:r.class_name||'',subject:r.subject||'',chapter:r.chapter||'',qtype:r.qtype||'short',question:r.question||'',options:Array.isArray(r.options)?r.options:[],correct:r.correct_option||'',answer:r.answer||'',marks:(r.marks==null?1:Number(r.marks))};}
+function qbToRow(q){return{class_name:q.cls||'',subject:q.subject||'',chapter:q.chapter||'',qtype:q.qtype||'short',question:q.question||'',options:q.options||[],correct_option:q.correct||'',answer:q.answer||'',marks:Number(q.marks)||0};}
+function qbLocalLoad(){try{var a=JSON.parse(localStorage.getItem(QB_LOCAL_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function qbLocalSave(a){try{localStorage.setItem(QB_LOCAL_KEY,JSON.stringify(a));}catch(e){}}
+function qbSeedDeleted(){try{var a=JSON.parse(localStorage.getItem(QB_SEED_DELETED_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function qbHideSeed(id){var a=qbSeedDeleted();if(a.indexOf(id)<0){a.push(id);try{localStorage.setItem(QB_SEED_DELETED_KEY,JSON.stringify(a));}catch(e){}}}
+function qbSeedsVisible(){var del=qbSeedDeleted();return QB_SEEDS.map(function(r,i){return{id:'seed-'+(i+1),cls:r[0],subject:r[1],chapter:r[2],qtype:r[3],question:r[4],options:r[5],correct:r[6],answer:r[7],marks:r[8],sample:true};}).filter(function(q){return del.indexOf(q.id)<0;});}
+function qbAll(){return (DB.questions||[]).concat(qbSeedsVisible());}
+function qbById(id){return qbAll().find(function(q){return String(q.id)===String(id);});}
+function qbFiltered(){
+ var q=((document.getElementById('qbSearch')||{}).value||'').trim().toLowerCase();
+ var fc=(document.getElementById('qbFClass')||{}).value||'';
+ var fs=(document.getElementById('qbFSubject')||{}).value||'';
+ var ft=(document.getElementById('qbFType')||{}).value||'';
+ return qbAll().filter(function(x){
+  if(fc&&x.cls!==fc)return false;
+  if(fs&&x.subject!==fs)return false;
+  if(ft&&x.qtype!==ft)return false;
+  if(q&&(x.question+' '+(x.chapter||'')+' '+(x.subject||'')+' '+(x.answer||'')).toLowerCase().indexOf(q)<0)return false;
+  return true;});
+}
+function qbSelectedList(){return qbAll().filter(function(q){return QB_SELECTED[q.id];});}
+function qbTotalMarks(list){return list.reduce(function(a,q){return a+(Number(q.marks)||0);},0);}
+function qbSetText(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function qbFillSelect(id,opts,keep){
+ var el=document.getElementById(id);if(!el)return;
+ var v=keep!=null?keep:el.value;
+ el.innerHTML=opts.map(function(o){return '<option value="'+esc(o.v)+'">'+esc(o.label)+'</option>';}).join('');
+ if(opts.some(function(o){return String(o.v)===String(v);}))el.value=v;
+}
+function renderQBank(){
+ var bn=qbBn();
+ qbSetText('qbNavLabel',bn?'প্রশ্ন ব্যাংক':'Question Bank');
+ qbSetText('qbNavLabelM',bn?'প্রশ্ন ব্যাংক':'Questions');
+ qbSetText('qbNewBadge',bn?'নতুন':'New');
+ qbSetText('qbTitle',bn?'প্রশ্ন ব্যাংক':'Question Bank');
+ qbSetText('qbNote',bn?'প্রশ্ন জমা রাখো, বেছে নিয়ে প্রশ্নপত্র বানাও — প্রিন্ট, PDF, উত্তরপত্র সব হবে। নমুনা প্রশ্ন মুছে ফেলা যাবে।':'Save questions, select them and make a question paper — print, PDF and answer key included. Sample questions can be deleted.');
+ var warn=document.getElementById('qbSqlWarn');
+ if(warn){
+  if(DB.questionsMissing){warn.style.display='';warn.textContent=bn?'প্রশ্ন এখন এই ডিভাইসেই সেভ হচ্ছে। সব ডিভাইসে একই প্রশ্ন পেতে Supabase SQL Editor-এ supabase-update-v2171.sql একবার চালাও — তারপর প্রশ্নগুলো নিজে নিজে অনলাইনে উঠে যাবে।':'Questions are saved on this device for now. Run supabase-update-v2171.sql once in the Supabase SQL Editor to sync them to all devices — saved questions will upload automatically.';}
+  else warn.style.display='none';
+ }
+ qbFillSelect('qbClass',STANDARD_CLASSES.map(function(c){return{v:c,label:(bn?'শ্রেণি: ':'Class: ')+c};}));
+ qbFillSelect('qbType',QB_TYPES.map(function(t){return{v:t.v,label:bn?t.bn:t.en};}));
+ var dl=document.getElementById('qbSubjectList');
+ if(dl)dl.innerHTML=QB_SUBJECTS.map(function(s2){return '<option value="'+esc(s2)+'">';}).join('');
+ qbFillSelect('qbFClass',[{v:'',label:bn?'সব শ্রেণি':'All classes'}].concat(STANDARD_CLASSES.map(function(c){return{v:c,label:(bn?'শ্রেণি: ':'Class: ')+c};})));
+ var subjects=QB_SUBJECTS.slice();
+ qbAll().forEach(function(q){if(q.subject&&subjects.indexOf(q.subject)<0)subjects.push(q.subject);});
+ qbFillSelect('qbFSubject',[{v:'',label:bn?'সব বিষয়':'All subjects'}].concat(subjects.map(function(s2){return{v:s2,label:s2};})));
+ qbFillSelect('qbFType',[{v:'',label:bn?'সব ধরন':'All types'}].concat(QB_TYPES.map(function(t){return{v:t.v,label:bn?t.bn:t.en};})));
+ var labels={qbFormTitle:bn?'নতুন প্রশ্ন যোগ করো':'Add a new question',qbClassLabel:bn?'শ্রেণি':'Class',qbSubjectLabel:bn?'বিষয় *':'Subject *',qbChapterLabel:bn?'অধ্যায় / টপিক':'Chapter / topic',qbTypeLabel:bn?'প্রশ্নের ধরন':'Question type',qbQuestionLabel:bn?'প্রশ্ন *':'Question *',qbCorrectLabel:bn?'সঠিক অপশন':'Correct option',qbAnswerLabel:bn?'সঠিক উত্তর':'Correct answer',qbMarksLabel:bn?'নম্বর':'Marks',qbSaveBtn:bn?'প্রশ্ন সেভ করো':'Save question',qbClearBtn:bn?'মুছে ফেলো':'Clear',qbListTitle:bn?'সব প্রশ্ন':'All questions',qbSearchLabel:bn?'খোঁজো':'Search',qbFClassLabel:bn?'শ্রেণি':'Class',qbFSubjectLabel:bn?'বিষয়':'Subject',qbFTypeLabel:bn?'ধরন':'Type',qbSelectAllBtn:bn?'দেখানো সব বেছে নাও':'Select all shown',qbClearSelBtn:bn?'বাছাই মুছে দাও':'Clear selection',qbExcelBtn:bn?'Excel ডাউনলোড':'Excel download',qbTemplateBtn:bn?'Excel টেমপ্লেট':'Excel template',qbImportBtn:bn?'Excel / CSV থেকে আনো':'Import Excel / CSV',qbPaperTitle:bn?'প্রশ্নপত্র বানাও':'Make question paper',qbPaperNote:bn?'উপরে প্রশ্ন বেছে নাও, তারপর এখানে পরীক্ষার নাম দিয়ে প্রিন্ট / PDF করো। মোট নম্বর নিজে নিজে যোগ হবে।':'Select questions above, then add the exam name and print / PDF. Total marks add up automatically.',qbExamLabel:bn?'পরীক্ষার নাম':'Exam name',qbPaperClassLabel:bn?'শ্রেণি':'Class',qbPaperSubjectLabel:bn?'বিষয়':'Subject',qbTimeLabel:bn?'সময়':'Time',qbDateLabel:bn?'তারিখ':'Date',qbPrintBtn:bn?'প্রশ্নপত্র প্রিন্ট':'Print paper',qbPdfBtn:bn?'প্রশ্নপত্র PDF':'Paper PDF',qbAnsPrintBtn:bn?'উত্তরপত্র প্রিন্ট':'Print answer key',qbAnsPdfBtn:bn?'উত্তরপত্র PDF':'Answer key PDF'};
+ Object.keys(labels).forEach(function(id){qbSetText(id,labels[id]);});
+ qbTypeChange();
+ qbRenderList();
+ renderQBankPaper();
+ qbMaybeSyncLocal();
+}
+function qbRenderList(){
+ var bn=qbBn(),list=qbFiltered(),box=document.getElementById('qbList');
+ qbSetText('qbCountPill',(bn?'মোট প্রশ্ন: ':'Total questions: ')+num(qbAll().length));
+ var sel=qbSelectedList();
+ qbSetText('qbSelInfo',bn?('দেখানো হচ্ছে '+num(list.length)+'টি প্রশ্ন। বেছে নেওয়া হয়েছে '+num(sel.length)+'টি, মোট নম্বর '+num(qbTotalMarks(sel))+'।'):('Showing '+list.length+' questions. Selected '+sel.length+', total marks '+qbTotalMarks(sel)+'.'));
+ if(!box)return;
+ if(!list.length){box.innerHTML='<p class="muted">'+(bn?'কোনো প্রশ্ন পাওয়া যায়নি। উপরে নতুন প্রশ্ন যোগ করো।':'No questions found. Add a new question above.')+'</p>';return;}
+ var letters=['ক','খ','গ','ঘ'];
+ box.innerHTML=list.map(function(q){
+  var opts=(q.qtype==='mcq'&&q.options&&q.options.length)?'<div class="qbOpts">'+q.options.map(function(o,i){return letters[i]+') '+esc(o);}).join('   ')+'</div>':'';
+  var ans=q.answer?'<div class="qbAns">'+(bn?'উত্তর: ':'Answer: ')+esc((q.correct?q.correct+') ':'')+q.answer)+'</div>':'';
+  return '<div class="qbItem"><input type="checkbox" '+(QB_SELECTED[q.id]?'checked':'')+' onchange="qbToggleSelect(\''+q.id+'\',this.checked)" aria-label="select">'
+   +'<div style="flex:1;min-width:0"><div class="qbQ">'+esc(q.question)+'</div>'
+   +'<div class="qbBadges"><span class="qbBadge">'+esc((bn?'শ্রেণি: ':'Class: ')+q.cls)+'</span><span class="qbBadge">'+esc(q.subject)+'</span>'
+   +(q.chapter?'<span class="qbBadge">'+esc(q.chapter)+'</span>':'')
+   +'<span class="qbBadge">'+esc(qbTypeLabel(q.qtype))+'</span><span class="qbBadge marks">'+esc(num(q.marks)+(bn?' নম্বর':' marks'))+'</span>'
+   +(q.sample?'<span class="qbBadge sample">'+(bn?'নমুনা':'Sample')+'</span>':'')+'</div>'
+   +opts+ans
+   +'<div class="btnrow" style="margin-top:8px"><button type="button" class="small sec" onclick="qbEdit(\''+q.id+'\')">'+esc(t('edit'))+'</button>'
+   +'<button type="button" class="small danger" onclick="qbDelete(\''+q.id+'\')">'+esc(t('delete'))+'</button></div></div></div>';
+ }).join('');
+}
+function qbToggleSelect(id,on){if(on)QB_SELECTED[id]=1;else delete QB_SELECTED[id];qbRenderList();renderQBankPaper();}
+function qbSelectFiltered(){qbFiltered().forEach(function(q){QB_SELECTED[q.id]=1;});qbRenderList();renderQBankPaper();}
+function qbClearSelection(){QB_SELECTED={};qbRenderList();renderQBankPaper();}
+function qbTypeChange(){
+ var type=(document.getElementById('qbType')||{}).value||'mcq';
+ var show=type==='mcq';
+ [1,2,3,4].forEach(function(i){var el=document.getElementById('qbOptWrap'+i);if(el)el.style.display=show?'':'none';});
+ var cw=document.getElementById('qbCorrectWrap');if(cw)cw.style.display=show?'':'none';
+}
+function qbClearForm(){
+ ['qbId','qbSubject','qbChapter','qbQuestion','qbOpt1','qbOpt2','qbOpt3','qbOpt4','qbAnswer'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+ var m=document.getElementById('qbMarks');if(m)m.value='1';
+ qbSetText('qbStatus','');
+}
+function qbEdit(id){
+ var q=qbById(id);if(!q)return;
+ document.getElementById('qbId').value=q.id;
+ document.getElementById('qbClass').value=q.cls||STANDARD_CLASSES[0];
+ document.getElementById('qbSubject').value=q.subject||'';
+ document.getElementById('qbChapter').value=q.chapter||'';
+ document.getElementById('qbType').value=q.qtype||'short';
+ document.getElementById('qbQuestion').value=q.question||'';
+ [1,2,3,4].forEach(function(i){document.getElementById('qbOpt'+i).value=(q.options&&q.options[i-1])||'';});
+ document.getElementById('qbCorrect').value=q.correct||'ক';
+ document.getElementById('qbAnswer').value=q.answer||'';
+ document.getElementById('qbMarks').value=q.marks==null?1:q.marks;
+ qbTypeChange();
+ qbSetText('qbStatus',qbBn()?'প্রশ্নটা বদলে "প্রশ্ন সেভ করো" চাপ দাও।':'Edit the question and tap "Save question".');
+ var card=document.getElementById('qbFormTitle');if(card)card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function qbPersistNew(rows){
+ if(DB.questionsMissing){
+  var local=qbLocalLoad();
+  rows.forEach(function(q){q.id='local-'+uid();local.push(q);});
+  qbLocalSave(local);DB.questions=local;return rows;
+ }
+ var data=await sbApi('question_bank',{method:'POST',body:rows.map(qbToRow),prefer:'return=representation'});
+ return (data||[]).map(qbFromRow);
+}
+async function qbMaybeSyncLocal(){
+ if(DB.questionsMissing||QB_SYNCING)return;
+ var local=qbLocalLoad();
+ if(!local.length)return;
+ QB_SYNCING=true;
+ try{
+  await sbApi('question_bank',{method:'POST',body:local.map(qbToRow),prefer:'return=minimal'});
+  qbLocalSave([]);
+  await refreshData();
+ }catch(e){/* keep local, try again later */}
+ QB_SYNCING=false;
+}
+async function qbSave(){
+ var bn=qbBn();
+ var q={cls:document.getElementById('qbClass').value,subject:document.getElementById('qbSubject').value.trim(),
+  chapter:document.getElementById('qbChapter').value.trim(),qtype:document.getElementById('qbType').value,
+  question:document.getElementById('qbQuestion').value.trim(),
+  options:[1,2,3,4].map(function(i){return document.getElementById('qbOpt'+i).value.trim();}).filter(Boolean),
+  correct:document.getElementById('qbCorrect').value,answer:document.getElementById('qbAnswer').value.trim(),
+  marks:Number(document.getElementById('qbMarks').value)||0};
+ if(!q.subject||!q.question){alert(bn?'বিষয় আর প্রশ্ন লিখতে হবে।':'Subject and question are required.');return;}
+ if(q.qtype==='mcq'&&q.options.length<2){alert(bn?'MCQ-তে অন্তত ২টা অপশন দাও।':'Give at least 2 options for MCQ.');return;}
+ if(q.qtype!=='mcq'){q.options=[];q.correct='';}
+ if(q.qtype==='mcq'&&!q.answer){var idx=['ক','খ','গ','ঘ'].indexOf(q.correct);q.answer=q.options[idx]||'';}
+ var id=document.getElementById('qbId').value;
+ try{
+  await withBusy(bn?'সেভ হচ্ছে…':'Saving…',async function(){
+   if(id&&id.indexOf('seed-')===0){await qbPersistNew([q]);qbHideSeed(id);}
+   else if(id&&DB.questionsMissing){
+    var local=qbLocalLoad();var found=false;
+    local=local.map(function(x){if(String(x.id)===String(id)){found=true;q.id=id;return q;}return x;});
+    if(!found){q.id=id;local.push(q);}
+    qbLocalSave(local);DB.questions=local;
+   }
+   else if(id){await sbApi('question_bank?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:qbToRow(q),prefer:'return=minimal'});}
+   else await qbPersistNew([q]);
+   if(!DB.questionsMissing)await refreshData();
+  });
+  qbClearForm();renderQBank();
+  qbSetText('qbStatus',bn?'প্রশ্ন সেভ হয়েছে।':'Question saved.');
+ }catch(e){}
+}
+async function qbDelete(id){
+ if(!confirm(qbBn()?'এই প্রশ্নটা মুছে ফেলবে?':'Delete this question?'))return;
+ try{
+  if(String(id).indexOf('seed-')===0)qbHideSeed(id);
+  else if(DB.questionsMissing){
+   var local=qbLocalLoad().filter(function(x){return String(x.id)!==String(id);});
+   qbLocalSave(local);DB.questions=local;
+  }else{
+   await withBusy(qbBn()?'মুছছে…':'Deleting…',async function(){
+    await sbApi('question_bank?id=eq.'+encodeURIComponent(id),{method:'DELETE'});
+    await refreshData();
+   });
+  }
+  delete QB_SELECTED[id];renderQBank();
+ }catch(e){}
+}
+/* ---- question paper ---- */
+function qbPaperMeta(){
+ var sel=qbSelectedList();
+ var exam=((document.getElementById('qbPaperExam')||{}).value||'').trim();
+ var cls=((document.getElementById('qbPaperClass')||{}).value||'').trim()||(sel[0]?sel[0].cls:'');
+ var subject=((document.getElementById('qbPaperSubject')||{}).value||'').trim()||(sel[0]?sel[0].subject:'');
+ var time=((document.getElementById('qbPaperTime')||{}).value||'').trim();
+ var date=((document.getElementById('qbPaperDate')||{}).value||'')||today();
+ return{exam:exam||(qbBn()?'পরীক্ষা':'Exam'),cls:cls,subject:subject,time:time,date:date,total:qbTotalMarks(sel),sel:sel};
+}
+function qbPaperHtml(answerKey){
+ var bn=qbBn(),m=qbPaperMeta(),d=docDesign('qpaper');
+ var title=answerKey?(bn?'উত্তরপত্র':'Answer Key'):(bn?'প্রশ্নপত্র':'Question Paper');
+ var subtitle=[m.exam,m.cls?((bn?'শ্রেণি: ':'Class: ')+m.cls):'',m.subject].filter(Boolean).join('  •  ');
+ var info='<div style="display:flex;flex-wrap:wrap;gap:8px 26px;font-size:16px;font-weight:700;color:'+d.dark+';margin:8px 0 4px">'
+  +'<span>'+esc(bn?'পূর্ণমান: ':'Full marks: ')+esc(num(m.total))+'</span>'
+  +(m.time?'<span>'+esc(bn?'সময়: ':'Time: ')+esc(m.time)+'</span>':'')
+  +'<span>'+esc(bn?'তারিখ: ':'Date: ')+esc(fmtDocDate(m.date))+'</span></div>';
+ var body=info;
+ if(!m.sel.length){
+  body+='<p style="font-size:17px;margin-top:22px">'+esc(bn?'উপরে প্রশ্ন বেছে নিলে এখানে প্রশ্নপত্র দেখাবে।':'Select questions above and the paper will appear here.')+'</p>';
+ }else if(answerKey){
+  body+='<div style="margin-top:16px;font-size:17px;line-height:1.9">'
+   +m.sel.map(function(q,i){return '<div><b>'+esc(num(i+1))+'.</b> '+esc((q.correct?q.correct+') ':'')+(q.answer||(bn?'—':'—')))+' <span style="color:#666">('+esc(num(q.marks))+(bn?' নম্বর':' marks')+')</span></div>';}).join('')
+   +'</div>';
+ }else{
+  body+='<p style="font-size:15px;color:#555;margin-top:8px">'+esc(bn?'সব প্রশ্নের উত্তর দাও। পরিষ্কার করে, নিজের ভাষায় লেখো।':'Answer all questions. Write clearly in your own words.')+'</p>';
+  var letters=['ক','খ','গ','ঘ'];
+  body+=m.sel.map(function(q,i){
+   var opts='';
+   if(q.qtype==='mcq'&&q.options&&q.options.length){
+    opts='<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;margin:6px 0 2px 26px;font-size:16px">'
+     +q.options.map(function(o,j){return '<div>'+letters[j]+') '+esc(o)+'</div>';}).join('')+'</div>';
+   }else if(q.qtype==='tf'){
+    opts='<div style="margin:6px 0 2px 26px;font-size:16px">'+esc(bn?'ক) সত্য    খ) মিথ্যা':'a) True    b) False')+'</div>';
+   }
+   return '<div style="margin-top:16px"><div style="display:flex;gap:10px;align-items:flex-start">'
+    +'<div style="flex:1;font-size:17px;white-space:pre-wrap;word-break:break-word"><b>'+esc(num(i+1))+'.</b> '+esc(q.question)+'</div>'
+    +'<div style="flex:none;background:'+d.soft+';color:'+d.dark+';border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px">'+esc(num(q.marks))+'</div></div>'+opts+'</div>';
+  }).join('');
+ }
+ body+=docSignHtml(d,[{label:t('teacherSign')},{label:t('headSign'),sign:true}]);
+ return docSheetHtml('qpaper',title,subtitle,body,980);
+}
+function renderQBankPaper(){
+ var selBox=document.getElementById('qbDesignSel');
+ if(selBox)selBox.innerHTML=designSelectorHtml('qpaper');
+ setPreview('qbPreview',qbPaperHtml(false));
+}
+function qbPrintPaper(){
+ if(!qbSelectedList().length){alert(qbBn()?'আগে প্রশ্ন বেছে নাও।':'Select questions first.');return;}
+ doPrint('<div class="docPrintPage">'+qbPaperHtml(false)+'</div>');
+}
+function qbPrintAnswerKey(){
+ if(!qbSelectedList().length){alert(qbBn()?'আগে প্রশ্ন বেছে নাও।':'Select questions first.');return;}
+ doPrint('<div class="docPrintPage">'+qbPaperHtml(true)+'</div>');
+}
+async function qbCanvasPages(answerKey){
+ var bn=qbBn(),m=qbPaperMeta(),d=docDesign('qpaper');
+ var logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var W=1240,H=1754,pad=84;
+ var title=answerKey?(bn?'উত্তরপত্র':'Answer Key'):(bn?'প্রশ্নপত্র':'Question Paper');
+ var subtitle=[m.exam,m.cls?((bn?'শ্রেণি: ':'Class: ')+m.cls):'',m.subject].filter(Boolean).join('  •  ');
+ var pages=[],o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,d,logo,W,title,subtitle);
+ function newPage(){
+  finishDocFrame(x,d,W,H);pages.push({canvas:o.c,pageW:595,pageH:842});
+  o=newDocCanvas(W,H);x=o.x;drawDocWatermark(x,logo,W,H);
+  x.fillStyle=d.primary;x.font=docFont(d,700,32);x.textAlign='center';
+  x.fillText(schoolDisplayName('school')+' — '+title,W/2,84);
+  y=140;
+ }
+ function line(text,size,weight,indent,spaceBefore,color){
+  x.font=docFont(d,weight||400,size||32);x.fillStyle=color||'#1c2b21';x.textAlign='left';
+  var wrapped=[];
+  String(text).split('\n').forEach(function(part){wrapped=wrapped.concat(wrapLines(x,part,W-pad*2-(indent||0),99));});
+  wrapped.forEach(function(w,i){
+   var need=(size||32)*1.45+(i===0?(spaceBefore||0):0);
+   if(y+need>H-120)newPage();
+   y+=need;
+   x.font=docFont(d,weight||400,size||32);x.fillStyle=color||'#1c2b21';x.textAlign='left';
+   x.fillText(w,pad+(indent||0),y);
+  });
+ }
+ line((bn?'পূর্ণমান: ':'Full marks: ')+num(m.total)+(m.time?'    '+(bn?'সময়: ':'Time: ')+m.time:'')+'    '+(bn?'তারিখ: ':'Date: ')+fmtDocDate(m.date),32,700,0,6,d.dark);
+ if(answerKey){
+  m.sel.forEach(function(q,i){
+   line(num(i+1)+'. '+(q.correct?q.correct+') ':'')+(q.answer||'—')+'  ('+num(q.marks)+(bn?' নম্বর':' marks')+')',33,400,0,14);
+  });
+ }else{
+  line(bn?'সব প্রশ্নের উত্তর দাও। পরিষ্কার করে, নিজের ভাষায় লেখো।':'Answer all questions. Write clearly in your own words.',28,400,0,8,'#555555');
+  var letters=['ক','খ','গ','ঘ'];
+  m.sel.forEach(function(q,i){
+   line(num(i+1)+'. '+q.question+'  ['+num(q.marks)+']',33,600,0,22);
+   if(q.qtype==='mcq'&&q.options&&q.options.length){
+    for(var j=0;j<q.options.length;j+=2){
+     var left=letters[j]+') '+q.options[j];
+     var right=q.options[j+1]!=null?letters[j+1]+') '+q.options[j+1]:'';
+     if(y+52>H-120)newPage();
+     y+=52;x.font=docFont(d,400,31);x.fillStyle='#1c2b21';x.textAlign='left';
+     x.fillText(wrapLines(x,left,(W-pad*2)/2-30,1)[0],pad+44,y);
+     if(right)x.fillText(wrapLines(x,right,(W-pad*2)/2-30,1)[0],W/2+10,y);
+    }
+   }else if(q.qtype==='tf'){
+    line(bn?'ক) সত্য    খ) মিথ্যা':'a) True    b) False',31,400,44,8);
+   }
+  });
+ }
+ if(y>H-300)newPage();
+ y=drawDocSigns(x,d,[{label:t('teacherSign')},{label:t('headSign'),sign:true}],W,Math.max(y+110,H-190),sig);
+ x.fillStyle='#888';x.font=docFont(d,400,24);x.textAlign='center';
+ x.fillText(num(pages.length+1),W/2,H-48);
+ finishDocFrame(x,d,W,H);
+ pages.push({canvas:o.c,pageW:595,pageH:842});
+ return pages;
+}
+async function qbPdfPaper(){
+ if(!qbSelectedList().length){alert(qbBn()?'আগে প্রশ্ন বেছে নাও।':'Select questions first.');return;}
+ try{canvasesToPdf(await qbCanvasPages(false),'question-paper.pdf');}
+ catch(e){alert(t('pdfFail'));}
+}
+async function qbPdfAnswerKey(){
+ if(!qbSelectedList().length){alert(qbBn()?'আগে প্রশ্ন বেছে নাও।':'Select questions first.');return;}
+ try{canvasesToPdf(await qbCanvasPages(true),'answer-key.pdf');}
+ catch(e){alert(t('pdfFail'));}
+}
+/* ---- Excel template + import ---- */
+function qbExcelTemplate(){
+ var bn=qbBn();
+ var rows=[[bn?'শ্রেণি':'Class',bn?'বিষয়':'Subject',bn?'অধ্যায়':'Chapter',bn?'ধরন':'Type',bn?'প্রশ্ন':'Question',bn?'অপশন ক':'Option A',bn?'অপশন খ':'Option B',bn?'অপশন গ':'Option C',bn?'অপশন ঘ':'Option D',bn?'সঠিক অপশন':'Correct option',bn?'সঠিক উত্তর':'Answer',bn?'নম্বর':'Marks'],
+  ['৫','গণিত','ভগ্নাংশ',bn?'বহুনির্বাচনি':'MCQ','১/২ + ১/২ = কত?','১/৪','১','২','১/২','খ','১',1],
+  ['৫','বাংলা','রচনা',bn?'রচনামূলক':'Essay','"আমার দেশ" সম্পর্কে ১০টি বাক্য লেখো।','','','','','','নিজের ভাষায় লিখবে',10]];
+ saveBase64File('question-bank-template.xlsx',xlsxBase64(rows,bn?'প্রশ্ন ব্যাংক':'Question bank'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+function qbParseCsv(text){
+ var rows=[],row=[],cur='',inQ=false;
+ text=String(text||'').replace(/^\ufeff/,'');
+ for(var i=0;i<text.length;i++){
+  var c=text[i];
+  if(inQ){
+   if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else inQ=false;}
+   else cur+=c;
+  }else if(c==='"')inQ=true;
+  else if(c===','){row.push(cur);cur='';}
+  else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+  else if(c!=='\r')cur+=c;
+ }
+ if(cur!==''||row.length){row.push(cur);rows.push(row);}
+ return rows.filter(function(r){return r.some(function(c){return String(c).trim()!=='';});});
+}
+async function qbUnzipText(bytes,want){
+ var dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ var eocd=-1;
+ for(var i=bytes.length-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+ if(eocd<0)throw new Error('bad xlsx');
+ var count=dv.getUint16(eocd+10,true),off=dv.getUint32(eocd+16,true),found=null;
+ for(var n=0;n<count;n++){
+  var method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true);
+  var nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true);
+  var lho=dv.getUint32(off+42,true);
+  var name=new TextDecoder().decode(bytes.subarray(off+46,off+46+nlen));
+  if(want(name))found={method:method,csize:csize,lho:lho};
+  off+=46+nlen+elen+clen;
+ }
+ if(!found)return null;
+ var lnlen=dv.getUint16(found.lho+26,true),lelen=dv.getUint16(found.lho+28,true);
+ var start=found.lho+30+lnlen+lelen;
+ var data=bytes.subarray(start,start+found.csize);
+ if(found.method===8){
+  if(typeof DecompressionStream==='undefined')throw new Error('no inflate');
+  var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  data=new Uint8Array(await new Response(stream).arrayBuffer());
+ }
+ return new TextDecoder().decode(data);
+}
+async function qbParseXlsx(buf){
+ var bytes=new Uint8Array(buf);
+ var sharedXml=await qbUnzipText(bytes,function(n){return n==='xl/sharedStrings.xml';});
+ var shared=[];
+ if(sharedXml){
+  var sdoc=new DOMParser().parseFromString(sharedXml,'text/xml');
+  sdoc.querySelectorAll('si').forEach(function(si){
+   var txt='';si.querySelectorAll('t').forEach(function(t){txt+=t.textContent;});
+   shared.push(txt);
+  });
+ }
+ var sheetXml=await qbUnzipText(bytes,function(n){return /^xl\/worksheets\/sheet\d+\.xml$/.test(n);});
+ if(!sheetXml)throw new Error('bad xlsx');
+ var doc=new DOMParser().parseFromString(sheetXml,'text/xml'),rows=[];
+ doc.querySelectorAll('row').forEach(function(r){
+  var cells=[];
+  r.querySelectorAll('c').forEach(function(c){
+   var ref=c.getAttribute('r')||'',col=0;
+   var letters=ref.replace(/[0-9]/g,'');
+   for(var i=0;i<letters.length;i++)col=col*26+(letters.charCodeAt(i)-64);
+   col=Math.max(0,col-1);
+   var type=c.getAttribute('t'),val='';
+   if(type==='inlineStr'){c.querySelectorAll('t').forEach(function(t){val+=t.textContent;});}
+   else{
+    var v=c.querySelector('v');val=v?v.textContent:'';
+    if(type==='s')val=shared[Number(val)]||'';
+   }
+   cells[col]=val;
+  });
+  for(var j=0;j<cells.length;j++)if(cells[j]==null)cells[j]='';
+  if(cells.some(function(c){return String(c).trim()!=='';}))rows.push(cells);
+ });
+ return rows;
+}
+function qbTypeFromText(v){
+ var s=String(v||'').trim().toLowerCase();
+ if(!s)return 'short';
+ if(QB_TYPES.some(function(t){return t.v===s;}))return s;
+ if(s.indexOf('বহুনির্বাচনি')>=0||s.indexOf('mcq')>=0||s.indexOf('multiple')>=0)return 'mcq';
+ if(s.indexOf('সৃজনশীল')>=0||s.indexOf('creative')>=0)return 'creative';
+ if(s.indexOf('রচনামূলক')>=0||s.indexOf('essay')>=0)return 'essay';
+ if(s.indexOf('শূন্যস্থান')>=0||s.indexOf('fill')>=0)return 'fill';
+ if(s.indexOf('সত্য')>=0||s.indexOf('true')>=0)return 'tf';
+ return 'short';
+}
+async function qbImportRows(rows){
+ var bn=qbBn();
+ if(!rows||rows.length<2){alert(bn?'ফাইলে প্রশ্ন পাওয়া যায়নি। টেমপ্লেটের মতো করে সাজাও।':'No questions found in the file. Use the template format.');return 0;}
+ var head=rows[0].map(function(h){return String(h||'').trim().toLowerCase().replace(/\s+/g,'');});
+ function col(names){for(var i=0;i<names.length;i++){var idx=head.indexOf(names[i]);if(idx>=0)return idx;}return -1;}
+ var ci={cls:col(['শ্রেণি','class']),subject:col(['বিষয়','subject']),chapter:col(['অধ্যায়','chapter','টপিক','topic']),
+  type:col(['ধরন','type']),question:col(['প্রশ্ন','question']),
+  o1:col(['অপশনক','optiona','ক']),o2:col(['অপশনখ','optionb','খ']),o3:col(['অপশনগ','optionc','গ']),o4:col(['অপশনঘ','optiond','ঘ']),
+  correct:col(['সঠিকঅপশন','correctoption','correct']),answer:col(['সঠিকউত্তর','answer','উত্তর']),marks:col(['নম্বর','marks','mark'])};
+ if(ci.question<0){alert(bn?'ফাইলে "প্রশ্ন" কলাম পাওয়া যায়নি। টেমপ্লেট ডাউনলোড করে সেই মতো সাজাও।':'No "Question" column found. Download the template and follow it.');return 0;}
+ function val(r,i){return i>=0?String(r[i]==null?'':r[i]).trim():'';}
+ var out=[];
+ rows.slice(1).forEach(function(r){
+  var question=val(r,ci.question);if(!question)return;
+  var options=[val(r,ci.o1),val(r,ci.o2),val(r,ci.o3),val(r,ci.o4)].filter(Boolean);
+  var qtype=qbTypeFromText(val(r,ci.type));
+  if(qtype==='mcq'&&options.length<2)qtype='short';
+  out.push({cls:val(r,ci.cls)||'৫',subject:val(r,ci.subject)||(bn?'সাধারণ':'General'),chapter:val(r,ci.chapter),
+   qtype:qtype,question:question,options:qtype==='mcq'?options:[],
+   correct:qtype==='mcq'?val(r,ci.correct):'',answer:val(r,ci.answer),
+   marks:Number(String(val(r,ci.marks)).replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);}))||1});
+ });
+ if(!out.length){alert(bn?'ফাইলে প্রশ্ন পাওয়া যায়নি।':'No questions found in the file.');return 0;}
+ if(!confirm(bn?(num(out.length)+'টি প্রশ্ন প্রশ্ন ব্যাংকে যোগ করবে?'):( 'Add '+out.length+' questions to the question bank?')))return 0;
+ await withBusy(bn?'যোগ হচ্ছে…':'Importing…',async function(){
+  await qbPersistNew(out);
+  if(!DB.questionsMissing)await refreshData();
+ });
+ renderQBank();
+ alert(bn?(num(out.length)+'টি প্রশ্ন যোগ হয়েছে।'):(out.length+' questions added.'));
+ return out.length;
+}
+function qbImportFile(ev){
+ var file=ev.target.files[0];ev.target.value='';if(!file)return;
+ var reader=new FileReader();
+ reader.onload=async function(){
+  try{
+   var rows;
+   if(/\.csv$/i.test(file.name))rows=qbParseCsv(reader.result);
+   else rows=await qbParseXlsx(reader.result);
+   await qbImportRows(rows);
+  }catch(e){alert(qbBn()?'ফাইলটা পড়া যায়নি। Excel (.xlsx) বা CSV ফাইল দাও, টেমপ্লেটের মতো করে।':'Could not read the file. Give an Excel (.xlsx) or CSV file in the template format.');}
+ };
+ if(/\.csv$/i.test(file.name))reader.readAsText(file);
+ else reader.readAsArrayBuffer(file);
+}
+/* ---- AI question tool -> bank ---- */
+async function aiSaveToQBank(){
+ var bn=aiBn();
+ var text=(document.getElementById('aiOutput')||{}).value||'';
+ if(!text.trim()){aiStatus(bn?'আগে "তৈরি করো" চাপ দিয়ে প্রশ্ন বানাও।':'Generate the questions first.');return;}
+ var cls=aiV('cls')||'৫',subject=aiV('subject')||(bn?'সাধারণ':'General'),chapter=aiV('chapter');
+ var qtype=aiV('qtype'),full=Number(aiV('marks'))||0;
+ var lines=text.split('\n'),items=[],cur=null;
+ lines.forEach(function(line){
+  var m=line.match(/^\s*[০-৯0-9]+\s*[.)]\s*(.+)$/);
+  if(m){if(cur)items.push(cur);cur={question:m[1].trim(),options:[]};}
+  else if(cur){
+   var om=line.match(/ক\)\s*([^খ]*?)\s*খ\)\s*([^গ]*?)\s*গ\)\s*([^ঘ]*?)\s*ঘ\)\s*(.*)$/);
+   var em=line.match(/a\)\s*([^b]*?)\s*b\)\s*([^c]*?)\s*c\)\s*([^d]*?)\s*d\)\s*(.*)$/i);
+   if(om)cur.options=[om[1],om[2],om[3],om[4]].map(function(o){return o.replace(/_+/g,'').trim();}).filter(Boolean);
+   else if(em)cur.options=[em[1],em[2],em[3],em[4]].map(function(o){return o.replace(/_+/g,'').trim();}).filter(Boolean);
+   else if(line.trim()&&line.indexOf('—')!==0&&!/^(পূর্ণমান|Full marks)/.test(line.trim()))cur.question+='\n'+line.trim();
+  }
+ });
+ if(cur)items.push(cur);
+ items=items.filter(function(it){return it.question.length>3;});
+ if(!items.length){aiStatus(bn?'লেখা থেকে প্রশ্ন খুঁজে পাওয়া যায়নি।':'No questions found in the text.');return;}
+ var each=full>0?Math.max(1,Math.round(full/items.length)):1;
+ var rows=items.map(function(it){
+  var type=qtype==='mixed'?(it.options.length>=2?'mcq':'short'):(qtype||'short');
+  if(type==='mcq'&&it.options.length<2)type='short';
+  return{cls:cls,subject:subject,chapter:chapter,qtype:type,question:it.question,
+   options:type==='mcq'?it.options:[],correct:'',answer:'',marks:each};
+ });
+ try{
+  await withBusy(bn?'সেভ হচ্ছে…':'Saving…',async function(){
+   await qbPersistNew(rows);
+   if(!DB.questionsMissing)await refreshData();
+  });
+  renderQBank();
+  aiStatus(bn?(num(rows.length)+'টি প্রশ্ন প্রশ্ন ব্যাংকে সেভ হয়েছে। বাম দিকের মেনু থেকে "প্রশ্ন ব্যাংক" খুলে দেখো।'):(rows.length+' questions saved to the Question Bank. Open "Question Bank" from the left menu.'));
+ }catch(e){aiStatus(bn?'সেভ হয়নি। আবার চেষ্টা করো।':'Could not save. Try again.');}
+}
+
 function exportBackup(){
  saveFile('student-backup-'+today()+'.json',backupJsonString(),'application/json');
 }
@@ -5675,7 +6305,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.0';
+var APP_VERSION='2.17.1';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
