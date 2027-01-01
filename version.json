@@ -1,9 +1,9 @@
 {
-  "version": "2.16.4",
-  "versionCode": 29,
+  "version": "2.17.0",
+  "versionCode": 30,
   "shellVersionCode": 20,
-  "notes_bn": "ID card er notun 4ta design jog hoyeche: nil, maroon-sonali, beguni-golapi, teal-komola. Ager sobuj design o ache. Student list theke design beche preview dekha jabe, print/PDF e sei design asbe. Thikana ek line e thakbe, signature er upore lekha uthbe na. Bam diker menu te Excel Download section: student, teacher, hazira, beton, result, gallery Excel (.xlsx) download. Update koro chap dao.",
-  "notes_en": "Four new ID card designs added: blue, maroon-gold, purple-pink, teal-orange. The original green design remains. Pick a design with preview in the student list; print/PDF use it. Address stays on one line, clear of the signature. New Excel Download section in the left menu: students, teachers, attendance, fees, results and gallery as Excel (.xlsx). Tap Update now.",
+  "notes_bn": "Notun AI section jog hoyeche: bam diker menu te AI Sohayok. Notice lekha, proshno toiri, folafoler montobbo, Facebook caption, chithi/dorkhasto, quiz, path porikolpona ar ovibabok barta — 8ta tool free template e, internet charai cholbe. Copy, download, print kora jabe; notice save ar barta pathano te neya jabe. AI chat o ache: Settings e nijer Gemini Key bosale asol AI uttor asbe (AI Studio theke free Key pawa jay, Key shudhu ei device ei thakbe). Update koro chap dao.",
+  "notes_en": "New AI section: AI Assistant in the left menu. Write notices, make questions, result comments, Facebook captions, letters, quizzes, lesson plans and guardian messages — 8 free template tools, work offline. Copy, download, print; save as notice or take to Send Message. AI chat included: add your own Gemini Key in Settings for real AI answers (free key from AI Studio, key stays only on this device). Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
