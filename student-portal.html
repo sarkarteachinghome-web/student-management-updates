@@ -20,6 +20,40 @@ header img{width:96px;height:96px;flex:none;object-fit:contain;background:#fff;b
 .langSwitch button.on{background:#059669;color:#fff}
 .card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .card h2{font-size:20px;margin-bottom:8px}
+/* v2.16.3 calendar + events */
+.secHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.secHead h2{margin:0}
+.seeAllBtn{background:none;border:0;color:#0e6b3c;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:4px 2px;white-space:nowrap}
+.seeAllBtn:hover{text-decoration:underline}
+.calHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.calTitle{font-size:18px;font-weight:800;color:#0b4d2e;text-align:center;flex:1}
+.calArrow{width:36px;height:36px;border-radius:50%;border:1px solid #cfe3d4;background:#eef7f0;color:#0b4d2e;font-size:20px;font-weight:800;cursor:pointer;line-height:1;flex:none}
+.calTable{width:100%;border-collapse:collapse;text-align:center;font-size:13px;margin-top:0}
+.calTable th{background:transparent;color:#0e6b3c;padding:5px 2px;border:0;font-size:12px;text-align:center}
+.calTable td{padding:3px 2px;border:0}
+.calTable tr:nth-child(even) td{background:transparent}
+.calDay{position:relative;width:38px;height:38px;max-width:100%;border:0;background:transparent;border-radius:50%;font:inherit;font-size:14px;cursor:pointer;color:#1c2b21;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
+.calDay:hover{background:#e6f4ea}
+.calDay.todayCell{background:#0e8a44;color:#fff;font-weight:800}
+.calDay.selected{box-shadow:inset 0 0 0 2px #0e6b3c}
+.evDot{width:6px;height:6px;border-radius:50%;background:#f59e0b;display:block;margin-top:2px}
+.calDay.todayCell .evDot{background:#ffd54f}
+.calFoot{display:flex;justify-content:center;margin-top:8px}
+.calTodayBtn{border:1px solid #0e6b3c;background:#eef7f0;color:#0b4d2e;border-radius:999px;padding:5px 18px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.calDayEvents{margin-top:10px;border-top:1px solid #e6eee8;padding-top:8px}
+.calDayEvents h4{font-size:14px;color:#0b4d2e;margin-bottom:4px}
+.evRow{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef3ef}
+.evRow:last-child{border-bottom:0}
+.evDateBox{background:linear-gradient(160deg,#12a150,#0b6e3c);color:#fff;border-radius:10px;min-width:52px;padding:7px 4px;text-align:center;line-height:1.15;flex:none;box-shadow:0 3px 8px rgba(11,110,60,.3)}
+.evDateBox b{display:block;font-size:19px}
+.evDateBox span{display:block;font-size:13px;opacity:.92}
+.evMain{flex:1;min-width:0;line-height:1.45}
+.evRow.past{opacity:.55}
+.evPastBadge{display:inline-block;background:#e5e7eb;color:#475569;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;margin-left:6px}
+.evModal{display:none;position:fixed;inset:0;background:rgba(4,40,22,.55);z-index:90;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.evModal.open{display:flex}
+.evModalBox{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:560px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.evModalClose{width:34px;height:34px;border-radius:50%;border:1px solid #dce8de;background:#f4f9f4;font-size:17px;cursor:pointer;flex:none}
 .muted{color:#64748b;font-size:14px}
 label{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
 input,select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;font-size:16px;background:#fff}
@@ -158,8 +192,10 @@ tr:nth-child(even) td{background:#f0fdf4}
 <button type="button" data-lang="en" onclick="setLang('en')">English</button>
 </div></div>
 
+<div class="card" id="calendarCard"><div id="portalCalendar"></div></div>
+<div class="card" id="eventCard" style="display:none"><div class="secHead"><h2 id="tEvents"></h2><button type="button" class="seeAllBtn" id="seeAllEventsBtn" onclick="openAllEvents()">সব দেখুন</button></div><div id="eventList"></div></div>
 <div class="card" id="noticeCard" style="display:none"><h2 id="tNotices"></h2><div id="noticeList"></div></div>
-<div class="card" id="eventCard" style="display:none"><h2 id="tEvents"></h2><div id="eventList"></div></div>
+<div id="allEventsModal" class="evModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeAllEvents()"><div class="evModalBox"><div class="secHead"><h2 id="tEventsAll">ইভেন্ট / অনুষ্ঠান</h2><button type="button" class="evModalClose" onclick="closeAllEvents()" aria-label="Close">✕</button></div><div id="allEventsList"></div></div></div>
 
 <div class="card" id="nitiCard">
 <h2 id="nitiTitle">নীতি বাক্য</h2>
@@ -254,7 +290,7 @@ classTeacher:'শ্রেণি শিক্ষকের স্বাক্ষ�
 errGeneric:'তথ্য মিলছে না। মোবাইল নম্বর, শ্রেণি আর রোল ঠিক করে আবার দাও।',
 errNet:'ইন্টারনেট পাওয়া যাচ্ছে না, আবার চেষ্টা করো।',errSetup:'লিংকটা ঠিক নেই। স্কুল অফিস থেকে নতুন লিংক নাও।',
 loading:'খোঁজা হচ্ছে…',examNote:'প্রবেশপত্র ও সিট প্ল্যান পরীক্ষার আগে স্কুল থেকে দেওয়া হবে। এখানে নম্বরপত্র, বেতন রশিদ আর হাজিরা দেখা যাবে।',
-schoolDefault:'শিক্ষার্থী পোর্টাল',taka:'টাকা মাত্র',facebookPage:'ফেসবুক পেজ',whatsapp:'WhatsApp',notices:'নোটিশ বোর্ড',events:'আসন্ন অনুষ্ঠান',noNotices:'এখনো কোনো নোটিশ নেই।',noEvents:'আসন্ন কোনো অনুষ্ঠান নেই।'},
+schoolDefault:'শিক্ষার্থী পোর্টাল',taka:'টাকা মাত্র',facebookPage:'ফেসবুক পেজ',whatsapp:'WhatsApp',notices:'নোটিশ বোর্ড',events:'ইভেন্ট / অনুষ্ঠান',noNotices:'এখনো কোনো নোটিশ নেই।',noEvents:'কোনো ইভেন্ট নেই'},
 en:{title:'View student information',note:'Enter the guardian mobile number, class and roll to see the marksheet, fee receipt and attendance. No password needed. If one mobile number has several students, class and roll tell them apart.',
 mobile:'Guardian mobile number',cls:'Class (as written in school records)',roll:'Roll',view:'View information',
 setupSummary:'Tap here if the link does not work',setupNote:'Use the link given by the school. If you lost it, ask the school office for a new one.',
@@ -267,9 +303,11 @@ classTeacher:'Class Teacher',receiver:'Received by',date:'Date',amountWords:'In 
 errGeneric:'Information does not match. Check the mobile number, class and roll, then try again.',
 errNet:'No internet connection. Please try again.',errSetup:'This link is not valid. Please get a new link from the school office.',
 loading:'Searching…',examNote:'Admit card and seat plan will be given by the school before the exam. Here you can see the marksheet, fee receipt and attendance.',
-schoolDefault:'Student Portal',taka:'taka only',facebookPage:'Facebook Page',whatsapp:'WhatsApp',notices:'Notice Board',events:'Upcoming Events',noNotices:'No notices yet.',noEvents:'No upcoming events.'}};
+schoolDefault:'Student Portal',taka:'taka only',facebookPage:'Facebook Page',whatsapp:'WhatsApp',notices:'Notice Board',events:'Events',noNotices:'No notices yet.',noEvents:'No events'}};
 Object.assign(I18N.bn,{navNiti:'নীতি বাক্য',nitiTitle:'নীতি বাক্য',nitiNote:'শিক্ষার্থীদের জন্য ছবিসহ ৫০টি নীতি বাক্য। প্রতিদিন একটি করে বদলে যাবে। কার্ড PNG ডাউনলোড বা শেয়ার করা যাবে।',nitiDailyTitle:'আজকের নীতি বাক্য',nitiAllTitle:'সব নীতি বাক্য',nitiSearchPh:'বাক্য খোঁজো…',nitiAllCat:'সব বিষয়',nitiDownload:'PNG ডাউনলোড',nitiShare:'শেয়ার করো',nitiDelete:'মুছে দাও',nitiNone:'কোনো বাক্য পাওয়া যায়নি।',nitiCount:'{x}টি দেখাচ্ছে (মোট {y}টি)',nitiAddTitle:'নিজের নীতি বাক্য যোগ করো',nitiBnLabel:'বাংলা বাক্য *',nitiEnLabel:'English (চাইলে)',nitiCatLabel:'বিষয় (যেমন: সততা)',nitiImgLabel:'ছবি (চাইলে)',nitiAddBtn:'যোগ করো',nitiCustomNote:'নিজের যোগ করা বাক্য শুধু এই ডিভাইসেই সেভ থাকবে।',nitiNeedBn:'আগে বাংলা বাক্যটা লেখো।',nitiAdded:'নীতি বাক্য যোগ হয়েছে।',nitiConfirmDelete:'এই বাক্যটা মুছে দেবে?',nitiStorageFull:'ডিভাইসে জায়গা নেই। ছোট ছবি দিয়ে আবার চেষ্টা করো।',nitiShowAll:'সব নীতি বাক্য দেখো',nitiHideAll:'নীতি বাক্য লুকাও'});
 Object.assign(I18N.en,{navNiti:'Moral Quotes',nitiTitle:'Moral Quotes',nitiNote:'50 moral quotes with pictures for students. A new one is highlighted every day. Download a card as PNG or share it.',nitiDailyTitle:"Today's moral quote",nitiAllTitle:'All moral quotes',nitiSearchPh:'Search quotes…',nitiAllCat:'All topics',nitiDownload:'Download PNG',nitiShare:'Share',nitiDelete:'Delete',nitiNone:'No quote found.',nitiCount:'Showing {x} of {y}',nitiAddTitle:'Add your own moral quote',nitiBnLabel:'Bangla quote *',nitiEnLabel:'English (optional)',nitiCatLabel:'Topic (e.g. Honesty)',nitiImgLabel:'Picture (optional)',nitiAddBtn:'Add quote',nitiCustomNote:'Your own quotes are saved on this device only.',nitiNeedBn:'Write the Bangla quote first.',nitiAdded:'Quote added.',nitiConfirmDelete:'Delete this quote?',nitiStorageFull:'No space on this device. Try a smaller picture.',nitiShowAll:'Show all moral quotes',nitiHideAll:'Hide moral quotes'});
+Object.assign(I18N.bn,{seeAll:'সব দেখুন',todayWord:'আজ',pastEvent:'শেষ হয়ে গেছে',upcomingWord:'আসন্ন',pastEventsWord:'আগের ইভেন্ট',noEventThisDay:'এই তারিখে কোনো ইভেন্ট নেই',prevMonth:'আগের মাস',nextMonth:'পরের মাস'});
+Object.assign(I18N.en,{seeAll:'See all',todayWord:'Today',pastEvent:'Past',upcomingWord:'Upcoming',pastEventsWord:'Past events',noEventThisDay:'No events on this date',prevMonth:'Previous month',nextMonth:'Next month'});
 var LANG='bn';try{var _l=localStorage.getItem('portalLang');if(_l==='en'||_l==='bn')LANG=_l;}catch(e){}
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.bn[k]||k;}
 var BN_DIGITS='০১২৩৪৫৬৭৮৯';
@@ -324,9 +362,98 @@ function fmtDate(ds){
  var months=LANG==='bn'?['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']:['January','February','March','April','May','June','July','August','September','October','November','December'];
  return num(Number(p[2]))+' '+months[Number(p[1])-1]+' '+num(p[0]);
 }
+/* ---- v2.16.3 calendar (12 months) + events ---- */
+var CAL_VIEW=null,CAL_SELECTED='';
+var CAL_MONTHS_BN=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var CAL_MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function calTodayStr(){
+ try{
+  var parts={};
+  new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()).forEach(function(x){parts[x.type]=x.value;});
+  if(parts.year&&parts.month&&parts.day)return parts.year+'-'+parts.month+'-'+parts.day;
+ }catch(e){}
+ var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function portalEvents(){
+ var evs=(PUBLIC&&PUBLIC.events)||(DATA&&DATA.events)||[];
+ return evs.slice().sort(function(a,b){return String(a.date||'').localeCompare(String(b.date||''));});
+}
+function calPad(n){return String(n).padStart(2,'0');}
+function eventItemHtml(e,isPast){
+ var p=String(e.date||'').split('-');
+ var box=p.length===3?'<div class="evDateBox"><b>'+esc(num(calPad(Number(p[2]))))+'</b><span>'+esc(num(calPad(Number(p[1]))))+'</span></div>'
+  :'<div class="evDateBox"><b>—</b><span>—</span></div>';
+ var sub=[e.place||e.class_name||e.cls||e.class||'',e.time?num(e.time):''].filter(Boolean).join(' • ');
+ return '<div class="evRow'+(isPast?' past':'')+'">'+box+'<div class="evMain"><b>'+esc(e.title||'')+'</b>'
+  +(isPast?'<span class="evPastBadge">'+esc(t('pastEvent'))+'</span>':'')
+  +(sub?'<div class="muted">'+esc(sub)+'</div>':'')
+  +(e.description?'<div>'+esc(e.description)+'</div>':'')+'</div></div>';
+}
+function renderPortalCalendar(){
+ try{
+  var el=document.getElementById('portalCalendar');if(!el)return;
+  if(!CAL_VIEW){var tp=calTodayStr().split('-');CAL_VIEW={y:Number(tp[0]),m:Number(tp[1])-1};}
+  var y=CAL_VIEW.y,m=CAL_VIEW.m,td=calTodayStr();
+  var firstDow=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  var wd=LANG==='bn'?['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var title=(LANG==='bn'?CAL_MONTHS_BN[m]:CAL_MONTHS_EN[m])+' '+num(y);
+  var evs=portalEvents();
+  var h='<div class="calHead"><button type="button" class="calArrow calPrev" onclick="calNav(-1)" aria-label="'+esc(t('prevMonth'))+'">‹</button>'
+   +'<div class="calTitle">'+esc(title)+'</div>'
+   +'<button type="button" class="calArrow calNext" onclick="calNav(1)" aria-label="'+esc(t('nextMonth'))+'">›</button></div>';
+  h+='<table class="calTable"><tr>'+wd.map(function(w){return '<th>'+esc(w)+'</th>';}).join('')+'</tr><tr>';
+  for(var b=0;b<firstDow;b++)h+='<td></td>';
+  for(var d=1;d<=days;d++){
+   var ds=y+'-'+calPad(m+1)+'-'+calPad(d),dow=new Date(y,m,d).getDay();
+   var has=evs.some(function(e){return e.date===ds;});
+   var cls='calDay'+(ds===td?' todayCell':'')+(ds===CAL_SELECTED?' selected':'')+(has?' hasEvent':'');
+   h+='<td><button type="button" class="'+cls+'" data-date="'+ds+'" onclick="calSelectDate(\''+ds+'\')">'+esc(num(d))+(has?'<i class="evDot"></i>':'')+'</button></td>';
+   if(dow===6&&d<days)h+='</tr><tr>';
+  }
+  h+='</tr></table><div class="calFoot"><button type="button" class="calTodayBtn" onclick="calGoToday()">'+esc(t('todayWord'))+'</button></div>';
+  if(CAL_SELECTED){
+   var dayEvs=evs.filter(function(e){return e.date===CAL_SELECTED;});
+   h+='<div class="calDayEvents"><h4>'+esc(fmtDate(CAL_SELECTED))+'</h4>'
+    +(dayEvs.length?dayEvs.map(function(e){return eventItemHtml(e);}).join(''):'<p class="muted">'+esc(t('noEventThisDay'))+'</p>')+'</div>';
+  }
+  el.innerHTML=h;
+ }catch(e){}
+}
+function calNav(delta){
+ try{
+  if(!CAL_VIEW){var tp=calTodayStr().split('-');CAL_VIEW={y:Number(tp[0]),m:Number(tp[1])-1};}
+  var m=CAL_VIEW.m+delta,y=CAL_VIEW.y;
+  while(m<0){m+=12;y--;}
+  while(m>11){m-=12;y++;}
+  CAL_VIEW={y:y,m:m};renderPortalCalendar();
+ }catch(e){}
+}
+function calGoToday(){
+ try{var td=calTodayStr(),p=td.split('-');CAL_VIEW={y:Number(p[0]),m:Number(p[1])-1};CAL_SELECTED=td;renderPortalCalendar();}catch(e){}
+}
+function calSelectDate(ds){try{CAL_SELECTED=String(ds||'');renderPortalCalendar();}catch(e){}}
+function openAllEvents(){
+ try{
+  var box=document.getElementById('allEventsList'),modal=document.getElementById('allEventsModal');
+  if(!box||!modal)return;
+  var td=calTodayStr(),all=portalEvents();
+  var up=all.filter(function(e){return !e.date||e.date>=td;});
+  var past=all.filter(function(e){return e.date&&e.date<td;}).slice().reverse();
+  if(!all.length)box.innerHTML='<p class="muted">'+esc(t('noEvents'))+'</p>';
+  else{
+   var h='';
+   if(up.length)h+='<h4 style="color:#0b4d2e;margin:4px 0">'+esc(t('upcomingWord'))+'</h4>'+up.map(function(e){return eventItemHtml(e);}).join('');
+   if(past.length)h+='<h4 style="color:#0b4d2e;margin:14px 0 4px">'+esc(t('pastEventsWord'))+'</h4>'+past.map(function(e){return eventItemHtml(e,true);}).join('');
+   box.innerHTML=h;
+  }
+  modal.classList.add('open');
+ }catch(e){}
+}
+function closeAllEvents(){var modal=document.getElementById('allEventsModal');if(modal)modal.classList.remove('open');}
 function renderPublic(){
  var ns=(PUBLIC&&PUBLIC.notices)||(DATA&&DATA.notices)||[];
- var evs=(PUBLIC&&PUBLIC.events)||(DATA&&DATA.events)||[];
+ var allEvs=portalEvents(),td=calTodayStr();
+ var evs=allEvs.filter(function(e){return !e.date||e.date>=td;});
  var nc=document.getElementById('noticeCard'),ec=document.getElementById('eventCard');
  if(nc){nc.style.display='block';
   document.getElementById('tNotices').textContent=t('notices');
@@ -335,10 +462,11 @@ function renderPublic(){
   }).join(''):'<p class="muted">'+esc(t('noNotices'))+'</p>';}
  if(ec){ec.style.display='block';
   document.getElementById('tEvents').textContent=t('events');
-  document.getElementById('eventList').innerHTML=evs.length?evs.slice(0,5).map(function(e){
-   var when=[e.date?fmtDate(e.date):'',e.time?num(e.time):'',e.place||''].filter(Boolean).join(' • ');
-   return '<div class="neItem"><b>'+esc(e.title||'')+'</b>'+(when?'<div class="muted">'+esc(when)+'</div>':'')+(e.description?'<div>'+esc(e.description)+'</div>':'')+'</div>';
-  }).join(''):'<p class="muted">'+esc(t('noEvents'))+'</p>';}
+  var sb=document.getElementById('seeAllEventsBtn');if(sb)sb.textContent=t('seeAll');
+  var ta=document.getElementById('tEventsAll');if(ta)ta.textContent=t('events');
+  document.getElementById('eventList').innerHTML=evs.length?evs.slice(0,4).map(function(e){return eventItemHtml(e);}).join('')
+   :'<p class="muted">'+esc(t('noEvents'))+'</p>';}
+ try{renderPortalCalendar();}catch(e){}
 }
 async function loadPublic(){
  if(!CFG)return;
