@@ -1,9 +1,9 @@
 {
-  "version": "2.17.21",
-  "versionCode": 51,
+  "version": "2.17.22",
+  "versionCode": 52,
   "shellVersionCode": 20,
-  "notes_bn": "অভিভাবক অ্যাকাউন্ট সেকশন যোগ হয়েছে — অভিভাবক তালিকা, লগইন তৈরি আর শিক্ষার্থী লিংক।",
-  "notes_en": "Parent Accounts section added — guardian list, login creation and student linking.",
+  "notes_bn": "অভিভাবক অ্যাকাউন্টে এক চাপে সব শিক্ষার্থীর লগইন তৈরি বাটন যোগ হয়েছে।",
+  "notes_en": "Parent Accounts: one-tap button to create logins for all students.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
