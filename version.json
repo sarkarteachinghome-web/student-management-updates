@@ -1,9 +1,9 @@
 {
-  "version": "2.17.13",
-  "versionCode": 43,
+  "version": "2.17.14",
+  "versionCode": 44,
   "shellVersionCode": 20,
-  "notes_bn": "ক্যালেন্ডারে এখন গ্রামীণ দৃশ্যের ব্যাকগ্রাউন্ড। অটো প্রকৃতি (মাস অনুযায়ী বদলাবে), সরিষার ফুল, নদী, পাহাড়, আকাশ বা সাদা — ক্যালেন্ডারের নিচ থেকে বেছে নেওয়া যাবে।",
-  "notes_en": "Calendar now has a village-scene background. Choose auto nature (changes by month), mustard flowers, river, hills, sky or plain from below the calendar.",
+  "notes_bn": "সফটওয়্যারে এখন মোট ১৯টি ডিজাইন। নতুন ১০টি রঙিন ইন্টারফেস ডিজাইন যোগ হয়েছে, আগের ডিজাইনগুলোও আছে। সেটিংস থেকে পছন্দের ডিজাইন বেছে নিন।",
+  "notes_en": "Now 19 designs in total. 10 new colourful interface designs added, previous designs kept. Choose from Settings.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
