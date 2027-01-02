@@ -4741,6 +4741,7 @@ var MS_DESIGNS={
  5:{primary:'#4338ca',dark:'#312e81',accent:'#f58220',page:'#eef2ff',headerBg:'#e0e7ff',pill:'#a5b4fc',rowBase:'#e0e7ff',rowAlt:'#fef3c7',box1:'#fef08a',box2:'#bbf7d0',box3:'#fbcfe8',infoBorder:'#f58220'}
 };
 function msDesign(){return MS_DESIGNS[docDesigns.marksheet]||MS_DESIGNS[1];}
+function sheetSchoolFont(name,avail){var t=String(name||'');var n=t.replace(/[\u09be-\u09cd\u09d7\u0981-\u0983]/g,'').length;var f=Math.floor(avail/Math.max(1,n*0.60));return Math.max(17,Math.min(34,f));}
 function sheetWatermarkHtml(size){return '<img src="'+esc(logoSrc())+'" alt="" style="position:absolute;left:50%;top:52%;width:'+(size||430)+'px;height:'+(size||430)+'px;object-fit:contain;transform:translate(-50%,-50%);opacity:.10;pointer-events:none;z-index:5">';}
 function sheetFooterHtml(){return '<div style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;font-weight:700;color:#444;z-index:6">Developed by : Arif Sarkar</div>';}
 function drawSheetFooter(x,W,H){x.save();x.fillStyle='#444';x.font='700 26px system-ui,"Noto Sans Bengali",sans-serif';x.textAlign='center';x.fillText('Developed by : Arif Sarkar',W/2,H-34);x.restore();}
@@ -4864,7 +4865,7 @@ function marksheetHtml(){
    '<div style="display:inline-block;background:#fef3c7;border:1px solid #d97706;border-radius:16px;padding:3px 26px;font-size:15px;font-style:italic">“'+slogan+'”</div>'+
    '<div style="display:flex;align-items:center;gap:14px;margin-top:8px">'+
     '<img src="'+esc(logoSrc())+'" alt="" style="width:96px;height:96px;object-fit:contain;flex:none">'+
-    '<div style="flex:1"><div style="font-size:34px;font-weight:800;line-height:1.25">'+school+'</div>'+
+     '<div style="flex:1;min-width:0"><div style="font-size:'+sheetSchoolFont(schoolDisplayName('school'),430)+'px;font-weight:800;line-height:1.25;white-space:nowrap">'+school+'</div>'+
     (addr?'<div style="font-size:20px;font-weight:700">'+addr+(LANG==='bn'?'।':'')+'</div>':'')+
     '<div style="font-size:20px;font-weight:700">'+esc(st.examTitle)+'</div></div>'+
     '<div style="width:96px;flex:none"></div></div>'+
@@ -5002,7 +5003,7 @@ function tabulationHtml(){
    '<div style="display:inline-block;background:#fef3c7;border:1px solid #d97706;border-radius:16px;padding:3px 26px;font-size:14px;font-style:italic">“'+slogan+'”</div>'+
    '<div style="display:flex;align-items:center;gap:14px;margin-top:8px">'+
     '<img src="'+esc(logoSrc())+'" alt="" style="width:88px;height:88px;object-fit:contain;flex:none">'+
-    '<div style="flex:1"><div style="font-size:32px;font-weight:800;line-height:1.25">'+school+'</div>'+
+     '<div style="flex:1;min-width:0"><div style="font-size:'+sheetSchoolFont(schoolDisplayName('school'),440)+'px;font-weight:800;line-height:1.25;white-space:nowrap">'+school+'</div>'+
     (addr?'<div style="font-size:19px;font-weight:700">'+addr+(LANG==='bn'?'।':'')+'</div>':'')+
     '<div style="font-size:19px;font-weight:700">'+esc(st.examTitle)+'</div></div>'+
     '<div style="width:88px;flex:none"></div></div>'+
@@ -5037,7 +5038,7 @@ async function tabulationCanvas(){
  x.fillStyle='#111';x.fillText(wrapLines(x,'“'+slogan+'”',sw-40,1)[0],W/2,94);
  if(logo)drawContain(x,logo,80,128,160,160);
  x.fillStyle='#111';
- fitSize(x,school,800,56,W-470,32);
+ fitSize(x,school,800,56,W-470,24);
  x.font='800 '+parseInt(x.font.match(/(\d+)px/)[1],10)+'px system-ui,"Noto Sans Bengali",sans-serif';
  x.fillText(wrapLines(x,school,W-470,1)[0],W/2+40,182);
  x.font='700 34px system-ui,"Noto Sans Bengali",sans-serif';
@@ -5566,7 +5567,7 @@ async function marksheetCanvas(){
  x.fillStyle='#111';x.fillText(wrapLines(x,'“'+slogan+'”',sw-40,1)[0],W/2,99);
  if(logo)drawContain(x,logo,80,140,170,170);
  x.fillStyle='#111';
- fitSize(x,school,800,58,W-470,32);
+ fitSize(x,school,800,58,W-470,24);
  x.font='800 '+parseInt(x.font.match(/(\d+)px/)[1],10)+'px system-ui,"Noto Sans Bengali",sans-serif';
  x.fillText(wrapLines(x,school,W-470,1)[0],W/2+40,196);
  x.font='700 36px system-ui,"Noto Sans Bengali",sans-serif';
@@ -6922,7 +6923,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.7';
+var APP_VERSION='2.17.8';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
