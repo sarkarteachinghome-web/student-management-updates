@@ -1,9 +1,9 @@
 {
-  "version": "2.17.19",
-  "versionCode": 49,
+  "version": "2.17.20",
+  "versionCode": 50,
   "shellVersionCode": 20,
-  "notes_bn": "নতুন ডিজাইন ২০ — মোবাইল অ্যাপ: উপরে স্কুল, গোল কার্ড, নিচে হোম-হাজিরা-বেতন-পরীক্ষা-মেনু। ড্যাশবোর্ডের রঙিন ডট বা Settings থেকে বেছে নাও।",
-  "notes_en": "New Design 20 — mobile app: school on top, round cards, Home-Attendance-Fees-Exams-Menu bottom nav. Pick it from the dashboard colour dots or Settings.",
+  "notes_bn": "ডিজাইন ২০-তে হালকা লেখা গাঢ় করা হয়েছে — ঠিকানা, ইমেইল, শুভ রাত্রি সব স্পষ্ট দেখা যাবে।",
+  "notes_en": "Design 20 light text made dark and bold — address, email and greeting are now clear.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
