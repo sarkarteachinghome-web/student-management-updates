@@ -771,6 +771,7 @@ body[data-theme="13"] .muted{color:#374151}
 .webHero h2{color:#fff;font-size:26px;margin:6px 0}.webHero .webSlogan{opacity:.95;font-weight:700}.webHero .webContact{opacity:.92;margin-top:6px}
 .webLink{word-break:break-all;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px;margin:14px auto;max-width:640px;font-weight:700}
 .webOpenBtn{display:inline-block;background:#fff;color:#0b6e3c;font-weight:800;border-radius:999px;padding:12px 26px;text-decoration:none;font-size:17px}
+/* v2.17.17 Developed by credit bold */ .devCredit{font-weight:900} .devCreditDash{color:#0b4d2e} body[data-theme="2"] .devCreditDash,body[data-theme="13"] .devCreditDash{color:#a7f3c9;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -802,7 +803,7 @@ body[data-theme="13"] .muted{color:#374151}
 <a class="waBtn" id="sideWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return openWhatsapp(event)" style="width:100%;justify-content:center;margin-bottom:8px;display:none"><span class="waIcon">✆</span><span data-i18n="whatsappBtn">WhatsApp</span></a>
 <a class="fbBtn" id="sideFacebookBtn" href="https://www.facebook.com/profile.php?id=100057608522432" target="_blank" rel="noopener noreferrer" onclick="return openFacebook(event)" style="width:100%;justify-content:center;margin-bottom:8px"><span class="fbIcon">f</span><span data-i18n="facebookPage">ফেসবুক পেজ</span></a>
 <div style="text-align:center;margin-top:16px"><span style="display:inline-block;background:#0b6e3c;color:#fff;border-radius:14px;padding:8px 26px 10px;line-height:1.35;box-shadow:0 4px 14px rgba(11,110,60,.35)"><span style="display:block;font-size:21px;font-weight:700" dir="rtl" lang="ar">العلم نور</span><span style="display:block;font-size:14px;font-weight:700">"জ্ঞানই আলো"</span></span></div>
-<p style="text-align:center;font-size:11px;color:rgba(255,255,255,.65);margin:8px 0 4px">Developed by Arif Sarkar</p>
+<p class="devCredit" style="text-align:center;font-size:13px;font-weight:900;letter-spacing:.3px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);margin:8px 0 4px">Developed by Arif Sarkar</p>
 <button onclick="doLogout()"><span class="snIcon">⏻</span><span data-i18n="logout">লগআউট</span></button>
 </div>
 </aside>
@@ -886,7 +887,7 @@ body[data-theme="13"] .muted{color:#374151}
 <p class="muted" style="margin-top:12px" data-i18n="dashNote">ডেটা অনলাইনে সেভ থাকে — ফোন, ল্যাপটপ, ওয়েব সব জায়গায় এক ডেটা দেখাবে। তাও মাঝে মাঝে সেটিংস থেকে ব্যাকআপ (JSON) ডাউনলোড করে রাখা ভালো।</p>
 </div>
 <div style="text-align:center;margin-top:16px"><span style="display:inline-block;background:#0b6e3c;color:#fff;border-radius:14px;padding:8px 26px 10px;line-height:1.35;box-shadow:0 4px 14px rgba(11,110,60,.35)"><span style="display:block;font-size:21px;font-weight:700" dir="rtl" lang="ar">العلم نور</span><span style="display:block;font-size:14px;font-weight:700">"জ্ঞানই আলো"</span></span></div>
-<p style="text-align:center;font-size:12px;color:#8aa392;margin-top:8px">Developed by Arif Sarkar</p>
+<p class="devCredit devCreditDash" style="text-align:center;font-size:14px;font-weight:900;letter-spacing:.3px;margin-top:8px">Developed by Arif Sarkar</p>
 </section>
 
 <!-- STUDENTS -->
@@ -1900,7 +1901,7 @@ body[data-theme="13"] .muted{color:#374151}
 <textarea id="setupKey" rows="3" placeholder="eyJhbGciOi..." autocomplete="off"></textarea>
 <p class="muted" style="margin-top:8px" data-i18n="setupHint">এগুলো Supabase ড্যাশবোর্ডের Settings &gt; API-তে পাবে। "anon public" key-টাই বসাও, service_role key নয়।</p>
 <div style="text-align:center;margin-top:16px"><span style="display:inline-block;background:#0b6e3c;color:#fff;border-radius:14px;padding:8px 26px 10px;line-height:1.35;box-shadow:0 4px 14px rgba(11,110,60,.35)"><span style="display:block;font-size:21px;font-weight:700" dir="rtl" lang="ar">العلم نور</span><span style="display:block;font-size:14px;font-weight:700">"জ্ঞানই আলো"</span></span></div>
-<p style="text-align:center;font-size:12px;color:#8aa392;margin-top:8px">Developed by Arif Sarkar</p>
+<p class="devCredit" style="text-align:center;font-size:14px;font-weight:900;letter-spacing:.3px;color:#0b4d2e;margin-top:8px">Developed by Arif Sarkar</p>
 <div class="btnrow"><button style="flex:1" data-i18n="setupBtn" onclick="doSetup()">সেভ করে লগইনে যাও</button></div>
 </div>
 </div>
@@ -1919,7 +1920,7 @@ body[data-theme="13"] .muted{color:#374151}
  onkeydown="if(event.key==='Enter')doLogin()">
 <div class="btnrow"><button style="flex:1" data-i18n="loginBtn" onclick="doLogin()">লগইন</button></div>
 <div style="text-align:center;margin-top:16px"><span style="display:inline-block;background:#0b6e3c;color:#fff;border-radius:14px;padding:8px 26px 10px;line-height:1.35;box-shadow:0 4px 14px rgba(11,110,60,.35)"><span style="display:block;font-size:21px;font-weight:700" dir="rtl" lang="ar">العلم نور</span><span style="display:block;font-size:14px;font-weight:700">"জ্ঞানই আলো"</span></span></div>
-<p style="text-align:center;font-size:12px;color:#8aa392;margin-top:8px">Developed by Arif Sarkar</p>
+<p class="devCredit" style="text-align:center;font-size:14px;font-weight:900;letter-spacing:.3px;color:#0b4d2e;margin-top:8px">Developed by Arif Sarkar</p>
 <p class="muted" style="margin-top:12px;text-align:center" data-i18n="forgotNote">পাসওয়ার্ড ভুলে গেলে Supabase ড্যাশবোর্ড থেকে বদলে নাও।</p>
 <div class="btnrow"><button class="sec" style="flex:1" data-i18n="changeConnection" onclick="resetConnection()">সংযোগ বদলাও</button></div>
 </div>
@@ -7474,7 +7475,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.16';
+var APP_VERSION='2.17.17';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
