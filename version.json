@@ -1,9 +1,9 @@
 {
-  "version": "2.17.8",
-  "versionCode": 38,
+  "version": "2.17.9",
+  "versionCode": 39,
   "shellVersionCode": 20,
-  "notes_bn": "Marksheet ar tabulation sheet e school naam ek line e esheche. Update koro chap dao.",
-  "notes_en": "School name now fits on one line in marksheet and tabulation sheet headers. Tap Update now.",
+  "notes_bn": "মার্কসীট ও ট্যাবুলেশন শীটের টেবিল হেডারের লেখা এখন সব ডিজাইনে স্পষ্ট সাদা বোল্ড।",
+  "notes_en": "Marksheet and tabulation table header text is now clear white bold in all designs.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
