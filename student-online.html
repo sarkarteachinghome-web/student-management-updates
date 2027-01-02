@@ -4773,7 +4773,7 @@ function msCalc(st){
 function msSetStateFromResult(r,exam){
  var year=new Date().getFullYear();
  msState={key:'result|'+exam+'|'+r.st.id,exam:exam,studentId:r.st.id,
-  name:r.st.name,roll:r.st.roll||'',cls:r.st.cls,section:r.st.section||'',
+  name:r.st.name,roll:r.st.roll||'',cls:r.st.cls,section:r.st.section||'',photo:r.st.photo||'',
   examTitle:LANG==='bn'?exam+'র নম্বরপত্র-'+num(year)+' খ্রি.':exam+' Marksheet '+year,
   subjects:r.subjects.map(function(m){return {subject:m.subject,full:m.full,marks:m.marks};})};
 }
@@ -4791,7 +4791,7 @@ function msLoadFromSelection(){
  var year=new Date().getFullYear();
  msState={key:key,exam:exam,studentId:st?st.id:'',
   name:st?st.name:'',roll:st?(st.roll||''):'',cls:st?st.cls:(clsEl?clsEl.value:''),
-  section:st?(st.section||''):'',
+  section:st?(st.section||''):'',photo:st?(st.photo||''):'',
   examTitle:exam?(LANG==='bn'?exam+'র নম্বরপত্র-'+num(year)+' খ্রি.':exam+' Marksheet '+year)
                :(LANG==='bn'?'বার্ষিক পরীক্ষার নম্বরপত্র-'+num(year)+' খ্রি.':'Annual Examination Marksheet '+year),
   subjects:subjects||msDefaultSubjects()};
@@ -4857,6 +4857,16 @@ function msGradeChartHtml(d){
  }).join('');
  return '<table class="msGradeChart" style="border-collapse:collapse;background:#fff"><tr style="background:'+d.dark+'">'+th+'</tr>'+rows+'</table>';
 }
+function msPhotoSrc(){
+ if(msState&&msState.photo)return msState.photo;
+ if(msState&&msState.studentId){var st=byId(msState.studentId);if(st&&st.photo)return st.photo;}
+ return '';
+}
+function msPhotoHtml(d){
+ var src=msPhotoSrc();
+ if(src)return '<img class="msStudentPhoto" src="'+esc(src)+'" alt="" style="width:92px;height:108px;object-fit:cover;border:2px solid '+d.primary+';border-radius:10px;flex:none;background:#fff">';
+ return '<div class="msStudentPhotoBox" style="width:92px;height:108px;border:2px dashed '+d.primary+';border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;color:#6b7d70;font-size:13px;background:#fff;padding:4px">'+esc(LANG==='bn'?'ছবি':'Photo')+'</div>';
+}
 function marksheetHtml(){
  if(!msState)msLoadFromSelection();
  var d=msDesign(),st=msState,c=msCalc();
@@ -4884,9 +4894,11 @@ function marksheetHtml(){
     '<div style="width:96px;flex:none"></div></div>'+
    '<div style="display:inline-block;background:'+d.pill+';border:2px solid '+d.dark+';border-radius:18px;padding:4px 54px;font-size:21px;font-weight:800;margin-top:6px">'+esc(t('msTitle'))+'</div>'+
   '</div>'+
-  '<div style="border:2px solid '+d.infoBorder+';border-radius:14px;background:#fff;padding:14px 20px;margin-top:16px;font-size:20px">'+
+  '<div style="border:2px solid '+d.infoBorder+';border-radius:14px;background:#fff;padding:12px 16px;margin-top:16px;font-size:20px;display:flex;gap:16px;align-items:center">'+
+   '<div style="flex:1;min-width:0">'+
    '<div style="display:flex;justify-content:space-between;gap:16px"><div><b>'+esc(t('msNameLabel'))+' :</b> <b style="font-weight:800">'+esc(st.name||'—')+'</b></div><div><b>'+esc(t('msRollLabel'))+' :</b> '+esc(num(st.roll||'—'))+'</div></div>'+
-   '<div style="display:flex;justify-content:space-between;gap:16px;margin-top:8px"><div><b>'+esc(t('msClassLabel'))+' :</b> '+esc(num(st.cls||'—'))+'</div><div><b>'+esc(t('msSectionLabel'))+' :</b> '+esc(st.section||'—')+'</div></div>'+
+   '<div style="display:flex;justify-content:space-between;gap:16px;margin-top:10px"><div><b>'+esc(t('msClassLabel'))+' :</b> '+esc(num(st.cls||'—'))+'</div><div><b>'+esc(t('msSectionLabel'))+' :</b> '+esc(st.section||'—')+'</div></div>'+
+   '</div>'+msPhotoHtml(d)+
   '</div>'+
   '<table style="width:100%;border-collapse:collapse;margin-top:16px"><tr style="background:'+d.dark+';color:#fff">'+
    '<th style="padding:12px 14px;border:1px solid '+d.dark+';color:#fff;font-weight:800;text-align:left;font-size:20px;width:38%">'+esc(t('subject'))+'</th>'+
@@ -5563,7 +5575,7 @@ async function seatCanvas(pageStudents,exam,room,session,cols,rows,pageNo,pageCo
 async function marksheetCanvas(){
  if(!msState)msLoadFromSelection();
  var d=msDesign(),st=msState,c=msCalc();
- var logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc()),msPhoto=await loadImg(msPhotoSrc());
  var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
  var school=schoolDisplayName('school'),slogan=schoolSlogan();
  var addr=(DB.settings&&DB.settings.address)||'';
@@ -5598,11 +5610,19 @@ async function marksheetCanvas(){
  x.fillStyle='#111';x.font='700 36px system-ui,"Noto Sans Bengali",sans-serif';x.textAlign='left';
  var msNameLabel=t('msNameLabel')+' : ';x.fillText(msNameLabel,80,y+60);
  x.font='800 36px system-ui,"Noto Sans Bengali",sans-serif';
- x.fillText(wrapLines(x,(st.name||'—'),700-x.measureText(msNameLabel).width,1)[0],80+x.measureText(msNameLabel).width,y+60);
+ x.fillText(wrapLines(x,(st.name||'—'),660-x.measureText(msNameLabel).width,1)[0],80+x.measureText(msNameLabel).width,y+60);
  x.font='700 36px system-ui,"Noto Sans Bengali",sans-serif';
  x.fillText(wrapLines(x,t('msClassLabel')+' : '+num(st.cls||'—'),700,1)[0],80,y+118);
- x.fillText(t('msRollLabel')+' : '+num(st.roll||'—'),840,y+60);
- x.fillText(t('msSectionLabel')+' : '+(st.section||'—'),840,y+118);
+ x.fillText(wrapLines(x,t('msRollLabel')+' : '+num(st.roll||'—'),220,1)[0],790,y+60);
+ x.fillText(wrapLines(x,t('msSectionLabel')+' : '+(st.section||'—'),220,1)[0],790,y+118);
+ /* student photo / empty box */
+ var phX=W-44-142,phY=y+12,phW=126,phH=126;
+ x.fillStyle='#ffffff';rr(x,phX,phY,phW,phH,14);x.fill();
+ if(msPhoto){x.save();rr(x,phX,phY,phW,phH,14);x.clip();drawCover(x,msPhoto,phX,phY,phW,phH);x.restore();}
+ else{x.setLineDash([9,7]);x.strokeStyle=d.primary;x.lineWidth=3;rr(x,phX,phY,phW,phH,14);x.stroke();x.setLineDash([]);
+  x.fillStyle='#6b7d70';x.font='700 24px system-ui,"Noto Sans Bengali",sans-serif';x.textAlign='center';
+  x.fillText(LANG==='bn'?'ছবি':'Photo',phX+phW/2,phY+phH/2+8);}
+ if(msPhoto){x.strokeStyle=d.primary;x.lineWidth=3;rr(x,phX,phY,phW,phH,14);x.stroke();}
  /* table */
  y=622;
  var pad=44,tw=W-pad*2,frac=[0.38,0.17,0.19,0.12,0.14];
@@ -6954,7 +6974,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.11';
+var APP_VERSION='2.17.12';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
