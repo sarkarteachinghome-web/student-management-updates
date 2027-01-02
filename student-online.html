@@ -1776,8 +1776,8 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function thisMonth(){return today().slice(0,7);}
 function taka(n){var v=Number(n||0).toLocaleString('en-IN');return '৳'+(LANG==='bn'?bnNum(v):v);}
-function classes(){var s={};DB.students.forEach(function(x){if(x.cls)s[x.cls]=1;});return Object.keys(s).sort(function(a,b){return (parseFloat(a)-parseFloat(b))||a.localeCompare(b);});} var STANDARD_CLASSES=['Play','Baby','প্রথম','দ্বিতীয়','তৃতীয়','চতুর্থ','পঞ্চম','ষষ্ঠ','সপ্তম','অষ্টম','নবম','দশম']; var CLASS_ALIAS={'play':'Play','প্লে':'Play','baby':'Baby','বেবি':'Baby','1':'প্রথম','১':'প্রথম','2':'দ্বিতীয়','২':'দ্বিতীয়','3':'তৃতীয়','৩':'তৃতীয়','4':'চতুর্থ','৪':'চতুর্থ','5':'পঞ্চম','৫':'পঞ্চম','6':'ষষ্ঠ','৬':'ষষ্ঠ','7':'সপ্তম','৭':'সপ্তম','8':'অষ্টম','৮':'অষ্টম','9':'নবম','৯':'নবম','10':'দশম','১০':'দশম','One':'প্রথম','Two':'দ্বিতীয়','Three':'তৃতীয়','Four':'চতুর্থ','Five':'পঞ্চম','Six':'ষষ্ঠ','Seven':'সপ্তম','Eight':'অষ্টম','Nine':'নবম','Ten':'দশম'}; var CLASS_REMOVED=['Nursery','nursery','নার্সারি','KG','kg','কেজি']; function normalizeClass(c){c=String(c||'').trim();return CLASS_ALIAS[c]||c;} function allClasses(){var out=STANDARD_CLASSES.slice();classes().forEach(function(c){var n=normalizeClass(c);if(CLASS_REMOVED.indexOf(String(c).trim())>=0)return;if(out.indexOf(n)<0)out.push(n);});return out;}
-function sortedStudents(list){return list.slice().sort(function(a,b){return String(a.cls).localeCompare(String(b.cls),undefined,{numeric:true})||String(a.section||'').localeCompare(String(b.section||''))||(Number(a.roll)||999)-(Number(b.roll)||999)||a.name.localeCompare(b.name);});}
+function classes(){var s={};DB.students.forEach(function(x){if(x.cls)s[x.cls]=1;});return Object.keys(s).sort(function(a,b){return (classIdx(a)-classIdx(b))||a.localeCompare(b);});} var STANDARD_CLASSES=['প্লে','বেবি','প্রথম','দ্বিতীয়','তৃতীয়','চতুর্থ','পঞ্চম','ষষ্ঠ','সপ্তম','অষ্টম','নবম','দশম']; var CLASS_ALIAS={'play':'প্লে','Play':'প্লে','প্লে':'প্লে','baby':'বেবি','Baby':'বেবি','বেবি':'বেবি','1':'প্রথম','১':'প্রথম','2':'দ্বিতীয়','২':'দ্বিতীয়','3':'তৃতীয়','৩':'তৃতীয়','4':'চতুর্থ','৪':'চতুর্থ','5':'পঞ্চম','৫':'পঞ্চম','6':'ষষ্ঠ','৬':'ষষ্ঠ','7':'সপ্তম','৭':'সপ্তম','8':'অষ্টম','৮':'অষ্টম','9':'নবম','৯':'নবম','10':'দশম','১০':'দশম','One':'প্রথম','Two':'দ্বিতীয়','Three':'তৃতীয়','Four':'চতুর্থ','Five':'পঞ্চম','Six':'ষষ্ঠ','Seven':'সপ্তম','Eight':'অষ্টম','Nine':'নবম','Ten':'দশম'}; var CLASS_REMOVED=['Nursery','nursery','নার্সারি','KG','kg','কেজি']; function normalizeClass(c){c=String(c||'').trim();return CLASS_ALIAS[c]||c;} function allClasses(){var out=STANDARD_CLASSES.slice();classes().forEach(function(c){var n=normalizeClass(c);if(CLASS_REMOVED.indexOf(String(c).trim())>=0)return;if(out.indexOf(n)<0)out.push(n);});return out;}
+function rollNum(r){var v=parseInt(String(r||'').replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);}),10);return isNaN(v)?9999:v;} function classIdx(c){var i=STANDARD_CLASSES.indexOf(normalizeClass(c));return i<0?99:i;} function sortedStudents(list){return list.slice().sort(function(a,b){return (classIdx(a.cls)-classIdx(b.cls))||String(normalizeClass(a.cls)).localeCompare(String(normalizeClass(b.cls)),undefined,{numeric:true})||String(a.section||'').localeCompare(String(b.section||''))||rollNum(a.roll)-rollNum(b.roll)||a.name.localeCompare(b.name);});}
 function byId(id){return DB.students.find(function(x){return x.id===id;});}
 
 function showPage(p){
@@ -2156,7 +2156,7 @@ async function sbApi(path,options,retried){
 /* ---- row mapping (server columns <-> app fields) ---- */
 function sbStudentFromRow(r){
  return {
-  id:r.id,name:r.name||'',cls:r.class_name||'',section:r.section||'',roll:r.roll||'',
+  id:r.id,name:r.name||'',cls:normalizeClass(r.class_name||''),section:r.section||'',roll:r.roll||'',
   guardian:r.guardian_name||'',mobile:r.guardian_mobile||'',address:r.address||'',
   dob:r.date_of_birth||'',gender:r.gender||'',
   fee:(r.monthly_fee==null?'':Number(r.monthly_fee)),photo:r.photo||''
@@ -2979,7 +2979,7 @@ function renderStudents(){
   if(!q)return true;
   return (st.name+' '+st.roll+' '+st.mobile+' '+st.guardian+' '+(st.section||'')).toLowerCase().indexOf(q)>=0;
  }).sort(function(a,b){
-  return classSortIndex(a.cls)-classSortIndex(b.cls)||String(a.cls).localeCompare(String(b.cls),undefined,{numeric:true})||String(a.section||'').localeCompare(String(b.section||''),undefined,{numeric:true})||(Number(a.roll)||999)-(Number(b.roll)||999)||String(a.name).localeCompare(String(b.name));
+  return classSortIndex(a.cls)-classSortIndex(b.cls)||String(a.cls).localeCompare(String(b.cls),undefined,{numeric:true})||String(a.section||'').localeCompare(String(b.section||''),undefined,{numeric:true})||rollNum(a.roll)-rollNum(b.roll)||String(a.name).localeCompare(String(b.name));
  });
  var cnt=document.getElementById('studentListCount');
  if(cnt)cnt.textContent=t('studentCountX',{n:num(list.length)});
@@ -5885,7 +5885,7 @@ var QB_SEEDS=[
 ];
 function qbBn(){return LANG!=='en';}
 function qbTypeLabel(v){var t=QB_TYPES.find(function(x){return x.v===v;});return t?(qbBn()?t.bn:t.en):(v||'');}
-function qbFromRow(r){return{id:r.id,cls:r.class_name||'',subject:r.subject||'',chapter:r.chapter||'',qtype:r.qtype||'short',question:r.question||'',options:Array.isArray(r.options)?r.options:[],correct:r.correct_option||'',answer:r.answer||'',marks:(r.marks==null?1:Number(r.marks))};}
+function qbFromRow(r){return{id:r.id,cls:normalizeClass(r.class_name||''),subject:r.subject||'',chapter:r.chapter||'',qtype:r.qtype||'short',question:r.question||'',options:Array.isArray(r.options)?r.options:[],correct:r.correct_option||'',answer:r.answer||'',marks:(r.marks==null?1:Number(r.marks))};}
 function qbToRow(q){return{class_name:q.cls||'',subject:q.subject||'',chapter:q.chapter||'',qtype:q.qtype||'short',question:q.question||'',options:q.options||[],correct_option:q.correct||'',answer:q.answer||'',marks:Number(q.marks)||0};}
 function qbLocalLoad(){try{var a=JSON.parse(localStorage.getItem(QB_LOCAL_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
 function qbLocalSave(a){try{localStorage.setItem(QB_LOCAL_KEY,JSON.stringify(a));}catch(e){}}
@@ -6461,7 +6461,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.4';
+var APP_VERSION='2.17.5';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
@@ -7634,5 +7634,5 @@ function saveChatSettings(){
 }
 try{renderChatSettings();}catch(e){}
 </script>
-<datalist id="standardClassList"><option value="Play"></option><option value="Baby"></option><option value="প্রথম"></option><option value="দ্বিতীয়"></option><option value="তৃতীয়"></option><option value="চতুর্থ"></option><option value="পঞ্চম"></option><option value="ষষ্ঠ"></option><option value="সপ্তম"></option><option value="অষ্টম"></option><option value="নবম"></option><option value="দশম"></option></datalist></body>
+<datalist id="standardClassList"><option value="প্লে"></option><option value="বেবি"></option><option value="প্রথম"></option><option value="দ্বিতীয়"></option><option value="তৃতীয়"></option><option value="চতুর্থ"></option><option value="পঞ্চম"></option><option value="ষষ্ঠ"></option><option value="সপ্তম"></option><option value="অষ্টম"></option><option value="নবম"></option><option value="দশম"></option></datalist></body>
 </html>
