@@ -1,9 +1,9 @@
 {
-  "version": "2.17.3",
-  "versionCode": 33,
+  "version": "2.17.4",
+  "versionCode": 34,
   "shellVersionCode": 20,
-  "notes_bn": "Student list section ekhon class o section onujayi sajano: Shikkharthi page e class beche nao, tarpor section beche nao. Prottek class-section alada group e dekhabe, roll number onujayi sajano, roll pashe boro kore dekhabe. Prottek student er pashe Edit (sompadona) ar Delete (mucho) button ache, ID card button-o ache. Mot kotojon student dekhacche tao upore dekhabe. Update koro chap dao.",
-  "notes_en": "Student list is now organised by class and section: on the Students page choose a class, then a section. Each class-section shows as its own group, sorted by roll number with the roll shown clearly beside each student. Every student has Edit and Delete buttons beside them, plus ID card buttons. The total number of students shown is displayed at the top. Tap Update now.",
+  "notes_bn": "Class list bodle geche: Nursery ar KG bad, Baby add hoyeche. Ekhon class holo Play, Baby, prothom, dwitiyo, tritiyo, choturtho, ponchom, shostho, soptom, ashtom, nobom, doshom. Sob jaygay class filter ar list e ei order ei dekhabe. Update koro chap dao.",
+  "notes_en": "Class list changed: Nursery and KG removed, Baby added. Classes are now Play, Baby, and first to tenth in Bangla (প্রথম to দশম). Every class filter and list uses this order. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
