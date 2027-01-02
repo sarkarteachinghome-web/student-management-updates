@@ -1,9 +1,9 @@
 {
-  "version": "2.17.9",
-  "versionCode": 39,
+  "version": "2.17.10",
+  "versionCode": 40,
   "shellVersionCode": 20,
-  "notes_bn": "মার্কসীট ও ট্যাবুলেশন শীটের টেবিল হেডারের লেখা এখন সব ডিজাইনে স্পষ্ট সাদা বোল্ড।",
-  "notes_en": "Marksheet and tabulation table header text is now clear white bold in all designs.",
+  "notes_bn": "মার্কসীট ও ট্যাবুলেশন শীটে ছাত্র/ছাত্রীর নাম এখন সব ডিজাইনে মোটা অক্ষরে (bold)।",
+  "notes_en": "Student name is now bold in marksheet and tabulation sheet in all designs.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
