@@ -767,6 +767,10 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 
 body[data-theme="13"] .themeMini span{color:#e5e7eb}
 body[data-theme="13"] .muted{color:#374151}
+.webHero{background:linear-gradient(135deg,#0b6e3c,#0ea5a4 55%,#2563eb);color:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.webHero h2{color:#fff;font-size:26px;margin:6px 0}.webHero .webSlogan{opacity:.95;font-weight:700}.webHero .webContact{opacity:.92;margin-top:6px}
+.webLink{word-break:break-all;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px;margin:14px auto;max-width:640px;font-weight:700}
+.webOpenBtn{display:inline-block;background:#fff;color:#0b6e3c;font-weight:800;border-radius:999px;padding:12px 26px;text-decoration:none;font-size:17px}
 </style>
 </head>
 <body>
@@ -783,6 +787,7 @@ body[data-theme="13"] .muted{color:#374151}
 <button data-pg="docs" onclick="showPage('docs')"><span class="snIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="marksheet" onclick="openMarksheetSection()"><span class="snIcon">মা</span><span data-i18n="navMarksheet">মার্কসীট</span></button>
 <button data-pg="tabulation" onclick="openTabulationSection()"><span class="snIcon">টা</span><span data-i18n="navTabulation">ট্যাবুলেশন শীট</span></button>
+<button data-pg="website" onclick="showPage('website')"><span class="snIcon">🌐</span><span data-i18n="navWebsite">ওয়েবসাইট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="snIcon">✉</span><span data-i18n="navMessages">বার্তা পাঠাও</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="snIcon">SMS</span><span id="bulkNavLabel">বাল্ক SMS ও নোটিফিকেশন</span><span class="aiNewBadge" id="bulkNewBadge">নতুন</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="snIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
@@ -1558,6 +1563,24 @@ body[data-theme="13"] .muted{color:#374151}
 </div>
 </section>
 
+<!-- WEBSITE -->
+<section class="page" id="pg-website">
+<div class="webHero">
+<div style="font-size:40px">🌐</div>
+<div class="webSlogan" id="webSlogan"></div>
+<h2 id="webSchoolName"></h2>
+<div class="webContact" id="webContact"></div>
+<div class="webLink" id="webLinkText">https://sarkarteachinghome-web.github.io/student-management-updates/</div>
+<div class="btnrow" style="justify-content:center">
+<a class="webOpenBtn" id="webOpenBtn" href="https://sarkarteachinghome-web.github.io/student-management-updates/" target="_blank" rel="noopener noreferrer" onclick="return openWebsite(event)" data-i18n="websiteOpen">ওয়েবসাইট খুলো</a>
+<button type="button" class="sec" onclick="copyWebsiteLink()" data-i18n="websiteCopy">লিংক কপি করো</button>
+</div>
+<p style="margin-top:12px;opacity:.95" data-i18n="websiteNote">স্কুলের ওয়েবসাইটে ভর্তি, নোটিশ, গ্যালারি আর যোগাযোগের তথ্য পাওয়া যাবে।</p>
+</div>
+<div class="card" style="margin-top:14px"><h2 data-i18n="noticeBoard">নোটিশ বোর্ড</h2><div id="webNotices"></div></div>
+<div class="card"><h2 data-i18n="eventsTitle">ইভেন্ট / অনুষ্ঠান</h2><div id="webEvents"></div></div>
+</section>
+
 <!-- SETTINGS -->
 <section class="page" id="pg-settings">
 <div class="card" id="appUpdateCard">
@@ -1760,6 +1783,7 @@ body[data-theme="13"] .muted{color:#374151}
 <button data-pg="docs" onclick="showPage('docs')"><span class="navIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="marksheet" onclick="openMarksheetSection()"><span class="navIcon">মা</span><span data-i18n="navMarksheet">মার্কসীট</span></button>
 <button data-pg="tabulation" onclick="openTabulationSection()"><span class="navIcon">টা</span><span data-i18n="navTabulation">ট্যাবুলেশন শীট</span></button>
+<button data-pg="website" onclick="showPage('website')"><span class="navIcon">🌐</span><span data-i18n="navWebsite">ওয়েবসাইট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="navIcon">✉</span><span data-i18n="navMessages">বার্তা</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="navIcon">🔔</span><span id="bulkNavLabelM">বাল্ক SMS</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="navIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
@@ -1826,8 +1850,8 @@ Object.assign(I18N.en,{sessionExpired:'Your login has expired. Please log in aga
 Object.assign(I18N.bn,{seeAll:'সব দেখুন',todayWord:'আজ',noEventsEmpty:'কোনো ইভেন্ট নেই',addEventBtn:'+ ইভেন্ট যোগ করো',pastEvent:'শেষ হয়ে গেছে',upcomingWord:'আসন্ন',pastEventsWord:'আগের ইভেন্ট',noEventThisDay:'এই তারিখে কোনো ইভেন্ট নেই',prevMonth:'আগের মাস',nextMonth:'পরের মাস'});
 Object.assign(I18N.en,{seeAll:'See all',todayWord:'Today',noEventsEmpty:'No events',addEventBtn:'+ Add event',pastEvent:'Past',upcomingWord:'Upcoming',pastEventsWord:'Past events',noEventThisDay:'No events on this date',prevMonth:'Previous month',nextMonth:'Next month'});
 var LANG_KEY='schoolOnlineLangV1';
-Object.assign(I18N.bn,{navMarksheet:'মার্কসীট',msTitle:'মার্কসীট',msEditHint:'নিচের সব ঘর বদলানো যাবে। গ্রেড, জিপিএ, মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',msExamTitle:'পরীক্ষার শিরোনাম',msAddSubject:'+ বিষয় যোগ করো',msDelSubject:'মুছো',msTotalMarks:'মোট নম্বর',msPosition:'পজিশন',msHeadTeacher:'প্রধান শিক্ষক',msNameLabel:'ছাত্র/ছাত্রীর নাম',msRollLabel:'রোল নং',msClassLabel:'শ্রেণি',msSectionLabel:'শাখা',msGpaLabel:'জিপিএ',msDesignUser:'আমার ডিজাইন',msSummary:'মোট {total} / {full} • জিপিএ {gpa} • পজিশন {pos}',navTabulation:'ট্যাবুলেশন শীট',tbTitle:'ক্লাসভিত্তিক রেজাল্ট শীট / ট্যাবুলেশন শীট',tbEditHint:'নিচের সব ঘর বদলানো যাবে। মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',tbAddStudent:'+ শিক্ষার্থী যোগ করো',tbTotalStudents:'মোট ছাত্র/ছাত্রী',tbFullMarks:'পূর্ণমান',tbSerialNote:'সর্বোচ্চ মোট নম্বর থেকে সর্বনিম্ন মোট নম্বর অনুযায়ী সিরিয়াল',tbPosition:'ক্রমিক / পজিশন',tbStudentName:'ছাত্র/ছাত্রীর নাম'});
-Object.assign(I18N.en,{navMarksheet:'Marksheet',msTitle:'Marksheet',msEditHint:'Every field below can be edited. Grade, GPA, total marks and position are calculated automatically.',msExamTitle:'Exam title',msAddSubject:'+ Add subject',msDelSubject:'Delete',msTotalMarks:'Total marks',msPosition:'Position',msHeadTeacher:'Head Teacher',msNameLabel:'Student name',msRollLabel:'Roll No',msClassLabel:'Class',msSectionLabel:'Section',msGpaLabel:'GPA',msDesignUser:'My design',msSummary:'Total {total} / {full} • GPA {gpa} • Position {pos}',navTabulation:'Tabulation Sheet',tbTitle:'Class-wise Result Sheet / Tabulation Sheet',tbEditHint:'Every field below can be edited. Total marks and position are calculated automatically.',tbAddStudent:'+ Add student',tbTotalStudents:'Total students',tbFullMarks:'Full marks',tbSerialNote:'Serial from highest total marks to lowest',tbPosition:'Serial / Position',tbStudentName:'Student name'});
+Object.assign(I18N.bn,{navMarksheet:'মার্কসীট',msTitle:'মার্কসীট',msEditHint:'নিচের সব ঘর বদলানো যাবে। গ্রেড, জিপিএ, মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',msExamTitle:'পরীক্ষার শিরোনাম',msAddSubject:'+ বিষয় যোগ করো',msDelSubject:'মুছো',msTotalMarks:'মোট নম্বর',msPosition:'পজিশন',msHeadTeacher:'প্রধান শিক্ষক',msNameLabel:'ছাত্র/ছাত্রীর নাম',msRollLabel:'রোল নং',msClassLabel:'শ্রেণি',msSectionLabel:'শাখা',msGpaLabel:'জিপিএ',msDesignUser:'আমার ডিজাইন',msSummary:'মোট {total} / {full} • জিপিএ {gpa} • পজিশন {pos}',navTabulation:'ট্যাবুলেশন শীট',navWebsite:'ওয়েবসাইট',websiteOpen:'ওয়েবসাইট খুলো',websiteCopy:'লিংক কপি করো',websiteNote:'স্কুলের ওয়েবসাইটে ভর্তি, নোটিশ, গ্যালারি আর যোগাযোগের তথ্য পাওয়া যাবে।',websiteCopied:'ওয়েবসাইটের লিংক কপি হয়েছে।',tbTitle:'ক্লাসভিত্তিক রেজাল্ট শীট / ট্যাবুলেশন শীট',tbEditHint:'নিচের সব ঘর বদলানো যাবে। মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',tbAddStudent:'+ শিক্ষার্থী যোগ করো',tbTotalStudents:'মোট ছাত্র/ছাত্রী',tbFullMarks:'পূর্ণমান',tbSerialNote:'সর্বোচ্চ মোট নম্বর থেকে সর্বনিম্ন মোট নম্বর অনুযায়ী সিরিয়াল',tbPosition:'ক্রমিক / পজিশন',tbStudentName:'ছাত্র/ছাত্রীর নাম'});
+Object.assign(I18N.en,{navMarksheet:'Marksheet',msTitle:'Marksheet',msEditHint:'Every field below can be edited. Grade, GPA, total marks and position are calculated automatically.',msExamTitle:'Exam title',msAddSubject:'+ Add subject',msDelSubject:'Delete',msTotalMarks:'Total marks',msPosition:'Position',msHeadTeacher:'Head Teacher',msNameLabel:'Student name',msRollLabel:'Roll No',msClassLabel:'Class',msSectionLabel:'Section',msGpaLabel:'GPA',msDesignUser:'My design',msSummary:'Total {total} / {full} • GPA {gpa} • Position {pos}',navTabulation:'Tabulation Sheet',navWebsite:'Website',websiteOpen:'Open website',websiteCopy:'Copy link',websiteNote:'Admission, notices, gallery and contact information are on the school website.',websiteCopied:'Website link copied.',tbTitle:'Class-wise Result Sheet / Tabulation Sheet',tbEditHint:'Every field below can be edited. Total marks and position are calculated automatically.',tbAddStudent:'+ Add student',tbTotalStudents:'Total students',tbFullMarks:'Full marks',tbSerialNote:'Serial from highest total marks to lowest',tbPosition:'Serial / Position',tbStudentName:'Student name'});
 var LANG='bn';
 try{var _savedLang=localStorage.getItem(LANG_KEY);if(_savedLang==='en'||_savedLang==='bn')LANG=_savedLang;}catch(e){}
 function t(key,vars){
@@ -1974,7 +1998,7 @@ function refreshAll(){
  var _sc=document.getElementById('schoolContact');
  _sc.textContent=_contact;_sc.style.display=_contact?'':'none';
  applyLogo();applySignature();
- fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}try{if(typeof renderQBank==='function')renderQBank();}catch(e){}try{if(typeof renderBulk==='function')renderBulk();}catch(e){}
+ fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();try{renderWebsite();}catch(e){}renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}try{if(typeof renderQBank==='function')renderQBank();}catch(e){}try{if(typeof renderBulk==='function')renderBulk();}catch(e){}
  document.getElementById('sSchool').value=DB.settings.schoolName||'';
  document.getElementById('sSchoolEn').value=DB.settings.schoolNameEn||'';
  document.getElementById('sSlogan').value=DB.settings.slogan||DEFAULT_SLOGAN_BN;
@@ -1992,6 +2016,7 @@ function refreshAll(){
 }
 
 /* STUDENT PORTAL LINK */
+var SCHOOL_WEBSITE='https://sarkarteachinghome-web.github.io/student-management-updates/';
 var PORTAL_BASE='https://sarkarteachinghome-web.github.io/student-management-updates/student-portal.html';
 function portalLink(){
  if(!SB.config||!SB.config.url||!SB.config.key)return '';
@@ -4022,6 +4047,21 @@ function eventItemHtml(e,isPast){
  +'<div class="evMain"><b>'+esc(e.title||'')+'</b>'+(isPast?'<span class="evPastBadge">'+esc(t('pastEvent'))+'</span>':'')
  +(sub?'<div class="muted">'+esc(sub)+'</div>':'')
  +(e.description?'<div>'+esc(e.description)+'</div>':'')+'</div></div>';
+}
+
+function openWebsite(ev){if(window.Android){if(ev)ev.preventDefault();window.location.href=SCHOOL_WEBSITE;return false;}return true;}
+async function copyWebsiteLink(){try{await navigator.clipboard.writeText(SCHOOL_WEBSITE);alert(t('websiteCopied'));}catch(e){prompt(t('websiteCopy'),SCHOOL_WEBSITE);}}
+function renderWebsite(){
+ var n=document.getElementById('webSchoolName');if(!n)return;
+ n.textContent=schoolDisplayName('appTitle');
+ document.getElementById('webSlogan').textContent=schoolSlogan();
+ document.getElementById('webContact').textContent=[DB.settings.address||DEFAULT_ADDRESS,DB.settings.phone,DB.settings.email].filter(Boolean).join(' \u2022 ');
+ document.getElementById('webLinkText').textContent=SCHOOL_WEBSITE;
+ document.getElementById('webOpenBtn').href=SCHOOL_WEBSITE;
+ var ns=noticesList();
+ document.getElementById('webNotices').innerHTML=ns.length?ns.slice(0,10).map(noticeItemHtml).join(''):'<p class="muted">'+esc(noticeText()||t('noticeDefault'))+'</p>';
+ var evs=upcomingEvents();
+ document.getElementById('webEvents').innerHTML=evs.length?evs.slice(0,10).map(function(e){return eventItemHtml(e);}).join(''):eventsEmptyHtml();
 }
 function renderDashNoticeEvents(){
  var nb=document.getElementById('dashNotices'),eb=document.getElementById('dashEvents');
@@ -7142,7 +7182,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.14';
+var APP_VERSION='2.17.15';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
