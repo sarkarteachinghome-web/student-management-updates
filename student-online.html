@@ -830,7 +830,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 </div>
 <input type="file" id="fPhotoFile" accept="image/*" style="display:none" onchange="changeStudentPhoto(event)">
 <div class="row">
-<div><label data-i18n="classWord">শ্রেণি *</label><input id="fClass" list="standardClassList" data-i18n-ph="classPh" placeholder="যেমন: ৫"></div>
+<div><label data-i18n="classWord">শ্রেণি *</label><input id="fClass" list="standardClassList" data-i18n-ph="classPh" placeholder="যেমন: পঞ্চম"></div>
 <div><label data-i18n="section">শাখা</label><input id="fSection" placeholder="A"></div>
 <div><label data-i18n="roll">রোল</label><input id="fRoll" inputmode="numeric"></div>
 </div>
@@ -1776,7 +1776,7 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function thisMonth(){return today().slice(0,7);}
 function taka(n){var v=Number(n||0).toLocaleString('en-IN');return '৳'+(LANG==='bn'?bnNum(v):v);}
-function classes(){var s={};DB.students.forEach(function(x){if(x.cls)s[x.cls]=1;});return Object.keys(s).sort(function(a,b){return (parseFloat(a)-parseFloat(b))||a.localeCompare(b);});} var STANDARD_CLASSES=['প্লে','নার্সারি','কেজি','১','২','৩','৪','৫','৬','৭','৮','৯','১০']; function allClasses(){var out=STANDARD_CLASSES.slice();classes().forEach(function(c){if(out.indexOf(c)<0)out.push(c);});return out;}
+function classes(){var s={};DB.students.forEach(function(x){if(x.cls)s[x.cls]=1;});return Object.keys(s).sort(function(a,b){return (parseFloat(a)-parseFloat(b))||a.localeCompare(b);});} var STANDARD_CLASSES=['Play','Baby','প্রথম','দ্বিতীয়','তৃতীয়','চতুর্থ','পঞ্চম','ষষ্ঠ','সপ্তম','অষ্টম','নবম','দশম']; var CLASS_ALIAS={'play':'Play','প্লে':'Play','baby':'Baby','বেবি':'Baby','1':'প্রথম','১':'প্রথম','2':'দ্বিতীয়','২':'দ্বিতীয়','3':'তৃতীয়','৩':'তৃতীয়','4':'চতুর্থ','৪':'চতুর্থ','5':'পঞ্চম','৫':'পঞ্চম','6':'ষষ্ঠ','৬':'ষষ্ঠ','7':'সপ্তম','৭':'সপ্তম','8':'অষ্টম','৮':'অষ্টম','9':'নবম','৯':'নবম','10':'দশম','১০':'দশম','One':'প্রথম','Two':'দ্বিতীয়','Three':'তৃতীয়','Four':'চতুর্থ','Five':'পঞ্চম','Six':'ষষ্ঠ','Seven':'সপ্তম','Eight':'অষ্টম','Nine':'নবম','Ten':'দশম'}; var CLASS_REMOVED=['Nursery','nursery','নার্সারি','KG','kg','কেজি']; function normalizeClass(c){c=String(c||'').trim();return CLASS_ALIAS[c]||c;} function allClasses(){var out=STANDARD_CLASSES.slice();classes().forEach(function(c){var n=normalizeClass(c);if(CLASS_REMOVED.indexOf(String(c).trim())>=0)return;if(out.indexOf(n)<0)out.push(n);});return out;}
 function sortedStudents(list){return list.slice().sort(function(a,b){return String(a.cls).localeCompare(String(b.cls),undefined,{numeric:true})||String(a.section||'').localeCompare(String(b.section||''))||(Number(a.roll)||999)-(Number(b.roll)||999)||a.name.localeCompare(b.name);});}
 function byId(id){return DB.students.find(function(x){return x.id===id;});}
 
@@ -2964,8 +2964,7 @@ function fillSectionFilter(){
 }
 function classSortIndex(cls){
  var c=String(cls||'').trim();
- var alias={'Play':'প্লে','play':'প্লে','Nursery':'নার্সারি','nursery':'নার্সারি','KG':'কেজি','kg':'কেজি','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯','10':'১০'};
- if(alias[c])c=alias[c];
+ c=normalizeClass(c);
  var i=STANDARD_CLASSES.indexOf(c);if(i>=0)return i;
  i=allClasses().indexOf(cls);return i>=0?100+i:999;
 }
@@ -5853,36 +5852,36 @@ var QB_TYPES=[
 var QB_SUBJECTS=['বাংলা','ইংরেজি','গণিত','বিজ্ঞান','বাংলাদেশ ও বিশ্বপরিচয়','ইসলাম শিক্ষা','আরবি','তথ্য ও যোগাযোগ প্রযুক্তি','সাধারণ জ্ঞান','চারু ও কারুকলা','শারীরিক শিক্ষা'];
 /* sample questions (labelled নমুনা, deletable): [class,subject,chapter,type,question,options,correct,answer,marks] */
 var QB_SEEDS=[
-['১','বাংলা','জাতীয় বিষয়','mcq','বাংলাদেশের জাতীয় ফুল কোনটি?',['গোলাপ','শাপলা','জবা','সূর্যমুখী'],'খ','শাপলা',1],
-['১','গণিত','যোগ','mcq','২ + ৩ = কত?',['৪','৫','৬','৭'],'খ','৫',1],
-['১','ইংরেজি','Words','mcq','What is the meaning of "Apple"?',['কলা','আম','আপেল','কমলা'],'গ','আপেল',1],
-['১','সাধারণ জ্ঞান','বাংলাদেশ','mcq','বাংলাদেশের রাজধানী কোনটি?',['খুলনা','ঢাকা','চট্টগ্রাম','রাজশাহী'],'খ','ঢাকা',1],
-['১','বাংলা','বাক্য','fill','শূন্যস্থান পূরণ করো: আমি প্রতিদিন ______ যাই।',[],'','স্কুলে',1],
-['১','গণিত','যোগ','tf','সত্য নাকি মিথ্যা: ৪ + ১ = ৬',[],'','মিথ্যা',1],
-['২','বাংলা','বিপরীত শব্দ','mcq','"দিন" শব্দের বিপরীত শব্দ কোনটি?',['সকাল','রাত','দুপুর','বিকেল'],'খ','রাত',1],
-['২','গণিত','বিয়োগ','mcq','১৫ − ৭ = কত?',['৬','৭','৮','৯'],'গ','৮',1],
-['২','ইংরেজি','Animals','mcq','Which animal says "meow"?',['Dog','Cat','Cow','Goat'],'খ','Cat',1],
-['২','সাধারণ জ্ঞান','জাতীয় বিষয়','mcq','বাংলাদেশের জাতীয় পশু কোনটি?',['হাতি','রয়েল বেঙ্গল টাইগার','হরিণ','বানর'],'খ','রয়েল বেঙ্গল টাইগার',1],
-['২','গণিত','গুণ','mcq','৩ × ৪ = কত?',['৯','১০','১২','১৪'],'গ','১২',1],
-['২','ইংরেজি','Grammar','fill','Fill in the blank: I ______ a student.',[],'','am',1],
-['৩','বাংলা','সমার্থক শব্দ','mcq','"পানি" শব্দের সমার্থক শব্দ কোনটি?',['জল','আগুন','বাতাস','মাটি'],'ক','জল',1],
-['৩','গণিত','ভাগ','mcq','৪৫ ÷ ৫ = কত?',['৭','৮','৯','১০'],'গ','৯',1],
-['৩','ইংরেজি','Grammar','mcq','What is the plural of "child"?',['childs','children','childes','childrens'],'খ','children',1],
-['৩','সাধারণ জ্ঞান','মুক্তিযুদ্ধ','mcq','বাংলাদেশের মুক্তিযুদ্ধ কোন সালে হয়েছিল?',['১৯৫২','১৯৬৯','১৯৭১','১৯৯০'],'গ','১৯৭১',1],
-['৩','বিজ্ঞান','সূর্য','tf','সত্য নাকি মিথ্যা: সূর্য পূর্ব দিকে ওঠে।',[],'','সত্য',1],
-['৩','বাংলা','রচনা','short','তোমার প্রিয় বই সম্পর্কে ৩টি বাক্য লেখো।',[],'','নিজের ভাষায় লিখবে',3],
-['৪','গণিত','ভগ্নাংশ','mcq','১/২ + ১/২ = কত?',['১/৪','১','২','১/২'],'খ','১',1],
-['৪','ইংরেজি','Grammar','mcq','What is the past form of "go"?',['goed','went','gone','going'],'খ','went',1],
-['৪','সাধারণ জ্ঞান','বাংলাদেশ','mcq','আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?',['ঢাকা','রাঙ্গামাটি','খুলনা','সিলেট'],'খ','রাঙ্গামাটি',1],
-['৪','বাংলা','সৃজনশীল','creative','উদ্দীপক: রফিক প্রতিদিন সকালে ঘুম থেকে উঠে মনোযোগ দিয়ে পড়তে বসে। পরীক্ষায় সে ভালো ফল করে।\nক) রফিক কখন পড়তে বসে?\nখ) মনোযোগ দিয়ে পড়লে কী হয়, ব্যাখ্যা করো।\nগ) তুমি কীভাবে পড়াশোনা করো, লেখো।',[],'','উদ্দীপকের আলোকে উত্তর লিখবে',10],
-['৪','গণিত','শতকরা','mcq','১০০-এর অর্ধেক কত?',['২৫','৫০','৭৫','১০'],'খ','৫০',1],
-['৪','ইংরেজি','Grammar','fill','Fill in the blank: She ______ to school every day.',[],'','goes',1],
-['৫','গণিত','শতকরা','mcq','২০০ টাকার ২৫% কত টাকা?',['২৫','৪০','৫০','৭৫'],'গ','৫০',1],
-['৫','ইংরেজি','Grammar','mcq','What is the comparative form of "big"?',['biggest','bigger','more big','bigly'],'খ','bigger',1],
-['৫','সাধারণ জ্ঞান','বাংলাদেশ','mcq','জাতীয় সংসদ ভবন কোথায় অবস্থিত?',['চট্টগ্রাম','খুলনা','ঢাকা','বরিশাল'],'গ','ঢাকা',1],
-['৫','বাংলা','রচনা','essay','"আমার দেশ" সম্পর্কে ১০টি বাক্য লেখো।',[],'','নিজের ভাষায় লিখবে',10],
-['৫','গণিত','লসাগু','short','৬ ও ৮-এর লসাগু নির্ণয় করো।',[],'','২৪',3],
-['৫','বিজ্ঞান','পানি','mcq','পানির রাসায়নিক সংকেত কোনটি?',['CO2','H2O','O2','NaCl'],'খ','H2O',1]
+['প্রথম','বাংলা','জাতীয় বিষয়','mcq','বাংলাদেশের জাতীয় ফুল কোনটি?',['গোলাপ','শাপলা','জবা','সূর্যমুখী'],'খ','শাপলা',1],
+['প্রথম','গণিত','যোগ','mcq','২ + ৩ = কত?',['৪','৫','৬','৭'],'খ','৫',1],
+['প্রথম','ইংরেজি','Words','mcq','What is the meaning of "Apple"?',['কলা','আম','আপেল','কমলা'],'গ','আপেল',1],
+['প্রথম','সাধারণ জ্ঞান','বাংলাদেশ','mcq','বাংলাদেশের রাজধানী কোনটি?',['খুলনা','ঢাকা','চট্টগ্রাম','রাজশাহী'],'খ','ঢাকা',1],
+['প্রথম','বাংলা','বাক্য','fill','শূন্যস্থান পূরণ করো: আমি প্রতিদিন ______ যাই।',[],'','স্কুলে',1],
+['প্রথম','গণিত','যোগ','tf','সত্য নাকি মিথ্যা: ৪ + ১ = ৬',[],'','মিথ্যা',1],
+['দ্বিতীয়','বাংলা','বিপরীত শব্দ','mcq','"দিন" শব্দের বিপরীত শব্দ কোনটি?',['সকাল','রাত','দুপুর','বিকেল'],'খ','রাত',1],
+['দ্বিতীয়','গণিত','বিয়োগ','mcq','১৫ − ৭ = কত?',['৬','৭','৮','৯'],'গ','৮',1],
+['দ্বিতীয়','ইংরেজি','Animals','mcq','Which animal says "meow"?',['Dog','Cat','Cow','Goat'],'খ','Cat',1],
+['দ্বিতীয়','সাধারণ জ্ঞান','জাতীয় বিষয়','mcq','বাংলাদেশের জাতীয় পশু কোনটি?',['হাতি','রয়েল বেঙ্গল টাইগার','হরিণ','বানর'],'খ','রয়েল বেঙ্গল টাইগার',1],
+['দ্বিতীয়','গণিত','গুণ','mcq','৩ × ৪ = কত?',['৯','১০','১২','১৪'],'গ','১২',1],
+['দ্বিতীয়','ইংরেজি','Grammar','fill','Fill in the blank: I ______ a student.',[],'','am',1],
+['তৃতীয়','বাংলা','সমার্থক শব্দ','mcq','"পানি" শব্দের সমার্থক শব্দ কোনটি?',['জল','আগুন','বাতাস','মাটি'],'ক','জল',1],
+['তৃতীয়','গণিত','ভাগ','mcq','৪৫ ÷ ৫ = কত?',['৭','৮','৯','১০'],'গ','৯',1],
+['তৃতীয়','ইংরেজি','Grammar','mcq','What is the plural of "child"?',['childs','children','childes','childrens'],'খ','children',1],
+['তৃতীয়','সাধারণ জ্ঞান','মুক্তিযুদ্ধ','mcq','বাংলাদেশের মুক্তিযুদ্ধ কোন সালে হয়েছিল?',['১৯৫২','১৯৬৯','১৯৭১','১৯৯০'],'গ','১৯৭১',1],
+['তৃতীয়','বিজ্ঞান','সূর্য','tf','সত্য নাকি মিথ্যা: সূর্য পূর্ব দিকে ওঠে।',[],'','সত্য',1],
+['তৃতীয়','বাংলা','রচনা','short','তোমার প্রিয় বই সম্পর্কে ৩টি বাক্য লেখো।',[],'','নিজের ভাষায় লিখবে',3],
+['চতুর্থ','গণিত','ভগ্নাংশ','mcq','১/২ + ১/২ = কত?',['১/৪','১','২','১/২'],'খ','১',1],
+['চতুর্থ','ইংরেজি','Grammar','mcq','What is the past form of "go"?',['goed','went','gone','going'],'খ','went',1],
+['চতুর্থ','সাধারণ জ্ঞান','বাংলাদেশ','mcq','আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?',['ঢাকা','রাঙ্গামাটি','খুলনা','সিলেট'],'খ','রাঙ্গামাটি',1],
+['চতুর্থ','বাংলা','সৃজনশীল','creative','উদ্দীপক: রফিক প্রতিদিন সকালে ঘুম থেকে উঠে মনোযোগ দিয়ে পড়তে বসে। পরীক্ষায় সে ভালো ফল করে।\nক) রফিক কখন পড়তে বসে?\nখ) মনোযোগ দিয়ে পড়লে কী হয়, ব্যাখ্যা করো।\nগ) তুমি কীভাবে পড়াশোনা করো, লেখো।',[],'','উদ্দীপকের আলোকে উত্তর লিখবে',10],
+['চতুর্থ','গণিত','শতকরা','mcq','১০০-এর অর্ধেক কত?',['২৫','৫০','৭৫','১০'],'খ','৫০',1],
+['চতুর্থ','ইংরেজি','Grammar','fill','Fill in the blank: She ______ to school every day.',[],'','goes',1],
+['পঞ্চম','গণিত','শতকরা','mcq','২০০ টাকার ২৫% কত টাকা?',['২৫','৪০','৫০','৭৫'],'গ','৫০',1],
+['পঞ্চম','ইংরেজি','Grammar','mcq','What is the comparative form of "big"?',['biggest','bigger','more big','bigly'],'খ','bigger',1],
+['পঞ্চম','সাধারণ জ্ঞান','বাংলাদেশ','mcq','জাতীয় সংসদ ভবন কোথায় অবস্থিত?',['চট্টগ্রাম','খুলনা','ঢাকা','বরিশাল'],'গ','ঢাকা',1],
+['পঞ্চম','বাংলা','রচনা','essay','"আমার দেশ" সম্পর্কে ১০টি বাক্য লেখো।',[],'','নিজের ভাষায় লিখবে',10],
+['পঞ্চম','গণিত','লসাগু','short','৬ ও ৮-এর লসাগু নির্ণয় করো।',[],'','২৪',3],
+['পঞ্চম','বিজ্ঞান','পানি','mcq','পানির রাসায়নিক সংকেত কোনটি?',['CO2','H2O','O2','NaCl'],'খ','H2O',1]
 ];
 function qbBn(){return LANG!=='en';}
 function qbTypeLabel(v){var t=QB_TYPES.find(function(x){return x.v===v;});return t?(qbBn()?t.bn:t.en):(v||'');}
@@ -6301,7 +6300,7 @@ async function qbImportRows(rows){
   var options=[val(r,ci.o1),val(r,ci.o2),val(r,ci.o3),val(r,ci.o4)].filter(Boolean);
   var qtype=qbTypeFromText(val(r,ci.type));
   if(qtype==='mcq'&&options.length<2)qtype='short';
-  out.push({cls:val(r,ci.cls)||'৫',subject:val(r,ci.subject)||(bn?'সাধারণ':'General'),chapter:val(r,ci.chapter),
+  out.push({cls:normalizeClass(val(r,ci.cls)||'পঞ্চম'),subject:val(r,ci.subject)||(bn?'সাধারণ':'General'),chapter:val(r,ci.chapter),
    qtype:qtype,question:question,options:qtype==='mcq'?options:[],
    correct:qtype==='mcq'?val(r,ci.correct):'',answer:val(r,ci.answer),
    marks:Number(String(val(r,ci.marks)).replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);}))||1});
@@ -6462,7 +6461,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.3';
+var APP_VERSION='2.17.4';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
@@ -7635,5 +7634,5 @@ function saveChatSettings(){
 }
 try{renderChatSettings();}catch(e){}
 </script>
-<datalist id="standardClassList"><option value="প্লে"></option><option value="নার্সারি"></option><option value="কেজি"></option><option value="১"></option><option value="২"></option><option value="৩"></option><option value="৪"></option><option value="৫"></option><option value="৬"></option><option value="৭"></option><option value="৮"></option><option value="৯"></option><option value="১০"></option></datalist></body>
+<datalist id="standardClassList"><option value="Play"></option><option value="Baby"></option><option value="প্রথম"></option><option value="দ্বিতীয়"></option><option value="তৃতীয়"></option><option value="চতুর্থ"></option><option value="পঞ্চম"></option><option value="ষষ্ঠ"></option><option value="সপ্তম"></option><option value="অষ্টম"></option><option value="নবম"></option><option value="দশম"></option></datalist></body>
 </html>
