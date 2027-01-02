@@ -1,9 +1,9 @@
 {
-  "version": "2.17.20",
-  "versionCode": 50,
+  "version": "2.17.21",
+  "versionCode": 51,
   "shellVersionCode": 20,
-  "notes_bn": "ডিজাইন ২০-তে হালকা লেখা গাঢ় করা হয়েছে — ঠিকানা, ইমেইল, শুভ রাত্রি সব স্পষ্ট দেখা যাবে।",
-  "notes_en": "Design 20 light text made dark and bold — address, email and greeting are now clear.",
+  "notes_bn": "অভিভাবক অ্যাকাউন্ট সেকশন যোগ হয়েছে — অভিভাবক তালিকা, লগইন তৈরি আর শিক্ষার্থী লিংক।",
+  "notes_en": "Parent Accounts section added — guardian list, login creation and student linking.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
