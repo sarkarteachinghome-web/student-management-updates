@@ -1,9 +1,9 @@
 {
-  "version": "2.17.6",
-  "versionCode": 36,
+  "version": "2.17.7",
+  "versionCode": 37,
   "shellVersionCode": 20,
-  "notes_bn": "Marksheet section esheche: tomar design soho 5ta design, sob ghor editable, grade/GPA/total/position auto hisab, PDF download. Update koro chap dao.",
-  "notes_en": "Marksheet section added: 5 designs including your own, every field editable, grade/GPA/total/position auto-calculated, PDF download. Tap Update now.",
+  "notes_bn": "Marksheet e majkhane logo watermark ar footer Developed by : Arif Sarkar esheche. Tabulation sheet section esheche 5 design, editable, print/PDF. Update koro chap dao.",
+  "notes_en": "Marksheet now has centre logo watermark and Developed by : Arif Sarkar footer. Tabulation sheet section added with 5 designs, editable, print/PDF. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
