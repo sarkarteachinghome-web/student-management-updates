@@ -896,6 +896,7 @@ body[data-theme="13"] .muted{color:#374151}
 <button data-pg="examroutine" onclick="openExamRoutineSection()"><span class="snIcon">পর</span><span data-i18n="navExamRoutine">পরীক্ষার রুটিন</span></button>
 <button data-pg="certificate" onclick="openCertificateSection()"><span class="snIcon">সা</span><span data-i18n="navCertificate">সার্টিফিকেট</span></button>
 <button data-pg="website" onclick="showPage('website')"><span class="snIcon">🌐</span><span data-i18n="navWebsite">ওয়েবসাইট</span></button>
+<button data-pg="parents" onclick="showPage('parents')"><span class="snIcon">👨‍👩‍👧</span><span data-i18n="navParents">অভিভাবক অ্যাকাউন্ট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="snIcon">✉</span><span data-i18n="navMessages">বার্তা পাঠাও</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="snIcon">SMS</span><span id="bulkNavLabel">বাল্ক SMS ও নোটিফিকেশন</span><span class="aiNewBadge" id="bulkNewBadge">নতুন</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="snIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
@@ -1778,6 +1779,28 @@ body[data-theme="13"] .muted{color:#374151}
 <div class="card"><h2 data-i18n="eventsTitle">ইভেন্ট / অনুষ্ঠান</h2><div id="webEvents"></div></div>
 </section>
 
+<section class="page" id="pg-parents">
+<div class="card"><h2 data-i18n="parentsTitle">অভিভাবক অ্যাকাউন্ট</h2>
+<p class="muted" data-i18n="parentsNote"></p>
+<input id="parentsSearch" data-i18n-ph="parentsSearch" oninput="renderParents()">
+<div class="row" style="margin-top:10px">
+<div class="card" style="text-align:center"><div class="muted" data-i18n="parentsTotal"></div><b id="parentsTotalCount" style="font-size:26px">০</b></div>
+<div class="card" style="text-align:center"><div class="muted" data-i18n="parentsAccounts"></div><b id="parentsAccountCount" style="font-size:26px">০</b></div>
+<div class="card" style="text-align:center"><div class="muted" data-i18n="parentsLinked"></div><b id="parentsLinkedCount" style="font-size:26px">০</b></div>
+</div></div>
+<div class="card"><h2 data-i18n="parentsList">অভিভাবক তালিকা</h2><div id="parentsGuardianList"></div></div>
+<div class="card"><h2 data-i18n="parentsCreate">লগইন তৈরি / সম্পাদনা</h2>
+<input type="hidden" id="parentAccountId">
+<label data-i18n="parentsName">অভিভাবকের নাম</label><input id="parentName">
+<label data-i18n="parentsMobile">মোবাইল নম্বর (লগইন)</label><input id="parentMobile" inputmode="tel">
+<label data-i18n="parentsStudents">লিংক করা শিক্ষার্থী বাছো</label>
+<div id="parentStudentChecks" style="max-height:260px;overflow:auto;border:1px solid #ddd;border-radius:12px;padding:10px"></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="parentActive" checked style="width:auto"> <span data-i18n="parentsActive">অ্যাকাউন্ট চালু</span></label>
+<div class="btnrow"><button onclick="saveParentAccount()" data-i18n="parentsSave">অ্যাকাউন্ট সেভ করো</button>
+<button class="sec" onclick="clearParentForm()" data-i18n="parentsClear">নতুন করে লেখো</button></div></div>
+<div class="card"><h2 data-i18n="parentsMade">তৈরি অ্যাকাউন্টের তালিকা</h2><div id="parentsAccountList"></div></div>
+</section>
+
 <!-- SETTINGS -->
 <section class="page" id="pg-settings">
 <div class="card" id="appUpdateCard">
@@ -1986,6 +2009,7 @@ body[data-theme="13"] .muted{color:#374151}
 <button data-pg="examroutine" onclick="openExamRoutineSection()"><span class="navIcon">পর</span><span data-i18n="navExamRoutine">পরীক্ষার রুটিন</span></button>
 <button data-pg="certificate" onclick="openCertificateSection()"><span class="navIcon">সা</span><span data-i18n="navCertificate">সার্টিফিকেট</span></button>
 <button data-pg="website" onclick="showPage('website')"><span class="navIcon">🌐</span><span data-i18n="navWebsite">ওয়েবসাইট</span></button>
+<button data-pg="parents" onclick="showPage('parents')"><span class="navIcon">👨‍👩‍👧</span><span data-i18n="navParents">অভিভাবক অ্যাকাউন্ট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="navIcon">✉</span><span data-i18n="navMessages">বার্তা</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="navIcon">🔔</span><span id="bulkNavLabelM">বাল্ক SMS</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="navIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
@@ -2053,8 +2077,8 @@ Object.assign(I18N.en,{sessionExpired:'Your login has expired. Please log in aga
 Object.assign(I18N.bn,{seeAll:'সব দেখুন',todayWord:'আজ',noEventsEmpty:'কোনো ইভেন্ট নেই',addEventBtn:'+ ইভেন্ট যোগ করো',pastEvent:'শেষ হয়ে গেছে',upcomingWord:'আসন্ন',pastEventsWord:'আগের ইভেন্ট',noEventThisDay:'এই তারিখে কোনো ইভেন্ট নেই',prevMonth:'আগের মাস',nextMonth:'পরের মাস'});
 Object.assign(I18N.en,{seeAll:'See all',todayWord:'Today',noEventsEmpty:'No events',addEventBtn:'+ Add event',pastEvent:'Past',upcomingWord:'Upcoming',pastEventsWord:'Past events',noEventThisDay:'No events on this date',prevMonth:'Previous month',nextMonth:'Next month'});
 var LANG_KEY='schoolOnlineLangV1';
-Object.assign(I18N.bn,{navMarksheet:'মার্কসীট',msTitle:'মার্কসীট',msEditHint:'নিচের সব ঘর বদলানো যাবে। গ্রেড, জিপিএ, মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',msExamTitle:'পরীক্ষার শিরোনাম',msAddSubject:'+ বিষয় যোগ করো',msDelSubject:'মুছো',msTotalMarks:'মোট নম্বর',msPosition:'পজিশন',msHeadTeacher:'প্রধান শিক্ষক',msNameLabel:'ছাত্র/ছাত্রীর নাম',msRollLabel:'রোল নং',msClassLabel:'শ্রেণি',msSectionLabel:'শাখা',msGpaLabel:'জিপিএ',msDesignUser:'আমার ডিজাইন',msSummary:'মোট {total} / {full} • জিপিএ {gpa} • পজিশন {pos}',navTabulation:'ট্যাবুলেশন শীট',navWebsite:'ওয়েবসাইট',websiteOpen:'ওয়েবসাইট খুলো',websiteCopy:'লিংক কপি করো',websiteNote:'স্কুলের ওয়েবসাইটে ভর্তি, নোটিশ, গ্যালারি আর যোগাযোগের তথ্য পাওয়া যাবে।',websiteCopied:'ওয়েবসাইটের লিংক কপি হয়েছে।',tbTitle:'ক্লাসভিত্তিক রেজাল্ট শীট / ট্যাবুলেশন শীট',tbEditHint:'নিচের সব ঘর বদলানো যাবে। মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',tbAddStudent:'+ শিক্ষার্থী যোগ করো',tbTotalStudents:'মোট ছাত্র/ছাত্রী',tbFullMarks:'পূর্ণমান',tbSerialNote:'সর্বোচ্চ মোট নম্বর থেকে সর্বনিম্ন মোট নম্বর অনুযায়ী সিরিয়াল',tbPosition:'ক্রমিক / পজিশন',tbStudentName:'ছাত্র/ছাত্রীর নাম'});
-Object.assign(I18N.en,{navMarksheet:'Marksheet',msTitle:'Marksheet',msEditHint:'Every field below can be edited. Grade, GPA, total marks and position are calculated automatically.',msExamTitle:'Exam title',msAddSubject:'+ Add subject',msDelSubject:'Delete',msTotalMarks:'Total marks',msPosition:'Position',msHeadTeacher:'Head Teacher',msNameLabel:'Student name',msRollLabel:'Roll No',msClassLabel:'Class',msSectionLabel:'Section',msGpaLabel:'GPA',msDesignUser:'My design',msSummary:'Total {total} / {full} • GPA {gpa} • Position {pos}',navTabulation:'Tabulation Sheet',navWebsite:'Website',websiteOpen:'Open website',websiteCopy:'Copy link',websiteNote:'Admission, notices, gallery and contact information are on the school website.',websiteCopied:'Website link copied.',tbTitle:'Class-wise Result Sheet / Tabulation Sheet',tbEditHint:'Every field below can be edited. Total marks and position are calculated automatically.',tbAddStudent:'+ Add student',tbTotalStudents:'Total students',tbFullMarks:'Full marks',tbSerialNote:'Serial from highest total marks to lowest',tbPosition:'Serial / Position',tbStudentName:'Student name'});
+Object.assign(I18N.bn,{navMarksheet:'মার্কসীট',msTitle:'মার্কসীট',msEditHint:'নিচের সব ঘর বদলানো যাবে। গ্রেড, জিপিএ, মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',msExamTitle:'পরীক্ষার শিরোনাম',msAddSubject:'+ বিষয় যোগ করো',msDelSubject:'মুছো',msTotalMarks:'মোট নম্বর',msPosition:'পজিশন',msHeadTeacher:'প্রধান শিক্ষক',msNameLabel:'ছাত্র/ছাত্রীর নাম',msRollLabel:'রোল নং',msClassLabel:'শ্রেণি',msSectionLabel:'শাখা',msGpaLabel:'জিপিএ',msDesignUser:'আমার ডিজাইন',msSummary:'মোট {total} / {full} • জিপিএ {gpa} • পজিশন {pos}',navTabulation:'ট্যাবুলেশন শীট',navParents:'অভিভাবক অ্যাকাউন্ট',parentsTitle:'অভিভাবক অ্যাকাউন্ট',parentsNote:'শিক্ষার্থীর তথ্য থেকে অভিভাবকের তালিকা আসবে। লগইন তৈরি করলে অভিভাবক মোবাইল নম্বর, শ্রেণি ও রোল দিয়ে পোর্টালে ঢুকতে পারবেন।',parentsSearch:'অভিভাবক, মোবাইল বা শিক্ষার্থী খুঁজো',parentsTotal:'মোট অভিভাবক',parentsAccounts:'তৈরি অ্যাকাউন্ট',parentsLinked:'লিংক করা শিক্ষার্থী',parentsList:'অভিভাবক তালিকা',parentsCreate:'লগইন তৈরি / সম্পাদনা',parentsName:'অভিভাবকের নাম',parentsMobile:'মোবাইল নম্বর (লগইন)',parentsStudents:'লিংক করা শিক্ষার্থী বাছো',parentsActive:'অ্যাকাউন্ট চালু',parentsSave:'অ্যাকাউন্ট সেভ করো',parentsClear:'নতুন করে লেখো',parentsMade:'তৈরি অ্যাকাউন্টের তালিকা',parentsNoGuardian:'এখনো অভিভাবকের তথ্য নেই। শিক্ষার্থী যোগ করার সময় অভিভাবকের নাম ও মোবাইল দাও।',parentsNoAccount:'এখনো কোনো অভিভাবক অ্যাকাউন্ট তৈরি হয়নি।',parentsMakeLogin:'লগইন তৈরি করো',parentsCopy:'লগইন তথ্য কপি',parentsWhatsApp:'WhatsApp-এ পাঠাও',parentsOn:'চালু',parentsOff:'বন্ধ',parentsNeed:'অভিভাবকের নাম, মোবাইল আর অন্তত একজন শিক্ষার্থী দাও।',parentsSaved:'অভিভাবক অ্যাকাউন্ট সেভ হয়েছে।',parentsCopied:'লগইন তথ্য কপি হয়েছে।',parentsDeleteAsk:'এই অভিভাবক অ্যাকাউন্ট মুছে ফেলবে?',parentsLoginInfo:'পোর্টাল লগইন তথ্য',parentsLoginHow:'লিংকে ঢুকে মোবাইল নম্বর, শ্রেণি ও রোল দিলেই তথ্য দেখা যাবে।',parentsClassRoll:'শ্রেণি ও রোল',navWebsite:'ওয়েবসাইট',websiteOpen:'ওয়েবসাইট খুলো',websiteCopy:'লিংক কপি করো',websiteNote:'স্কুলের ওয়েবসাইটে ভর্তি, নোটিশ, গ্যালারি আর যোগাযোগের তথ্য পাওয়া যাবে।',websiteCopied:'ওয়েবসাইটের লিংক কপি হয়েছে।',tbTitle:'ক্লাসভিত্তিক রেজাল্ট শীট / ট্যাবুলেশন শীট',tbEditHint:'নিচের সব ঘর বদলানো যাবে। মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',tbAddStudent:'+ শিক্ষার্থী যোগ করো',tbTotalStudents:'মোট ছাত্র/ছাত্রী',tbFullMarks:'পূর্ণমান',tbSerialNote:'সর্বোচ্চ মোট নম্বর থেকে সর্বনিম্ন মোট নম্বর অনুযায়ী সিরিয়াল',tbPosition:'ক্রমিক / পজিশন',tbStudentName:'ছাত্র/ছাত্রীর নাম'});
+Object.assign(I18N.en,{navMarksheet:'Marksheet',msTitle:'Marksheet',msEditHint:'Every field below can be edited. Grade, GPA, total marks and position are calculated automatically.',msExamTitle:'Exam title',msAddSubject:'+ Add subject',msDelSubject:'Delete',msTotalMarks:'Total marks',msPosition:'Position',msHeadTeacher:'Head Teacher',msNameLabel:'Student name',msRollLabel:'Roll No',msClassLabel:'Class',msSectionLabel:'Section',msGpaLabel:'GPA',msDesignUser:'My design',msSummary:'Total {total} / {full} • GPA {gpa} • Position {pos}',navTabulation:'Tabulation Sheet',navParents:'Parent Accounts',parentsTitle:'Parent Accounts',parentsNote:'Guardians come from student records. After creating a login, a parent can open the portal with mobile number, class and roll.',parentsSearch:'Search guardian, mobile or student',parentsTotal:'Total guardians',parentsAccounts:'Accounts created',parentsLinked:'Linked students',parentsList:'Guardian list',parentsCreate:'Create / edit login',parentsName:'Guardian name',parentsMobile:'Mobile number (login)',parentsStudents:'Choose linked students',parentsActive:'Account active',parentsSave:'Save account',parentsClear:'Clear form',parentsMade:'Created accounts',parentsNoGuardian:'No guardian information yet. Add guardian name and mobile with a student.',parentsNoAccount:'No parent account created yet.',parentsMakeLogin:'Create login',parentsCopy:'Copy login info',parentsWhatsApp:'Send on WhatsApp',parentsOn:'Active',parentsOff:'Inactive',parentsNeed:'Enter guardian name, mobile and at least one student.',parentsSaved:'Parent account saved.',parentsCopied:'Login info copied.',parentsDeleteAsk:'Delete this parent account?',parentsLoginInfo:'Portal login information',parentsLoginHow:'Open the link and enter mobile number, class and roll to see the information.',parentsClassRoll:'Class and roll',navWebsite:'Website',websiteOpen:'Open website',websiteCopy:'Copy link',websiteNote:'Admission, notices, gallery and contact information are on the school website.',websiteCopied:'Website link copied.',tbTitle:'Class-wise Result Sheet / Tabulation Sheet',tbEditHint:'Every field below can be edited. Total marks and position are calculated automatically.',tbAddStudent:'+ Add student',tbTotalStudents:'Total students',tbFullMarks:'Full marks',tbSerialNote:'Serial from highest total marks to lowest',tbPosition:'Serial / Position',tbStudentName:'Student name'});
 
 Object.assign(I18N.bn,{navRoutine:'রুটিন',navExamRoutine:'পরীক্ষার রুটিন',navCertificate:'সার্টিফিকেট',rtTitle:'ক্লাস রুটিন',rtHint:'নিচের সব ঘর বদলানো যাবে। লেখা এই ডিভাইসে সেভ থাকবে।',rtDocTitle:'শিরোনাম',rtPeriods:'পিরিয়ডের সময় (কমা দিয়ে আলাদা করো)',rtRows:'প্রতি লাইনে: দিন | বিষয় | বিষয় | বিষয় …',rtDay:'বার / দিন',rtPeriod:'পিরিয়ড',erTitle:'পরীক্ষার রুটিন',erHint:'নিচের সব ঘর বদলানো যাবে। লেখা এই ডিভাইসে সেভ থাকবে।',erRows:'প্রতি লাইনে: তারিখ | বার | বিষয় | সময় | কক্ষ',erDate:'তারিখ',erDay:'বার',erSubject:'বিষয়',erTime:'সময়',erRoom:'কক্ষ',ctTitle:'সার্টিফিকেট',ctHint:'শিক্ষার্থী বাছলে নাম, শ্রেণি, শাখা আর রোল বসে যাবে। সব ঘর বদলানো যাবে।',ctType:'সার্টিফিকেটের ধরন',ctMerit:'মেধা সনদ',ctCompletion:'শিক্ষা সমাপনী সনদ',ctParticipation:'অংশগ্রহণ সনদ',ctSports:'ক্রীড়া সনদ',ctCharacter:'চরিত্র সনদ',ctDocTitle:'শিরোনাম (খালি রাখলে ধরন অনুযায়ী বসবে)',ctAchievement:'অর্জন / কারণ',ctBody:'এই মর্মে সনদ দেওয়া যাচ্ছে যে, {name}, শ্রেণি {cls}, শাখা {section}, রোল নং {roll}, {school}-এর একজন শিক্ষার্থী। {achievement} আমরা তার উজ্জ্বল ভবিষ্যৎ কামনা করি।',ctDefaultAchievement:'সে তার কৃতিত্বের জন্য এই সনদ পাওয়ার যোগ্য।'});
 Object.assign(I18N.en,{navRoutine:'Routine',navExamRoutine:'Exam Routine',navCertificate:'Certificate',rtTitle:'Class Routine',rtHint:'Every field below can be edited. Your text is saved on this device.',rtDocTitle:'Title',rtPeriods:'Period times (separate with commas)',rtRows:'One line each: Day | Subject | Subject | Subject …',rtDay:'Day',rtPeriod:'Period',erTitle:'Exam Routine',erHint:'Every field below can be edited. Your text is saved on this device.',erRows:'One line each: Date | Day | Subject | Time | Room',erDate:'Date',erDay:'Day',erSubject:'Subject',erTime:'Time',erRoom:'Room',ctTitle:'Certificate',ctHint:'Pick a student to fill name, class, section and roll. Every field can be edited.',ctType:'Certificate type',ctMerit:'Merit Certificate',ctCompletion:'Completion Certificate',ctParticipation:'Participation Certificate',ctSports:'Sports Certificate',ctCharacter:'Character Certificate',ctDocTitle:'Title (leave empty to use the type)',ctAchievement:'Achievement / reason',ctBody:'This is to certify that {name}, Class {cls}, Section {section}, Roll No {roll}, is a student of {school}. {achievement} We wish them a bright future.',ctDefaultAchievement:'They have earned this certificate through their achievement.'});
@@ -2213,7 +2237,7 @@ function refreshAll(){
  var _sc=document.getElementById('schoolContact');
  _sc.textContent=_contact;_sc.style.display=_contact?'':'none';
  applyLogo();applySignature();
- fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();try{renderWebsite();}catch(e){}renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}try{if(typeof renderQBank==='function')renderQBank();}catch(e){}try{if(typeof renderBulk==='function')renderBulk();}catch(e){}
+ fillClassSelects();renderDash();renderStudents();renderTeachers();renderMigration();renderNoticeEventAdmin();renderDashNoticeEvents();try{renderWebsite();}catch(e){}try{renderParents();}catch(e){}renderGallery();renderAtt();renderFees();renderMarkEntry();renderExamOptions();renderResult();if(typeof renderDocs==='function')renderDocs();try{if(typeof renderMessages==='function')renderMessages();}catch(e){}try{if(typeof renderNiti==='function')renderNiti();}catch(e){}try{if(typeof renderAiPage==='function')renderAiPage();}catch(e){}try{if(typeof renderQBank==='function')renderQBank();}catch(e){}try{if(typeof renderBulk==='function')renderBulk();}catch(e){}
  document.getElementById('sSchool').value=DB.settings.schoolName||'';
  document.getElementById('sSchoolEn').value=DB.settings.schoolNameEn||'';
  document.getElementById('sSlogan').value=DB.settings.slogan||DEFAULT_SLOGAN_BN;
@@ -4266,6 +4290,127 @@ function eventItemHtml(e,isPast){
 
 function openWebsite(ev){if(window.Android){if(ev)ev.preventDefault();window.location.href=SCHOOL_WEBSITE;return false;}return true;}
 async function copyWebsiteLink(){try{await navigator.clipboard.writeText(SCHOOL_WEBSITE);alert(t('websiteCopied'));}catch(e){prompt(t('websiteCopy'),SCHOOL_WEBSITE);}}
+
+/* ===== PARENT ACCOUNTS ===== */
+var PARENTS_KEY='schoolParentAccountsV1';
+function parentAccounts(){try{var a=JSON.parse(localStorage.getItem(PARENTS_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveParentAccounts(a){try{localStorage.setItem(PARENTS_KEY,JSON.stringify(a));}catch(e){}}
+function parentMobileKey(m){var d=String(m||'').replace(/[^0-9]/g,'');if(d.indexOf('88')===0&&d.length>11)d=d.slice(2);return d;}
+function guardianGroups(){
+ var map={},order=[];
+ (DB.students||[]).forEach(function(st){
+  var name=String(st.guardian||'').trim(),mobile=String(st.mobile||'').trim();
+  if(!name&&!mobile)return;
+  var key=parentMobileKey(mobile)||name.toLowerCase();
+  if(!map[key]){map[key]={key:key,name:name,mobile:mobile,students:[]};order.push(key);}
+  if(!map[key].name&&name)map[key].name=name;
+  if(!map[key].mobile&&mobile)map[key].mobile=mobile;
+  map[key].students.push(st);
+ });
+ return order.map(function(k){return map[k];});
+}
+function parentStudentLabel(st){return st.name+' — '+(st.cls||'')+(st.section?' / '+st.section:'')+' • '+t('roll')+' '+num(st.roll||'');}
+function parentAccountFor(g){var mk=parentMobileKey(g.mobile);return parentAccounts().find(function(a){return (mk&&parentMobileKey(a.mobile)===mk)||String(a.guardian||'').toLowerCase()===String(g.name||'').toLowerCase();});}
+function renderParents(){
+ var listEl=document.getElementById('parentsGuardianList');if(!listEl)return;
+ var q=String((document.getElementById('parentsSearch')||{}).value||'').toLowerCase();
+ var groups=guardianGroups(),accounts=parentAccounts();
+ var linked={};accounts.forEach(function(a){(a.studentIds||[]).forEach(function(id){linked[String(id)]=1;});});
+ document.getElementById('parentsTotalCount').textContent=num(groups.length);
+ document.getElementById('parentsAccountCount').textContent=num(accounts.length);
+ document.getElementById('parentsLinkedCount').textContent=num(Object.keys(linked).length);
+ var shown=groups.filter(function(g){if(!q)return true;return (g.name+' '+g.mobile+' '+g.students.map(function(st){return st.name;}).join(' ')).toLowerCase().indexOf(q)>=0;});
+ listEl.innerHTML=shown.length?shown.map(function(g){
+  var acc=parentAccountFor(g);
+  return '<div class="neItem"><b>'+esc(g.name||'—')+'</b> <span class="muted">'+esc(num(g.mobile||''))+'</span>'+
+   (acc?' <span class="muted">• '+esc(acc.active===false?t('parentsOff'):t('parentsOn'))+'</span>':'')+
+   '<div>'+g.students.map(function(st){return '<span class="muted">🎓 '+esc(parentStudentLabel(st))+'</span>';}).join('<br>')+'</div>'+
+   '<div class="btnrow" style="margin-top:6px"><button class="small" onclick="startParentLogin(\''+esc(g.key)+'\')">'+esc(t('parentsMakeLogin'))+'</button></div></div>';
+ }).join(''):'<p class="muted">'+esc(t('parentsNoGuardian'))+'</p>';
+ renderParentStudentChecks();
+ var accEl=document.getElementById('parentsAccountList');
+ var shownAcc=accounts.filter(function(a){if(!q)return true;var names=(a.studentIds||[]).map(function(id){var st=(DB.students||[]).find(function(x){return String(x.id)===String(id);});return st?st.name:'';}).join(' ');return (a.guardian+' '+a.mobile+' '+names).toLowerCase().indexOf(q)>=0;});
+ accEl.innerHTML=shownAcc.length?shownAcc.map(function(a){
+  var sts=(a.studentIds||[]).map(function(id){return (DB.students||[]).find(function(x){return String(x.id)===String(id);});}).filter(Boolean);
+  return '<div class="neItem"><b>'+esc(a.guardian||'')+'</b> <span class="muted">'+esc(num(a.mobile||''))+' • '+esc(a.active===false?t('parentsOff'):t('parentsOn'))+'</span>'+
+   '<div>'+sts.map(function(st){return '🎓 '+esc(parentStudentLabel(st));}).join('<br>')+'</div>'+
+   '<div class="btnrow" style="margin-top:6px">'+
+   '<button class="small" onclick="copyParentLogin(\''+esc(a.id)+'\')">'+esc(t('parentsCopy'))+'</button>'+
+   '<button class="small sec" onclick="whatsappParentLogin(\''+esc(a.id)+'\')">'+esc(t('parentsWhatsApp'))+'</button>'+
+   '<button class="small sec" onclick="editParentAccount(\''+esc(a.id)+'\')">'+esc(t('edit'))+'</button>'+
+   '<button class="small sec" onclick="toggleParentAccount(\''+esc(a.id)+'\')">'+esc(a.active===false?t('parentsOn'):t('parentsOff'))+'</button>'+
+   '<button class="small danger" onclick="deleteParentAccount(\''+esc(a.id)+'\')">'+esc(t('delete'))+'</button></div></div>';
+ }).join(''):'<p class="muted">'+esc(t('parentsNoAccount'))+'</p>';
+}
+function renderParentStudentChecks(){
+ var el=document.getElementById('parentStudentChecks');if(!el)return;
+ var checked={};el.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){checked[c.value]=1;});
+ var editId=(document.getElementById('parentAccountId')||{}).value;
+ if(editId&&!Object.keys(checked).length){var a=parentAccounts().find(function(x){return String(x.id)===String(editId);});if(a)(a.studentIds||[]).forEach(function(id){checked[String(id)]=1;});}
+ el.innerHTML=(DB.students||[]).length?(DB.students||[]).map(function(st){
+  return '<label style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" class="parentStudentCheck" value="'+esc(st.id)+'" '+(checked[String(st.id)]?'checked':'')+' style="width:auto"> <span>'+esc(parentStudentLabel(st))+'</span></label>';
+ }).join(''):'<span class="muted">—</span>';
+}
+function startParentLogin(key){
+ var g=guardianGroups().find(function(x){return x.key===key;});if(!g)return;
+ var acc=parentAccountFor(g);
+ document.getElementById('parentAccountId').value=acc?acc.id:'';
+ document.getElementById('parentName').value=g.name||'';
+ document.getElementById('parentMobile').value=g.mobile||'';
+ document.getElementById('parentActive').checked=!acc||acc.active!==false;
+ var ids={};(acc&&acc.studentIds?acc.studentIds:g.students.map(function(st){return st.id;})).forEach(function(id){ids[String(id)]=1;});
+ renderParentStudentChecks();
+ document.querySelectorAll('.parentStudentCheck').forEach(function(c){c.checked=!!ids[c.value];});
+ document.getElementById('parentName').focus();
+}
+function clearParentForm(){
+ ['parentAccountId','parentName','parentMobile'].forEach(function(id){document.getElementById(id).value='';});
+ document.getElementById('parentActive').checked=true;
+ document.querySelectorAll('.parentStudentCheck').forEach(function(c){c.checked=false;});
+}
+function saveParentAccount(){
+ var name=document.getElementById('parentName').value.trim();
+ var mobile=document.getElementById('parentMobile').value.trim();
+ var ids=[];document.querySelectorAll('.parentStudentCheck:checked').forEach(function(c){ids.push(c.value);});
+ if(!name||!mobile||!ids.length){alert(t('parentsNeed'));return;}
+ var accounts=parentAccounts(),id=document.getElementById('parentAccountId').value;
+ var rec={id:id||('pa'+Date.now()),guardian:name,mobile:mobile,username:mobile,studentIds:ids,active:document.getElementById('parentActive').checked,created:Date.now()};
+ var i=accounts.findIndex(function(a){return String(a.id)===String(rec.id);});
+ if(i>=0)accounts[i]=rec;else accounts.push(rec);
+ saveParentAccounts(accounts);clearParentForm();renderParents();alert(t('parentsSaved'));
+}
+function editParentAccount(id){
+ var a=parentAccounts().find(function(x){return String(x.id)===String(id);});if(!a)return;
+ document.getElementById('parentAccountId').value=a.id;
+ document.getElementById('parentName').value=a.guardian||'';
+ document.getElementById('parentMobile').value=a.mobile||'';
+ document.getElementById('parentActive').checked=a.active!==false;
+ renderParentStudentChecks();
+ var ids={};(a.studentIds||[]).forEach(function(x){ids[String(x)]=1;});
+ document.querySelectorAll('.parentStudentCheck').forEach(function(c){c.checked=!!ids[c.value];});
+ document.getElementById('parentName').focus();
+}
+function toggleParentAccount(id){var a=parentAccounts();a.forEach(function(x){if(String(x.id)===String(id))x.active=x.active===false?true:false;});saveParentAccounts(a);renderParents();}
+function deleteParentAccount(id){if(!confirm(t('parentsDeleteAsk')))return;saveParentAccounts(parentAccounts().filter(function(a){return String(a.id)!==String(id);}));renderParents();}
+function parentLoginText(a){
+ var link='';try{link=portalLink();}catch(e){} if(!link)link=PORTAL_BASE;
+ var lines=[schoolDisplayName('appTitle'),t('parentsLoginInfo'),link,t('parentsMobile')+': '+a.mobile];
+ (a.studentIds||[]).forEach(function(id){var st=(DB.students||[]).find(function(x){return String(x.id)===String(id);});if(st)lines.push(st.name+' — '+t('parentsClassRoll')+': '+(st.cls||'')+(st.section?' / '+st.section:'')+', '+t('roll')+' '+(st.roll||''));});
+ lines.push(t('parentsLoginHow'));
+ return lines.join('\n');
+}
+async function copyParentLogin(id){
+ var a=parentAccounts().find(function(x){return String(x.id)===String(id);});if(!a)return;
+ var txt=parentLoginText(a);
+ try{await navigator.clipboard.writeText(txt);alert(t('parentsCopied'));}
+ catch(e){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert(t('parentsCopied'));}catch(e2){alert(txt);}ta.remove();}
+}
+function whatsappParentLogin(id){
+ var a=parentAccounts().find(function(x){return String(x.id)===String(id);});if(!a)return;
+ var d=parentMobileKey(a.mobile);if(d&&d.indexOf('880')!==0)d='88'+d;
+ window.open('https://wa.me/'+d+'?text='+encodeURIComponent(parentLoginText(a)),'_blank');
+}
+
 function renderWebsite(){
  var n=document.getElementById('webSchoolName');if(!n)return;
  n.textContent=schoolDisplayName('appTitle');
@@ -7591,7 +7736,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.20';
+var APP_VERSION='2.17.21';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
