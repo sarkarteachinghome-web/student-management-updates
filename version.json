@@ -1,9 +1,9 @@
 {
-  "version": "2.17.17",
-  "versionCode": 47,
+  "version": "2.17.18",
+  "versionCode": 48,
   "shellVersionCode": 20,
-  "notes_bn": "ইন্টারফেসে Developed by Arif Sarkar লেখা গাঢ় বোল্ড করা হয়েছে, সব ডিজাইনেই স্পষ্ট দেখা যাবে।",
-  "notes_en": "The Developed by Arif Sarkar credit is now bold and clear in every design.",
+  "notes_bn": "নতুন ডিজাইন ১৯ — কালো সাইডবার, কমলা বাটন আর রঙিন প্যাস্টেল কার্ড। ড্যাশবোর্ডের রঙিন ডট বা Settings থেকে বেছে নাও।",
+  "notes_en": "New Design 19 — black sidebar, orange buttons and colourful pastel cards. Pick it from the dashboard colour dots or Settings.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
