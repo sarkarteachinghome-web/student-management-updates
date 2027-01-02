@@ -316,6 +316,18 @@ body[data-theme="5"] #dashCalEv,body[data-theme="6"] #dashCalEv,body[data-theme=
 .evModalBox{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:560px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
 .evModalClose{width:34px;height:34px;border-radius:50%;border:1px solid #dce8de;background:#f4f9f4;font-size:17px;cursor:pointer;flex:none}
 
+/* ===== v2.17.13 calendar nature backgrounds ===== */
+.calWrap{position:relative;border-radius:16px;overflow:hidden;padding:12px 10px 14px;margin:-4px}
+.calSceneArt{position:absolute;inset:0;width:100%;height:100%;display:block}
+.calPanel{position:relative;background:rgba(255,255,255,.9);border-radius:14px;padding:12px 10px 10px;box-shadow:0 4px 16px rgba(6,60,35,.18)}
+.calWrap.cal-bg-plain{padding:0;margin:0;overflow:visible}
+.calWrap.cal-bg-plain .calPanel{background:#fff;box-shadow:none;padding:0}
+.calBgRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.calBgRow label{font-size:13px;font-weight:700;color:#0b4d2e}
+.calBgSel{font:inherit;font-size:13px;font-weight:700;color:#0b4d2e;background:#eef7f0;border:1px solid #0e6b3c;border-radius:999px;padding:5px 12px;cursor:pointer}
+.calTable th.calFri,.calDay.calFri{color:#d92d20}
+.calDay.calFri.todayCell{color:#fff}
+
 body[data-theme="3"] .fbBtn{border-radius:24px}
 
 /* ===== theme 5 green dashboard (reference style) ===== */
@@ -3744,6 +3756,77 @@ function calEnsureView(){
 function calPad(n){return String(n).padStart(2,'0');}
 function calDateStr(y,m,d){return y+'-'+calPad(m+1)+'-'+calPad(d);}
 function calEventsOn(ds){return eventsList().filter(function(e){return e.date===ds;});}
+
+/* ---- v2.17.13 calendar nature background (selectable, auto by month) ---- */
+var CAL_BG_KEY='schoolCalBgV1';
+var CAL_BG_SCENES=['grameen','sarisha','nodi','pahar','akash'];
+function calBgChoice(){
+ try{var v=localStorage.getItem(CAL_BG_KEY)||'grameen';
+  if(v==='auto'||v==='plain'||CAL_BG_SCENES.indexOf(v)>-1)return v;}catch(e){}
+ return 'grameen';
+}
+function calBgScene(){
+ var c=calBgChoice();if(c!=='auto')return c;
+ return CAL_BG_SCENES[calEnsureView().m%CAL_BG_SCENES.length];
+}
+function setCalBg(v){
+ try{if(v==='auto'||v==='plain'||CAL_BG_SCENES.indexOf(v)>-1)localStorage.setItem(CAL_BG_KEY,v);}catch(e){}
+ renderCalendars();
+}
+function calSceneArt(scene){
+ var sky='<rect width="400" height="320" fill="#7ec8f2"/><circle cx="348" cy="42" r="26" fill="#ffd83d"/>'
+  +'<g fill="#ffffff" opacity=".95"><ellipse cx="70" cy="38" rx="38" ry="13"/><ellipse cx="96" cy="30" rx="26" ry="11"/>'
+  +'<ellipse cx="205" cy="26" rx="32" ry="11"/><ellipse cx="228" cy="19" rx="20" ry="9"/></g>';
+ var field='<rect y="238" width="400" height="82" fill="#1f9d43"/>'
+  +'<g stroke="#f7d154" stroke-width="2"><path d="M18 320v-26M52 320v-34M88 320v-24M126 320v-36M164 320v-26M202 320v-34M240 320v-24M278 320v-36M316 320v-26M354 320v-34M386 320v-24"/></g>'
+  +'<g fill="#ffe066"><circle cx="18" cy="292" r="4"/><circle cx="52" cy="284" r="4"/><circle cx="126" cy="282" r="4"/><circle cx="202" cy="284" r="4"/><circle cx="278" cy="282" r="4"/><circle cx="354" cy="284" r="4"/></g>';
+ var art='';
+ if(scene==='grameen'){
+  art=sky
+   +'<rect y="150" width="400" height="60" fill="#bfe6c8"/>'
+   +'<g><circle cx="18" cy="150" r="42" fill="#177245"/><circle cx="382" cy="150" r="42" fill="#177245"/>'
+   +'<g fill="#ff5a5a"><circle cx="8" cy="132" r="4"/><circle cx="30" cy="146" r="4"/><circle cx="392" cy="132" r="4"/><circle cx="370" cy="148" r="4"/></g>'
+   +'<rect x="2" y="168" width="42" height="34" fill="#fff3d6"/><path d="M-4 170 L23 148 L50 170Z" fill="#b94a2b"/><rect x="17" y="180" width="12" height="22" fill="#7ec8f2"/>'
+   +'<rect x="356" y="168" width="42" height="34" fill="#fff3d6"/><path d="M350 170 L377 148 L404 170Z" fill="#b94a2b"/><rect x="371" y="180" width="12" height="22" fill="#7ec8f2"/></g>'
+   +'<rect y="202" width="400" height="42" fill="#2f9be8"/>'
+   +'<g stroke="#dff4ff" stroke-width="2" fill="none" opacity=".8"><path d="M20 218q14-7 28 0t28 0M150 230q14-7 28 0t28 0M286 216q14-7 28 0t28 0"/></g>'
+   +'<path d="M292 226h52l-9 10h-34z" fill="#a9713f"/><path d="M318 224v-30l20 30z" fill="#ffffff"/>'
+   +field;
+ }else if(scene==='sarisha'){
+  art=sky+'<rect y="170" width="400" height="150" fill="#37b24d"/>'
+   +'<g fill="#ffd83d">'+Array.from({length:60},function(_,i){var x=(i*67)%400,y=182+((i*37)%128);return '<circle cx="'+x+'" cy="'+y+'" r="'+(3+(i%3))+'"/>';}).join('')+'</g>'
+   +'<circle cx="36" cy="168" r="34" fill="#177245"/><rect x="32" y="188" width="8" height="26" fill="#7a4a21"/>';
+ }else if(scene==='nodi'){
+  art=sky+'<rect y="150" width="400" height="42" fill="#37b24d"/>'
+   +'<rect y="188" width="400" height="132" fill="#1f8fe0"/>'
+   +'<g stroke="#dff4ff" stroke-width="3" fill="none" opacity=".85"><path d="M10 222q18-9 36 0t36 0t36 0M190 258q18-9 36 0t36 0t36 0M40 292q18-9 36 0t36 0t36 0"/></g>'
+   +'<path d="M150 248h104l-16 18h-72z" fill="#a9713f"/><path d="M202 246v-52l36 52z" fill="#ffffff"/><path d="M198 246v-40l-28 40z" fill="#ffe8a3"/>';
+ }else if(scene==='pahar'){
+  art=sky+'<path d="M-20 320 L90 120 L190 320Z" fill="#2e8b6e"/><path d="M110 320 L230 90 L350 320Z" fill="#177245"/>'
+   +'<path d="M250 320 L340 160 L430 320Z" fill="#37b24d"/>'
+   +'<path d="M205 128 L230 90 L256 128 L242 118 L230 130 L218 118Z" fill="#ffffff"/>'
+   +'<path d="M72 150 L90 120 L108 150 L98 142 L90 152 L82 142Z" fill="#ffffff"/>'+field;
+ }else if(scene==='akash'){
+  art='<rect width="400" height="320" fill="#5db9f5"/><circle cx="60" cy="52" r="30" fill="#ffd83d"/>'
+   +'<g fill="#ffffff"><ellipse cx="140" cy="70" rx="52" ry="17"/><ellipse cx="176" cy="58" rx="34" ry="14"/>'
+   +'<ellipse cx="310" cy="120" rx="58" ry="18"/><ellipse cx="348" cy="107" rx="36" ry="14"/>'
+   +'<ellipse cx="110" cy="180" rx="64" ry="19"/><ellipse cx="152" cy="166" rx="38" ry="15"/></g>'
+   +'<g stroke="#14532d" stroke-width="3" fill="none" stroke-linecap="round"><path d="M250 52q8-8 16 0q8-8 16 0M292 78q7-7 14 0q7-7 14 0"/></g>'
+   +'<rect y="272" width="400" height="48" fill="#37b24d"/>';
+ }
+ if(!art)return '';
+ return '<svg class="calSceneArt" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+art+'</svg>';
+}
+function calBgSelectorHtml(){
+ var c=calBgChoice();
+ var opts=LANG==='bn'
+  ?[['auto','অটো প্রকৃতি (মাস অনুযায়ী)'],['grameen','গ্রামীণ দৃশ্য'],['sarisha','সরিষার ফুল'],['nodi','নদী'],['pahar','পাহাড়'],['akash','আকাশ'],['plain','সাদা (সাধারণ)']]
+  :[['auto','Auto nature (by month)'],['grameen','Village scene'],['sarisha','Mustard flowers'],['nodi','River'],['pahar','Hills'],['akash','Sky'],['plain','Plain white']];
+ var label=LANG==='bn'?'ক্যালেন্ডারের ব্যাকগ্রাউন্ড':'Calendar background';
+ return '<div class="calBgRow"><label>'+esc(label)+'</label><select class="calBgSel" onchange="setCalBg(this.value)" aria-label="'+esc(label)+'">'
+  +opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===c?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')
+  +'</select></div>';
+}
 function calendarHtml(){
  var v=calEnsureView(),y=v.y,m=v.m;
  var firstDow=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
@@ -3753,24 +3836,26 @@ function calendarHtml(){
  var h='<div class="calHead"><button type="button" class="calArrow calPrev" onclick="calNav(-1)" aria-label="'+esc(t('prevMonth'))+'">‹</button>'
   +'<div class="calTitle">'+esc(title)+'</div>'
   +'<button type="button" class="calArrow calNext" onclick="calNav(1)" aria-label="'+esc(t('nextMonth'))+'">›</button></div>';
- h+='<table class="d5cal calTable"><tr>'+wd.map(function(w){return '<th>'+esc(w)+'</th>';}).join('')+'</tr><tr>';
+ h+='<table class="d5cal calTable"><tr>'+wd.map(function(w,i){return '<th'+(i===5?' class="calFri"':'')+'>'+esc(w)+'</th>';}).join('')+'</tr><tr>';
  for(var b=0;b<firstDow;b++)h+='<td></td>';
  for(var d=1;d<=days;d++){
   var ds=calDateStr(y,m,d),dow=new Date(y,m,d).getDay();
   var has=calEventsOn(ds).length>0;
-  var cls='calDay'+(ds===td?' todayCell':'')+(ds===CAL_SELECTED?' selected':'')+(has?' hasEvent':'');
+  var cls='calDay'+(dow===5?' calFri':'')+(ds===td?' todayCell':'')+(ds===CAL_SELECTED?' selected':'')+(has?' hasEvent':'');
   h+='<td><button type="button" class="'+cls+'" data-date="'+ds+'" onclick="calSelectDate(\''+ds+'\')">'+esc(num(d))+(has?'<i class="evDot"></i>':'')+'</button></td>';
   if(dow===6&&d<days)h+='</tr><tr>';
  }
  h+='</tr></table>';
  h+='<div class="calFoot"><button type="button" class="calTodayBtn" onclick="calGoToday()">'+esc(t('todayWord'))+'</button></div>';
+ h+=calBgSelectorHtml();
  if(CAL_SELECTED){
   var evs=calEventsOn(CAL_SELECTED);
   h+='<div class="calDayEvents"><h4>'+esc(fmtDocDate(CAL_SELECTED))+'</h4>'
    +(evs.length?evs.map(function(e){return eventItemHtml(e);}).join(''):'<p class="muted">'+esc(t('noEventThisDay'))+'</p>')
    +'</div>';
  }
- return h;
+ var scene=calBgScene();
+ return '<div class="calWrap cal-bg-'+scene+'">'+calSceneArt(scene)+'<div class="calPanel">'+h+'</div></div>';
 }
 function renderCalendars(){
  try{
@@ -6974,7 +7059,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.12';
+var APP_VERSION='2.17.13';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
