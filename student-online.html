@@ -4875,12 +4875,12 @@ function marksheetHtml(){
    '<div style="display:flex;justify-content:space-between;gap:16px"><div><b>'+esc(t('msNameLabel'))+' :</b> '+esc(st.name||'—')+'</div><div><b>'+esc(t('msRollLabel'))+' :</b> '+esc(num(st.roll||'—'))+'</div></div>'+
    '<div style="display:flex;justify-content:space-between;gap:16px;margin-top:8px"><div><b>'+esc(t('msClassLabel'))+' :</b> '+esc(num(st.cls||'—'))+'</div><div><b>'+esc(t('msSectionLabel'))+' :</b> '+esc(st.section||'—')+'</div></div>'+
   '</div>'+
-  '<table style="width:100%;border-collapse:collapse;margin-top:16px"><tr style="background:'+d.primary+';color:#fff">'+
-   '<th style="padding:12px 14px;border:1px solid '+d.primary+';text-align:left;font-size:20px;width:38%">'+esc(t('subject'))+'</th>'+
-   '<th style="padding:12px 8px;border:1px solid '+d.primary+';font-size:20px">'+esc(t('fullMarks'))+'</th>'+
-   '<th style="padding:12px 8px;border:1px solid '+d.primary+';font-size:20px">'+esc(t('obtainedMarks'))+'</th>'+
-   '<th style="padding:12px 8px;border:1px solid '+d.primary+';font-size:20px">'+esc(t('grade'))+'</th>'+
-   '<th style="padding:12px 8px;border:1px solid '+d.primary+';font-size:20px">'+esc(t('msGpaLabel'))+'</th></tr>'+
+  '<table style="width:100%;border-collapse:collapse;margin-top:16px"><tr style="background:'+d.dark+';color:#fff">'+
+   '<th style="padding:12px 14px;border:1px solid '+d.dark+';color:#fff;font-weight:800;text-align:left;font-size:20px;width:38%">'+esc(t('subject'))+'</th>'+
+   '<th style="padding:12px 8px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:20px">'+esc(t('fullMarks'))+'</th>'+
+   '<th style="padding:12px 8px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:20px">'+esc(t('obtainedMarks'))+'</th>'+
+   '<th style="padding:12px 8px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:20px">'+esc(t('grade'))+'</th>'+
+   '<th style="padding:12px 8px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:20px">'+esc(t('msGpaLabel'))+'</th></tr>'+
    rows+'</table>'+
   '<div style="display:flex;gap:14px;margin-top:16px;font-size:20px;font-weight:800">'+
    '<div style="flex:1.2;background:'+d.box1+';border:2px solid #d97706;border-radius:12px;padding:12px 14px">'+esc(t('msTotalMarks'))+' : '+esc(num(c.total))+' / '+esc(num(c.full))+'</div>'+
@@ -4984,11 +4984,11 @@ function tabulationHtml(){
  var d=tbDesign(),st=tbState,rows=tbSortedRows();
  var school=esc(schoolDisplayName('school')),slogan=esc(schoolSlogan());
  var addr=esc((DB.settings&&DB.settings.address)||'');
- var heads='<th style="padding:9px 6px;border:1px solid '+d.primary+';font-size:15px">'+esc(t('msRollLabel'))+'</th>'+
-  '<th style="padding:9px 8px;border:1px solid '+d.primary+';text-align:left;font-size:15px">'+esc(t('tbStudentName'))+'</th>'+
-  st.subjects.map(function(su){return '<th style="padding:9px 4px;border:1px solid '+d.primary+';font-size:14px">'+esc(su.subject)+'<br>('+esc(num(su.full))+')</th>';}).join('')+
-  '<th style="padding:9px 6px;border:1px solid '+d.primary+';font-size:15px">'+esc(t('total'))+'<br>('+esc(num(tbFullTotal()))+')</th>'+
-  '<th style="padding:9px 6px;border:1px solid '+d.primary+';font-size:14px;background:#facc15;color:#111">'+esc(t('tbPosition'))+'</th>';
+ var heads='<th style="padding:9px 6px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:15px">'+esc(t('msRollLabel'))+'</th>'+
+  '<th style="padding:9px 8px;border:1px solid '+d.dark+';color:#fff;font-weight:800;text-align:left;font-size:15px">'+esc(t('tbStudentName'))+'</th>'+
+  st.subjects.map(function(su){return '<th style="padding:9px 4px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:14px">'+esc(su.subject)+'<br>('+esc(num(su.full))+')</th>';}).join('')+
+  '<th style="padding:9px 6px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:15px">'+esc(t('total'))+'<br>('+esc(num(tbFullTotal()))+')</th>'+
+  '<th style="padding:9px 6px;border:1px solid '+d.primary+';font-size:14px;background:#facc15;color:#111;font-weight:800">'+esc(t('tbPosition'))+'</th>';
  var body=rows.map(function(r,i){
   return '<tr style="background:'+(i%2?d.rowAlt:d.rowBase)+'">'+
    '<td style="padding:7px 6px;border:1px solid #9db8c4;text-align:center;font-size:15px">'+esc(num(r.roll||'—'))+'</td>'+
@@ -5010,7 +5010,7 @@ function tabulationHtml(){
    '<div style="display:inline-block;background:'+d.pill+';border:2px solid '+d.dark+';border-radius:18px;padding:4px 44px;font-size:20px;font-weight:800;margin-top:6px">'+esc(num(st.cls||'—'))+(LANG==='bn'?' শ্রেণি':'')+' — '+esc(t('msSectionLabel'))+' : '+esc(st.section||'—')+'</div>'+
   '</div>'+
   '<div style="font-size:15px;font-weight:700;margin-top:12px">'+esc(t('tbSerialNote'))+' | '+esc(t('tbTotalStudents'))+' : '+esc(num(rows.length))+' '+esc(LANG==='bn'?'জন':'')+' | '+esc(t('tbFullMarks'))+' : '+esc(num(tbFullTotal()))+'</div>'+
-  '<table style="width:100%;border-collapse:collapse;margin-top:10px"><tr style="background:'+d.primary+';color:#fff">'+heads+'</tr>'+body+'</table>'+
+  '<table style="width:100%;border-collapse:collapse;margin-top:10px"><tr style="background:'+d.dark+';color:#fff">'+heads+'</tr>'+body+'</table>'+
   '<div style="display:flex;justify-content:flex-end;margin-top:22px">'+
    '<div style="text-align:center;min-width:280px">'+sig+
     '<div style="font-size:18px;font-weight:800">'+esc(t('msHeadTeacher'))+'</div>'+
@@ -5063,12 +5063,12 @@ async function tabulationCanvas(){
  var heads=[t('msRollLabel'),t('tbStudentName')].concat(st.subjects.map(function(su){return su.subject;}))
   .concat([t('total'),t('tbPosition')]);
  var headH=76;
- x.fillStyle=d.primary;x.fillRect(pad,y,tw,headH);
+ x.fillStyle=d.dark;x.fillRect(pad,y,tw,headH);
  var cx=pad;
  heads.forEach(function(h,i){
   if(i===heads.length-1){x.fillStyle='#facc15';x.fillRect(cx,y,cols[i],headH);}
   x.fillStyle=i===heads.length-1?'#111':'#fff';
-  x.font='700 25px system-ui,"Noto Sans Bengali",sans-serif';
+  x.font='800 25px system-ui,"Noto Sans Bengali",sans-serif';
   x.textAlign=i===1?'left':'center';
   var lines=wrapLines(x,h,cols[i]-14,2);
   lines.forEach(function(l,li){x.fillText(l,i===1?cx+12:cx+cols[i]/2,y+34+li*30);});
@@ -5592,8 +5592,8 @@ async function marksheetCanvas(){
  var pad=44,tw=W-pad*2,frac=[0.38,0.17,0.19,0.12,0.14];
  var cols=frac.map(function(f){return tw*f;});
  var heads=[t('subject'),t('fullMarks'),t('obtainedMarks'),t('grade'),t('msGpaLabel')];
- x.fillStyle=d.primary;x.fillRect(pad,y,tw,78);
- x.fillStyle='#fff';x.font='700 34px system-ui,"Noto Sans Bengali",sans-serif';
+ x.fillStyle=d.dark;x.fillRect(pad,y,tw,78);
+ x.fillStyle='#fff';x.font='800 34px system-ui,"Noto Sans Bengali",sans-serif';
  var cx=pad;
  heads.forEach(function(h,i){
   x.textAlign=i===0?'left':'center';
@@ -6923,7 +6923,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.8';
+var APP_VERSION='2.17.9';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
