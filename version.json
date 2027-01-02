@@ -1,9 +1,9 @@
 {
-  "version": "2.17.12",
-  "versionCode": 42,
+  "version": "2.17.13",
+  "versionCode": 43,
   "shellVersionCode": 20,
-  "notes_bn": "মার্কসীটে এখন শিক্ষার্থীর ছবি থাকবে সব ডিজাইনে, প্রিন্ট ও PDF-এও। ছবি না থাকলে ফাঁকা ছবির বক্স থাকবে।",
-  "notes_en": "Marksheet now shows the student photo in all designs, print and PDF. An empty photo box shows when there is no photo.",
+  "notes_bn": "ক্যালেন্ডারে এখন গ্রামীণ দৃশ্যের ব্যাকগ্রাউন্ড। অটো প্রকৃতি (মাস অনুযায়ী বদলাবে), সরিষার ফুল, নদী, পাহাড়, আকাশ বা সাদা — ক্যালেন্ডারের নিচ থেকে বেছে নেওয়া যাবে।",
+  "notes_en": "Calendar now has a village-scene background. Choose auto nature (changes by month), mustard flowers, river, hills, sky or plain from below the calendar.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
