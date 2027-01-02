@@ -1,9 +1,9 @@
 {
-  "version": "2.17.7",
-  "versionCode": 37,
+  "version": "2.17.8",
+  "versionCode": 38,
   "shellVersionCode": 20,
-  "notes_bn": "Marksheet e majkhane logo watermark ar footer Developed by : Arif Sarkar esheche. Tabulation sheet section esheche 5 design, editable, print/PDF. Update koro chap dao.",
-  "notes_en": "Marksheet now has centre logo watermark and Developed by : Arif Sarkar footer. Tabulation sheet section added with 5 designs, editable, print/PDF. Tap Update now.",
+  "notes_bn": "Marksheet ar tabulation sheet e school naam ek line e esheche. Update koro chap dao.",
+  "notes_en": "School name now fits on one line in marksheet and tabulation sheet headers. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
