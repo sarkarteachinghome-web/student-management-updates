@@ -1,9 +1,9 @@
 {
-  "version": "2.17.16",
-  "versionCode": 46,
+  "version": "2.17.17",
+  "versionCode": 47,
   "shellVersionCode": 20,
-  "notes_bn": "রুটিন, পরীক্ষার রুটিন আর সার্টিফিকেট সেকশন যোগ হয়েছে। সব ঘর বদলানো যাবে, প্রিন্ট আর PDF ডাউনলোড হবে।",
-  "notes_en": "Routine, exam routine and certificate sections added. All fields editable, with print and PDF download.",
+  "notes_bn": "ইন্টারফেসে Developed by Arif Sarkar লেখা গাঢ় বোল্ড করা হয়েছে, সব ডিজাইনেই স্পষ্ট দেখা যাবে।",
+  "notes_en": "The Developed by Arif Sarkar credit is now bold and clear in every design.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
