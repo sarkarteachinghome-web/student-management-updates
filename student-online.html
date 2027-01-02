@@ -4844,6 +4844,19 @@ function msRefreshPreview(){
  if(sum)sum.textContent=t('msSummary',{total:num(c.total),full:num(c.full),gpa:num(c.gpa.toFixed(2)),pos:num(c.position)});
  setPreview('msPreview',marksheetHtml());
 }
+/* GRADE CHART v2.17.11: marksheet-e grade chart section */
+var GRADE_CHART=[['A+','80-100','5'],['A','70-79','4'],['A-','60-69','3.5'],['B','50-59','3'],['C','40-49','2'],['D','33-39','1'],['F','00-32','0']];
+function msGradeChartHtml(d){
+ var heads=LANG==='bn'?['লেটার গ্রেড','শ্রেণি ব্যবধান','গ্রেড পয়েন্ট']:['Letter Grade','Class Interval','Grade Point'];
+ var th=heads.map(function(h){return '<th style="padding:5px 8px;border:1px solid '+d.dark+';color:#fff;font-weight:800;font-size:14px;text-align:center">'+esc(h)+'</th>';}).join('');
+ var rows=GRADE_CHART.map(function(r,i){
+  var bg=i%2?d.rowAlt:d.rowBase;
+  return '<tr style="background:'+bg+'">'+r.map(function(c,j){
+   return '<td style="padding:3px 8px;border:1px solid #9db8c4;text-align:center;font-size:14px;'+(j===0?'font-weight:800':'')+'">'+esc(j===0?c:num(c))+'</td>';
+  }).join('')+'</tr>';
+ }).join('');
+ return '<table class="msGradeChart" style="border-collapse:collapse;background:#fff"><tr style="background:'+d.dark+'">'+th+'</tr>'+rows+'</table>';
+}
 function marksheetHtml(){
  if(!msState)msLoadFromSelection();
  var d=msDesign(),st=msState,c=msCalc();
@@ -4887,8 +4900,8 @@ function marksheetHtml(){
    '<div style="flex:1;background:'+d.box2+';border:2px solid #16a34a;border-radius:12px;padding:12px 14px;text-align:center">'+esc(t('msGpaLabel'))+' : '+esc(num(c.gpa.toFixed(2)))+'</div>'+
    '<div style="flex:1;background:'+d.box3+';border:2px solid #db2777;border-radius:12px;padding:12px 14px;text-align:center">'+esc(t('msPosition'))+' : '+esc(num(c.position))+'</div>'+
   '</div>'+
-  '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px">'+
-   '<div style="font-size:26px;letter-spacing:8px"><span style="color:#ec4899">●</span><span style="color:#f59e0b">●</span><span style="color:#eab308">●</span><span style="color:#22c55e">●</span></div>'+
+  '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:20px">'+
+   msGradeChartHtml(d)+
    '<div style="border:2px solid '+d.primary+';border-radius:14px;background:'+d.headerBg+';padding:10px 22px 14px;text-align:center;min-width:300px">'+sig+
     '<div style="font-size:19px;font-weight:800">'+esc(t('msHeadTeacher'))+'</div>'+
     '<div style="font-size:17px;font-weight:700">'+school+'</div>'+
@@ -5605,7 +5618,7 @@ async function marksheetCanvas(){
  });
  y+=78;
  var n=Math.max(1,st.subjects.length);
- var rowH=Math.max(54,Math.min(96,Math.floor((H-y-430)/n)));
+ var rowH=Math.max(48,Math.min(88,Math.floor((H-y-560)/n)));
  st.subjects.forEach(function(m,i){
   var f=Number(m.full)||0,v=Number(m.marks)||0,pct=f?v/f*100:0;
   x.fillStyle=i%2?d.rowAlt:d.rowBase;x.fillRect(pad,y,tw,rowH);
@@ -5634,9 +5647,24 @@ async function marksheetCanvas(){
   x.fillText(wrapLines(x,b[2],bw-24,1)[0],bx+bw/2,y+55);
  });
  /* dots + signature box */
- var sy=H-330;
- ['#ec4899','#f59e0b','#eab308','#22c55e'].forEach(function(col,i){
-  x.fillStyle=col;x.beginPath();x.arc(110+i*72,sy+190,26,0,Math.PI*2);x.fill();
+ var sy=H-374;
+ /* grade chart bottom-left */
+ var gcX=44,gcY=H-424,gcW=500,gcRowH=42;
+ var gcHeads=LANG==='bn'?['লেটার গ্রেড','শ্রেণি ব্যবধান','গ্রেড পয়েন্ট']:['Letter Grade','Class Interval','Grade Point'];
+ var gcCols=[0.30,0.40,0.30].map(function(f){return gcW*f;});
+ x.fillStyle=d.dark;x.fillRect(gcX,gcY,gcW,gcRowH);
+ x.fillStyle='#fff';x.font='800 25px system-ui,"Noto Sans Bengali",sans-serif';x.textAlign='center';
+ var gcx=gcX;
+ gcHeads.forEach(function(h,i){x.fillText(wrapLines(x,h,gcCols[i]-14,1)[0],gcx+gcCols[i]/2,gcY+29);gcx+=gcCols[i];});
+ GRADE_CHART.forEach(function(r,i){
+  var ry=gcY+gcRowH*(i+1);
+  x.fillStyle=i%2?d.rowAlt:d.rowBase;x.fillRect(gcX,ry,gcW,gcRowH);
+  x.strokeStyle='#9db8c4';x.lineWidth=1.5;x.strokeRect(gcX,ry,gcW,gcRowH);
+  gcx=gcX;
+  r.forEach(function(c,j){
+   x.fillStyle='#111';x.font=(j===0?'800 ':'400 ')+'26px system-ui,"Noto Sans Bengali",sans-serif';x.textAlign='center';
+   x.fillText(j===0?c:num(c),gcx+gcCols[j]/2,ry+30);gcx+=gcCols[j];
+  });
  });
  var bx2=W-44-560;
  x.fillStyle=d.headerBg;rr(x,bx2,sy,560,270,20);x.fill();
@@ -6926,7 +6954,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.10';
+var APP_VERSION='2.17.11';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
