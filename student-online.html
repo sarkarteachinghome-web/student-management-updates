@@ -4872,7 +4872,7 @@ function marksheetHtml(){
    '<div style="display:inline-block;background:'+d.pill+';border:2px solid '+d.dark+';border-radius:18px;padding:4px 54px;font-size:21px;font-weight:800;margin-top:6px">'+esc(t('msTitle'))+'</div>'+
   '</div>'+
   '<div style="border:2px solid '+d.infoBorder+';border-radius:14px;background:#fff;padding:14px 20px;margin-top:16px;font-size:20px">'+
-   '<div style="display:flex;justify-content:space-between;gap:16px"><div><b>'+esc(t('msNameLabel'))+' :</b> '+esc(st.name||'—')+'</div><div><b>'+esc(t('msRollLabel'))+' :</b> '+esc(num(st.roll||'—'))+'</div></div>'+
+   '<div style="display:flex;justify-content:space-between;gap:16px"><div><b>'+esc(t('msNameLabel'))+' :</b> <b style="font-weight:800">'+esc(st.name||'—')+'</b></div><div><b>'+esc(t('msRollLabel'))+' :</b> '+esc(num(st.roll||'—'))+'</div></div>'+
    '<div style="display:flex;justify-content:space-between;gap:16px;margin-top:8px"><div><b>'+esc(t('msClassLabel'))+' :</b> '+esc(num(st.cls||'—'))+'</div><div><b>'+esc(t('msSectionLabel'))+' :</b> '+esc(st.section||'—')+'</div></div>'+
   '</div>'+
   '<table style="width:100%;border-collapse:collapse;margin-top:16px"><tr style="background:'+d.dark+';color:#fff">'+
@@ -4992,7 +4992,7 @@ function tabulationHtml(){
  var body=rows.map(function(r,i){
   return '<tr style="background:'+(i%2?d.rowAlt:d.rowBase)+'">'+
    '<td style="padding:7px 6px;border:1px solid #9db8c4;text-align:center;font-size:15px">'+esc(num(r.roll||'—'))+'</td>'+
-   '<td style="padding:7px 8px;border:1px solid #9db8c4;font-size:15px">'+esc(r.name||'—')+'</td>'+
+   '<td style="padding:7px 8px;border:1px solid #9db8c4;font-size:15px;font-weight:800">'+esc(r.name||'—')+'</td>'+
    st.subjects.map(function(su,si){var v=r.marks[si];return '<td style="padding:7px 4px;border:1px solid #9db8c4;text-align:center;font-size:15px">'+esc(num(v===''||v==null?'—':v))+'</td>';}).join('')+
    '<td style="padding:7px 6px;border:1px solid #9db8c4;text-align:center;font-size:15px;font-weight:800">'+esc(num(r.total))+'</td>'+
    '<td style="padding:7px 6px;border:1px solid #9db8c4;text-align:center;font-size:15px;font-weight:800;background:#fef08a">'+esc(num(r.position))+'</td></tr>';
@@ -5089,7 +5089,7 @@ async function tabulationCanvas(){
   cells.forEach(function(cell,j){
    if(j===cells.length-1){x.fillStyle='#fef08a';x.fillRect(cx,y,cols[j],rowH);}
    x.fillStyle='#111';
-   x.font=((j>=cells.length-2)?'800 ':'400 ')+fontSize+'px system-ui,"Noto Sans Bengali",sans-serif';
+   x.font=((j===1||j>=cells.length-2)?'800 ':'400 ')+fontSize+'px system-ui,"Noto Sans Bengali",sans-serif';
    x.textAlign=j===1?'left':'center';
    x.fillText(wrapLines(x,String(cell),cols[j]-14,1)[0],j===1?cx+12:cx+cols[j]/2,y+rowH/2+fontSize/3);
    cx+=cols[j];
@@ -5583,7 +5583,10 @@ async function marksheetCanvas(){
  x.fillStyle='#ffffff';rr(x,44,y,W-88,150,20);x.fill();
  x.strokeStyle=d.infoBorder;x.lineWidth=3;rr(x,44,y,W-88,150,20);x.stroke();
  x.fillStyle='#111';x.font='700 36px system-ui,"Noto Sans Bengali",sans-serif';x.textAlign='left';
- x.fillText(wrapLines(x,t('msNameLabel')+' : '+(st.name||'—'),700,1)[0],80,y+60);
+ var msNameLabel=t('msNameLabel')+' : ';x.fillText(msNameLabel,80,y+60);
+ x.font='800 36px system-ui,"Noto Sans Bengali",sans-serif';
+ x.fillText(wrapLines(x,(st.name||'—'),700-x.measureText(msNameLabel).width,1)[0],80+x.measureText(msNameLabel).width,y+60);
+ x.font='700 36px system-ui,"Noto Sans Bengali",sans-serif';
  x.fillText(wrapLines(x,t('msClassLabel')+' : '+num(st.cls||'—'),700,1)[0],80,y+118);
  x.fillText(t('msRollLabel')+' : '+num(st.roll||'—'),840,y+60);
  x.fillText(t('msSectionLabel')+' : '+(st.section||'—'),840,y+118);
@@ -6923,7 +6926,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.9';
+var APP_VERSION='2.17.10';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
