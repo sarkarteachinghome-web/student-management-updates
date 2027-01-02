@@ -697,6 +697,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button data-pg="migration" onclick="showPage('migration')"><span class="snIcon">⇪</span><span data-i18n="navMigration">শ্রেণি মাইগ্রেশন</span></button>
 <button data-pg="docs" onclick="showPage('docs')"><span class="snIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="marksheet" onclick="openMarksheetSection()"><span class="snIcon">মা</span><span data-i18n="navMarksheet">মার্কসীট</span></button>
+<button data-pg="tabulation" onclick="openTabulationSection()"><span class="snIcon">টা</span><span data-i18n="navTabulation">ট্যাবুলেশন শীট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="snIcon">✉</span><span data-i18n="navMessages">বার্তা পাঠাও</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="snIcon">SMS</span><span id="bulkNavLabel">বাল্ক SMS ও নোটিফিকেশন</span><span class="aiNewBadge" id="bulkNewBadge">নতুন</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="snIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
@@ -1003,6 +1004,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button type="button" class="docTabBtn" data-tab="admit" data-i18n="admitCard" onclick="showDocTab('admit')">প্রবেশপত্র</button>
 <button type="button" class="docTabBtn" data-tab="seat" data-i18n="seatPlan" onclick="showDocTab('seat')">সিট প্ল্যান</button>
 <button type="button" class="docTabBtn" data-tab="marksheet" data-i18n="marksheet" onclick="showDocTab('marksheet')">নম্বরপত্র</button>
+<button type="button" class="docTabBtn" data-tab="tabulation" data-i18n="navTabulation" onclick="showDocTab('tabulation')">ট্যাবুলেশন শীট</button>
 <button type="button" class="docTabBtn" data-tab="testimonial" data-i18n="testimonial" onclick="showDocTab('testimonial')">প্রত্যয়নপত্র</button>
 <button type="button" class="docTabBtn" data-tab="transfer" data-i18n="transferCert" onclick="showDocTab('transfer')">ছাড়পত্র</button>
 <button type="button" class="docTabBtn" data-tab="admission" data-i18n="admissionForm" onclick="showDocTab('admission')">ভর্তি ফরম</button>
@@ -1097,6 +1099,31 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 </div>
 </div>
 <div class="card"><div class="docPreviewWrap" id="msPreview"></div></div>
+</div>
+
+<div id="doc-tabulation" style="display:none">
+<div class="card">
+<h2 data-i18n="tbTitle">ক্লাসভিত্তিক রেজাল্ট শীট / ট্যাবুলেশন শীট</h2>
+<p class="muted" data-i18n="tbEditHint"></p>
+<div class="row">
+<div><label data-i18n="exam">পরীক্ষা</label><select id="tbExam" onchange="renderDocs()"></select></div>
+<div><label data-i18n="classPlain">শ্রেণি</label><select id="tbClass" onchange="renderDocs()"></select></div>
+</div>
+<label data-i18n="msExamTitle">পরীক্ষার শিরোনাম</label><input id="tbExamTitle" oninput="tbSync()">
+<div class="row">
+<div><label data-i18n="msClassLabel">শ্রেণি</label><input id="tbEditClass" list="standardClassList" oninput="tbSync()"></div>
+<div><label data-i18n="msSectionLabel">শাখা</label><input id="tbEditSection" oninput="tbSync()"></div>
+</div>
+<div style="overflow-x:auto"><div id="tbEditorRows"></div></div>
+<div class="btnrow"><button type="button" class="sec" data-i18n="tbAddStudent" onclick="tbAddStudent()">+ শিক্ষার্থী যোগ করো</button><button type="button" class="sec" data-i18n="msAddSubject" onclick="tbAddSubject()">+ বিষয় যোগ করো</button></div>
+<p id="tbSummary" style="font-weight:700;margin-top:10px"></p>
+<div id="designSel-tabulation"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('tabulation')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('tabulation')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="tbPreview"></div></div>
 </div>
 
 <div id="doc-testimonial" style="display:none">
@@ -1637,6 +1664,7 @@ nav button[data-pg="ai"] .navIcon{font-weight:800}
 <button data-pg="teachers" onclick="showPage('teachers')"><span class="navIcon">শি</span><span data-i18n="navTeachers">শিক্ষক</span></button>
 <button data-pg="docs" onclick="showPage('docs')"><span class="navIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="marksheet" onclick="openMarksheetSection()"><span class="navIcon">মা</span><span data-i18n="navMarksheet">মার্কসীট</span></button>
+<button data-pg="tabulation" onclick="openTabulationSection()"><span class="navIcon">টা</span><span data-i18n="navTabulation">ট্যাবুলেশন শীট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="navIcon">✉</span><span data-i18n="navMessages">বার্তা</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="navIcon">🔔</span><span id="bulkNavLabelM">বাল্ক SMS</span></button>
 <button data-pg="niti" onclick="showPage('niti')"><span class="navIcon">★</span><span data-i18n="navNiti">নীতি বাক্য</span></button>
@@ -1703,8 +1731,8 @@ Object.assign(I18N.en,{sessionExpired:'Your login has expired. Please log in aga
 Object.assign(I18N.bn,{seeAll:'সব দেখুন',todayWord:'আজ',noEventsEmpty:'কোনো ইভেন্ট নেই',addEventBtn:'+ ইভেন্ট যোগ করো',pastEvent:'শেষ হয়ে গেছে',upcomingWord:'আসন্ন',pastEventsWord:'আগের ইভেন্ট',noEventThisDay:'এই তারিখে কোনো ইভেন্ট নেই',prevMonth:'আগের মাস',nextMonth:'পরের মাস'});
 Object.assign(I18N.en,{seeAll:'See all',todayWord:'Today',noEventsEmpty:'No events',addEventBtn:'+ Add event',pastEvent:'Past',upcomingWord:'Upcoming',pastEventsWord:'Past events',noEventThisDay:'No events on this date',prevMonth:'Previous month',nextMonth:'Next month'});
 var LANG_KEY='schoolOnlineLangV1';
-Object.assign(I18N.bn,{navMarksheet:'মার্কসীট',msTitle:'মার্কসীট',msEditHint:'নিচের সব ঘর বদলানো যাবে। গ্রেড, জিপিএ, মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',msExamTitle:'পরীক্ষার শিরোনাম',msAddSubject:'+ বিষয় যোগ করো',msDelSubject:'মুছো',msTotalMarks:'মোট নম্বর',msPosition:'পজিশন',msHeadTeacher:'প্রধান শিক্ষক',msNameLabel:'ছাত্র/ছাত্রীর নাম',msRollLabel:'রোল নং',msClassLabel:'শ্রেণি',msSectionLabel:'শাখা',msGpaLabel:'জিপিএ',msDesignUser:'আমার ডিজাইন',msSummary:'মোট {total} / {full} • জিপিএ {gpa} • পজিশন {pos}'});
-Object.assign(I18N.en,{navMarksheet:'Marksheet',msTitle:'Marksheet',msEditHint:'Every field below can be edited. Grade, GPA, total marks and position are calculated automatically.',msExamTitle:'Exam title',msAddSubject:'+ Add subject',msDelSubject:'Delete',msTotalMarks:'Total marks',msPosition:'Position',msHeadTeacher:'Head Teacher',msNameLabel:'Student name',msRollLabel:'Roll No',msClassLabel:'Class',msSectionLabel:'Section',msGpaLabel:'GPA',msDesignUser:'My design',msSummary:'Total {total} / {full} • GPA {gpa} • Position {pos}'});
+Object.assign(I18N.bn,{navMarksheet:'মার্কসীট',msTitle:'মার্কসীট',msEditHint:'নিচের সব ঘর বদলানো যাবে। গ্রেড, জিপিএ, মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',msExamTitle:'পরীক্ষার শিরোনাম',msAddSubject:'+ বিষয় যোগ করো',msDelSubject:'মুছো',msTotalMarks:'মোট নম্বর',msPosition:'পজিশন',msHeadTeacher:'প্রধান শিক্ষক',msNameLabel:'ছাত্র/ছাত্রীর নাম',msRollLabel:'রোল নং',msClassLabel:'শ্রেণি',msSectionLabel:'শাখা',msGpaLabel:'জিপিএ',msDesignUser:'আমার ডিজাইন',msSummary:'মোট {total} / {full} • জিপিএ {gpa} • পজিশন {pos}',navTabulation:'ট্যাবুলেশন শীট',tbTitle:'ক্লাসভিত্তিক রেজাল্ট শীট / ট্যাবুলেশন শীট',tbEditHint:'নিচের সব ঘর বদলানো যাবে। মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',tbAddStudent:'+ শিক্ষার্থী যোগ করো',tbTotalStudents:'মোট ছাত্র/ছাত্রী',tbFullMarks:'পূর্ণমান',tbSerialNote:'সর্বোচ্চ মোট নম্বর থেকে সর্বনিম্ন মোট নম্বর অনুযায়ী সিরিয়াল',tbPosition:'ক্রমিক / পজিশন',tbStudentName:'ছাত্র/ছাত্রীর নাম'});
+Object.assign(I18N.en,{navMarksheet:'Marksheet',msTitle:'Marksheet',msEditHint:'Every field below can be edited. Grade, GPA, total marks and position are calculated automatically.',msExamTitle:'Exam title',msAddSubject:'+ Add subject',msDelSubject:'Delete',msTotalMarks:'Total marks',msPosition:'Position',msHeadTeacher:'Head Teacher',msNameLabel:'Student name',msRollLabel:'Roll No',msClassLabel:'Class',msSectionLabel:'Section',msGpaLabel:'GPA',msDesignUser:'My design',msSummary:'Total {total} / {full} • GPA {gpa} • Position {pos}',navTabulation:'Tabulation Sheet',tbTitle:'Class-wise Result Sheet / Tabulation Sheet',tbEditHint:'Every field below can be edited. Total marks and position are calculated automatically.',tbAddStudent:'+ Add student',tbTotalStudents:'Total students',tbFullMarks:'Full marks',tbSerialNote:'Serial from highest total marks to lowest',tbPosition:'Serial / Position',tbStudentName:'Student name'});
 var LANG='bn';
 try{var _savedLang=localStorage.getItem(LANG_KEY);if(_savedLang==='en'||_savedLang==='bn')LANG=_savedLang;}catch(e){}
 function t(key,vars){
@@ -4425,12 +4453,12 @@ var DOC_DESIGNS={
  4:{primary:'#6d28a8',dark:'#521d80',accent:'#f58220',soft:'#f1eafd',header:'stripe',serif:false}
 };
 var DOC_DESIGN_KEY='schoolDocDesignV1';
-var docDesigns={receipt:1,admit:1,seat:1,marksheet:1,testimonial:1,transfer:1,admission:1,teacherId:1,qpaper:1};
-try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','testimonial','transfer','admission','teacherId','qpaper'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});if(_dd.marksheet>=1&&_dd.marksheet<=5)docDesigns.marksheet=_dd.marksheet;}catch(e){}
+var docDesigns={receipt:1,admit:1,seat:1,marksheet:1,tabulation:1,testimonial:1,transfer:1,admission:1,teacherId:1,qpaper:1};
+try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','testimonial','transfer','admission','teacherId','qpaper'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});if(_dd.marksheet>=1&&_dd.marksheet<=5)docDesigns.marksheet=_dd.marksheet;if(_dd.tabulation>=1&&_dd.tabulation<=5)docDesigns.tabulation=_dd.tabulation;}catch(e){}
 var docTab='receipt';
 function docDesign(type){return DOC_DESIGNS[docDesigns[type]]||DOC_DESIGNS[1];}
 function setDocDesign(type,n){
- if(type==='marksheet'){if(!(n>=1&&n<=5))return;}
+ if(type==='marksheet'||type==='tabulation'){if(!(n>=1&&n<=5))return;}
  else if(!DOC_DESIGNS[n])return;
  docDesigns[type]=n;
  try{localStorage.setItem(DOC_DESIGN_KEY,JSON.stringify(docDesigns));}catch(e){}
@@ -4439,17 +4467,17 @@ function setDocDesign(type,n){
 function showDocTab(tab){
  docTab=tab;
  document.querySelectorAll('.docTabBtn').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});
- ['receipt','admit','seat','marksheet','testimonial','transfer','admission'].forEach(function(k){
+ ['receipt','admit','seat','marksheet','tabulation','testimonial','transfer','admission'].forEach(function(k){
   var el=document.getElementById('doc-'+k);if(el)el.style.display=(k===tab)?'':'none';
  });
  renderDocs();
 }
 function designSelectorHtml(type){
  var html='<label>'+esc(t('designChoose'))+'</label><div class="designRow">';
- (type==='marksheet'?[1,2,3,4,5]:[1,2,3,4]).forEach(function(n){
-  var p=type==='marksheet'?MS_DESIGNS[n]:DOC_DESIGNS[n],on=docDesigns[type]===n;
+ ((type==='marksheet'||type==='tabulation')?[1,2,3,4,5]:[1,2,3,4]).forEach(function(n){
+  var p=(type==='marksheet'||type==='tabulation')?MS_DESIGNS[n]:DOC_DESIGNS[n],on=docDesigns[type]===n;
   html+='<button type="button" class="designBtn'+(on?' on':'')+'" onclick="setDocDesign(\''+type+'\','+n+')" style="border-color:'+p.primary+';'+(on?'background:'+p.primary+';color:#fff':'color:'+p.primary)+'">'+
-   '<span class="designChip" style="background:linear-gradient(135deg,'+p.primary+' 60%,'+p.accent+' 60%)"></span>'+esc(type==='marksheet'&&n===1?t('msDesignUser'):t('designN',{n:num(n)}))+'</button>';
+   '<span class="designChip" style="background:linear-gradient(135deg,'+p.primary+' 60%,'+p.accent+' 60%)"></span>'+esc((type==='marksheet'||type==='tabulation')&&n===1?t('msDesignUser'):t('designN',{n:num(n)}))+'</button>';
  });
  return html+'</div>';
 }
@@ -4713,6 +4741,9 @@ var MS_DESIGNS={
  5:{primary:'#4338ca',dark:'#312e81',accent:'#f58220',page:'#eef2ff',headerBg:'#e0e7ff',pill:'#a5b4fc',rowBase:'#e0e7ff',rowAlt:'#fef3c7',box1:'#fef08a',box2:'#bbf7d0',box3:'#fbcfe8',infoBorder:'#f58220'}
 };
 function msDesign(){return MS_DESIGNS[docDesigns.marksheet]||MS_DESIGNS[1];}
+function sheetWatermarkHtml(size){return '<img src="'+esc(logoSrc())+'" alt="" style="position:absolute;left:50%;top:52%;width:'+(size||430)+'px;height:'+(size||430)+'px;object-fit:contain;transform:translate(-50%,-50%);opacity:.10;pointer-events:none;z-index:5">';}
+function sheetFooterHtml(){return '<div style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;font-weight:700;color:#444;z-index:6">Developed by : Arif Sarkar</div>';}
+function drawSheetFooter(x,W,H){x.save();x.fillStyle='#444';x.font='700 26px system-ui,"Noto Sans Bengali",sans-serif';x.textAlign='center';x.fillText('Developed by : Arif Sarkar',W/2,H-34);x.restore();}
 function openMarksheetSection(){showPage('docs');showDocTab('marksheet');}
 var msState=null;
 function msDefaultSubjects(){
@@ -4828,7 +4859,7 @@ function marksheetHtml(){
    '<td style="padding:11px 8px;border:1px solid #9db8c4;text-align:center;font-size:19px">'+esc(num(gradePoint(pct).toFixed(2)))+'</td></tr>';
  }).join('');
  var sig=signatureSrc()?signatureImgHtml(220):'<div style="height:58px"></div>';
- return '<div class="docSheet" style="position:relative;width:740px;max-width:none;min-height:1040px;background:'+d.page+';color:#111;padding:22px 26px;overflow:hidden;border:2px solid '+d.primary+';border-radius:18px">'+
+ return '<div class="docSheet" style="position:relative;width:740px;max-width:none;min-height:1040px;background:'+d.page+';color:#111;padding:22px 26px 44px;overflow:hidden;border:2px solid '+d.primary+';border-radius:18px">'+sheetWatermarkHtml(460)+
   '<div style="background:'+d.headerBg+';border:2px solid '+d.primary+';border-radius:16px;padding:14px 20px 16px;text-align:center;position:relative">'+
    '<div style="display:inline-block;background:#fef3c7;border:1px solid #d97706;border-radius:16px;padding:3px 26px;font-size:15px;font-style:italic">“'+slogan+'”</div>'+
    '<div style="display:flex;align-items:center;gap:14px;margin-top:8px">'+
@@ -4861,8 +4892,221 @@ function marksheetHtml(){
     '<div style="font-size:19px;font-weight:800">'+esc(t('msHeadTeacher'))+'</div>'+
     '<div style="font-size:17px;font-weight:700">'+school+'</div>'+
     (addr?'<div style="font-size:16px">'+addr+(LANG==='bn'?'।':'')+'</div>':'')+
-   '</div></div>'+
+   '</div></div>'+sheetFooterHtml()+
  '</div>';
+}
+/* TABULATION SHEET v2.17.7: 5 designs, editable, watermark+footer */
+function tbDesign(){return MS_DESIGNS[docDesigns.tabulation]||MS_DESIGNS[1];}
+function openTabulationSection(){showPage('docs');showDocTab('tabulation');}
+var tbState=null;
+function tbLoadFromSelection(){
+ var examEl=document.getElementById('tbExam'),clsEl=document.getElementById('tbClass');
+ if(!examEl||!clsEl)return;
+ var exam=examEl.value,cls=clsEl.value;
+ var key=exam+'|'+cls;
+ if(tbState&&tbState.key===key)return;
+ var rows=exam?resultRows(exam,cls):[];
+ var subjects=[],seen={};
+ rows.forEach(function(r){r.subjects.forEach(function(m){if(!seen[m.subject]){seen[m.subject]=1;subjects.push({subject:m.subject,full:m.full});}});});
+ var tbRows;
+ if(rows.length&&subjects.length){
+  tbRows=rows.map(function(r){
+   var bySub={};r.subjects.forEach(function(m){bySub[m.subject]=m.marks;});
+   return {name:r.st.name,roll:r.st.roll||'',marks:subjects.map(function(su){return bySub[su.subject]==null?'':bySub[su.subject];})};
+  });
+ }else{
+  subjects=msDefaultSubjects().map(function(m){return {subject:m.subject,full:m.full};});
+  tbRows=docStudentsOfClass(cls).map(function(st){return {name:st.name,roll:st.roll||'',marks:subjects.map(function(){return '';})};});
+ }
+ var section='';
+ var clsStudents=docStudentsOfClass(cls);
+ if(clsStudents.length&&clsStudents.every(function(st){return (st.section||'')===(clsStudents[0].section||'');}))section=clsStudents[0].section||'';
+ var year=new Date().getFullYear();
+ tbState={key:key,exam:exam,cls:cls,section:section,
+  examTitle:exam?(LANG==='bn'?exam+'র নম্বরপত্র-'+num(year)+' খ্রি.':exam+' Result Sheet '+year)
+               :(LANG==='bn'?'বার্ষিক পরীক্ষার নম্বরপত্র-'+num(year)+' খ্রি.':'Annual Examination Result Sheet '+year),
+  subjects:subjects,rows:tbRows};
+ tbFillEditor();
+}
+function tbFillEditor(){
+ if(!tbState)return;
+ var set=function(id,v){var el=document.getElementById(id);if(el)el.value=v==null?'':v;};
+ set('tbExamTitle',tbState.examTitle);set('tbEditClass',tbState.cls);set('tbEditSection',tbState.section);
+ tbRenderEditor();tbRefreshPreview();
+}
+function tbRenderEditor(){
+ var box=document.getElementById('tbEditorRows');if(!box||!tbState)return;
+ var html='<table style="min-width:760px"><tr><th>'+esc(t('msRollLabel'))+'</th><th>'+esc(t('tbStudentName'))+'</th>';
+ tbState.subjects.forEach(function(su,i){
+  html+='<th><input value="'+esc(su.subject)+'" style="min-width:90px" oninput="tbSubjectInput('+i+',\'subject\',this.value)"><br><input type="number" min="0" value="'+esc(su.full)+'" style="width:70px" oninput="tbSubjectInput('+i+',\'full\',this.value)"> <button type="button" class="small sec" onclick="tbDelSubject('+i+')">'+esc(t('msDelSubject'))+'</button></th>';
+ });
+ html+='<th>'+esc(t('total'))+'</th><th></th></tr>';
+ tbState.rows.forEach(function(r,ri){
+  html+='<tr><td><input value="'+esc(r.roll)+'" style="width:60px" oninput="tbRowInput('+ri+',\'roll\',this.value)"></td>'+
+   '<td><input value="'+esc(r.name)+'" style="min-width:150px" oninput="tbRowInput('+ri+',\'name\',this.value)"></td>';
+  tbState.subjects.forEach(function(su,si){
+   html+='<td><input type="number" min="0" value="'+esc(r.marks[si]==null?'':r.marks[si])+'" style="width:70px" oninput="tbMarkInput('+ri+','+si+',this.value)"></td>';
+  });
+  html+='<td><b>'+esc(num(tbRowTotal(r)))+'</b></td><td><button type="button" class="small sec" onclick="tbDelStudent('+ri+')">'+esc(t('msDelSubject'))+'</button></td></tr>';
+ });
+ box.innerHTML=html+'</table>';
+}
+function tbRowTotal(r){return r.marks.reduce(function(a,v){return a+(Number(v)||0);},0);}
+function tbFullTotal(){return tbState?tbState.subjects.reduce(function(a,s2){return a+(Number(s2.full)||0);},0):0;}
+function tbSortedRows(){
+ if(!tbState)return [];
+ return tbState.rows.map(function(r){return {name:r.name,roll:r.roll,marks:r.marks,total:tbRowTotal(r)};})
+  .sort(function(a,b){return b.total-a.total;})
+  .map(function(r,i,arr){r.position=1+arr.filter(function(o){return o.total>r.total;}).length;return r;});
+}
+function tbSubjectInput(i,f,v){if(tbState&&tbState.subjects[i]){tbState.subjects[i][f]=v;tbRefreshPreview();}}
+function tbRowInput(i,f,v){if(tbState&&tbState.rows[i]){tbState.rows[i][f]=v;tbRefreshPreview();}}
+function tbMarkInput(ri,si,v){if(tbState&&tbState.rows[ri]){tbState.rows[ri].marks[si]=v;tbRefreshPreview();}}
+function tbAddStudent(){if(!tbState)tbLoadFromSelection();tbState.rows.push({name:'',roll:'',marks:tbState.subjects.map(function(){return '';})});tbRenderEditor();tbRefreshPreview();}
+function tbDelStudent(i){if(!tbState)return;tbState.rows.splice(i,1);tbRenderEditor();tbRefreshPreview();}
+function tbAddSubject(){if(!tbState)tbLoadFromSelection();tbState.subjects.push({subject:'',full:100});tbState.rows.forEach(function(r){r.marks.push('');});tbRenderEditor();tbRefreshPreview();}
+function tbDelSubject(i){if(!tbState)return;tbState.subjects.splice(i,1);tbState.rows.forEach(function(r){r.marks.splice(i,1);});tbRenderEditor();tbRefreshPreview();}
+function tbSync(){
+ if(!tbState)tbLoadFromSelection();if(!tbState)return;
+ var get=function(id){var el=document.getElementById(id);return el?el.value:'';};
+ tbState.examTitle=get('tbExamTitle');tbState.cls=get('tbEditClass');tbState.section=get('tbEditSection');
+ tbRefreshPreview();
+}
+function tbRefreshPreview(){
+ if(!tbState)return;
+ var sum=document.getElementById('tbSummary');
+ if(sum)sum.textContent=t('tbTotalStudents')+': '+num(tbState.rows.length)+' • '+t('tbFullMarks')+': '+num(tbFullTotal());
+ setPreview('tbPreview',tabulationHtml());
+}
+function tabulationHtml(){
+ if(!tbState)tbLoadFromSelection();
+ var d=tbDesign(),st=tbState,rows=tbSortedRows();
+ var school=esc(schoolDisplayName('school')),slogan=esc(schoolSlogan());
+ var addr=esc((DB.settings&&DB.settings.address)||'');
+ var heads='<th style="padding:9px 6px;border:1px solid '+d.primary+';font-size:15px">'+esc(t('msRollLabel'))+'</th>'+
+  '<th style="padding:9px 8px;border:1px solid '+d.primary+';text-align:left;font-size:15px">'+esc(t('tbStudentName'))+'</th>'+
+  st.subjects.map(function(su){return '<th style="padding:9px 4px;border:1px solid '+d.primary+';font-size:14px">'+esc(su.subject)+'<br>('+esc(num(su.full))+')</th>';}).join('')+
+  '<th style="padding:9px 6px;border:1px solid '+d.primary+';font-size:15px">'+esc(t('total'))+'<br>('+esc(num(tbFullTotal()))+')</th>'+
+  '<th style="padding:9px 6px;border:1px solid '+d.primary+';font-size:14px;background:#facc15;color:#111">'+esc(t('tbPosition'))+'</th>';
+ var body=rows.map(function(r,i){
+  return '<tr style="background:'+(i%2?d.rowAlt:d.rowBase)+'">'+
+   '<td style="padding:7px 6px;border:1px solid #9db8c4;text-align:center;font-size:15px">'+esc(num(r.roll||'—'))+'</td>'+
+   '<td style="padding:7px 8px;border:1px solid #9db8c4;font-size:15px">'+esc(r.name||'—')+'</td>'+
+   st.subjects.map(function(su,si){var v=r.marks[si];return '<td style="padding:7px 4px;border:1px solid #9db8c4;text-align:center;font-size:15px">'+esc(num(v===''||v==null?'—':v))+'</td>';}).join('')+
+   '<td style="padding:7px 6px;border:1px solid #9db8c4;text-align:center;font-size:15px;font-weight:800">'+esc(num(r.total))+'</td>'+
+   '<td style="padding:7px 6px;border:1px solid #9db8c4;text-align:center;font-size:15px;font-weight:800;background:#fef08a">'+esc(num(r.position))+'</td></tr>';
+ }).join('');
+ var sig=signatureSrc()?signatureImgHtml(200):'<div style="height:52px"></div>';
+ return '<div class="docSheet" style="position:relative;width:740px;max-width:none;min-height:1040px;background:'+d.page+';color:#111;padding:22px 24px 48px;overflow:hidden;border:2px solid '+d.primary+';border-radius:18px">'+sheetWatermarkHtml(460)+
+  '<div style="background:'+d.headerBg+';border:2px solid '+d.primary+';border-radius:16px;padding:14px 18px 16px;text-align:center">'+
+   '<div style="display:inline-block;background:#fef3c7;border:1px solid #d97706;border-radius:16px;padding:3px 26px;font-size:14px;font-style:italic">“'+slogan+'”</div>'+
+   '<div style="display:flex;align-items:center;gap:14px;margin-top:8px">'+
+    '<img src="'+esc(logoSrc())+'" alt="" style="width:88px;height:88px;object-fit:contain;flex:none">'+
+    '<div style="flex:1"><div style="font-size:32px;font-weight:800;line-height:1.25">'+school+'</div>'+
+    (addr?'<div style="font-size:19px;font-weight:700">'+addr+(LANG==='bn'?'।':'')+'</div>':'')+
+    '<div style="font-size:19px;font-weight:700">'+esc(st.examTitle)+'</div></div>'+
+    '<div style="width:88px;flex:none"></div></div>'+
+   '<div style="display:inline-block;background:'+d.pill+';border:2px solid '+d.dark+';border-radius:18px;padding:4px 44px;font-size:20px;font-weight:800;margin-top:6px">'+esc(num(st.cls||'—'))+(LANG==='bn'?' শ্রেণি':'')+' — '+esc(t('msSectionLabel'))+' : '+esc(st.section||'—')+'</div>'+
+  '</div>'+
+  '<div style="font-size:15px;font-weight:700;margin-top:12px">'+esc(t('tbSerialNote'))+' | '+esc(t('tbTotalStudents'))+' : '+esc(num(rows.length))+' '+esc(LANG==='bn'?'জন':'')+' | '+esc(t('tbFullMarks'))+' : '+esc(num(tbFullTotal()))+'</div>'+
+  '<table style="width:100%;border-collapse:collapse;margin-top:10px"><tr style="background:'+d.primary+';color:#fff">'+heads+'</tr>'+body+'</table>'+
+  '<div style="display:flex;justify-content:flex-end;margin-top:22px">'+
+   '<div style="text-align:center;min-width:280px">'+sig+
+    '<div style="font-size:18px;font-weight:800">'+esc(t('msHeadTeacher'))+'</div>'+
+    '<div style="font-size:16px;font-weight:700">'+school+'</div>'+
+    (addr?'<div style="font-size:15px">'+addr+(LANG==='bn'?'।':'')+'</div>':'')+
+   '</div></div>'+sheetFooterHtml()+
+ '</div>';
+}
+async function tabulationCanvas(){
+ if(!tbState)tbLoadFromSelection();
+ var d=tbDesign(),st=tbState,rows=tbSortedRows();
+ var logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
+ var school=schoolDisplayName('school'),slogan=schoolSlogan();
+ var addr=(DB.settings&&DB.settings.address)||'';
+ x.fillStyle=d.page;x.fillRect(0,0,W,H);
+ x.strokeStyle=d.primary;x.lineWidth=4;rr(x,18,18,W-36,H-36,28);x.stroke();
+ x.fillStyle=d.headerBg;rr(x,44,44,W-88,330,24);x.fill();
+ x.strokeStyle=d.primary;x.lineWidth=3;rr(x,44,44,W-88,330,24);x.stroke();
+ x.textAlign='center';
+ x.font='italic 26px system-ui,"Noto Sans Bengali",sans-serif';
+ var sw=Math.min(W-300,x.measureText(slogan).width+90);
+ x.fillStyle='#fef3c7';rr(x,(W-sw)/2,62,sw,46,23);x.fill();
+ x.strokeStyle='#d97706';x.lineWidth=2;rr(x,(W-sw)/2,62,sw,46,23);x.stroke();
+ x.fillStyle='#111';x.fillText(wrapLines(x,'“'+slogan+'”',sw-40,1)[0],W/2,94);
+ if(logo)drawContain(x,logo,80,128,160,160);
+ x.fillStyle='#111';
+ fitSize(x,school,800,56,W-470,32);
+ x.font='800 '+parseInt(x.font.match(/(\d+)px/)[1],10)+'px system-ui,"Noto Sans Bengali",sans-serif';
+ x.fillText(wrapLines(x,school,W-470,1)[0],W/2+40,182);
+ x.font='700 34px system-ui,"Noto Sans Bengali",sans-serif';
+ if(addr)x.fillText(wrapLines(x,addr+(LANG==='bn'?'।':''),W-470,1)[0],W/2+40,234);
+ x.fillText(wrapLines(x,st.examTitle,W-470,1)[0],W/2+40,284);
+ var pillText=num(st.cls||'—')+(LANG==='bn'?' শ্রেণি':'')+' — '+t('msSectionLabel')+' : '+(st.section||'—');
+ x.font='800 34px system-ui,"Noto Sans Bengali",sans-serif';
+ var pw=Math.min(W-160,Math.max(420,x.measureText(pillText).width+110));
+ x.fillStyle=d.pill;rr(x,(W-pw)/2,300,pw,58,29);x.fill();
+ x.strokeStyle=d.dark;x.lineWidth=3;rr(x,(W-pw)/2,300,pw,58,29);x.stroke();
+ x.fillStyle='#111';x.fillText(wrapLines(x,pillText,pw-40,1)[0],W/2,340);
+ var y=404;
+ x.textAlign='left';x.font='700 27px system-ui,"Noto Sans Bengali",sans-serif';
+ x.fillText(wrapLines(x,t('tbSerialNote')+' | '+t('tbTotalStudents')+' : '+num(rows.length)+' | '+t('tbFullMarks')+' : '+num(tbFullTotal()),W-88,1)[0],44,y);
+ y+=24;
+ var pad=44,tw=W-pad*2;
+ var nSub=st.subjects.length;
+ var nameW=300,rollW=92,totalW=110,posW=120;
+ var subW=Math.max(56,(tw-nameW-rollW-totalW-posW)/Math.max(1,nSub));
+ var cols=[rollW,nameW].concat(st.subjects.map(function(){return subW;})).concat([totalW,posW]);
+ var scale=tw/cols.reduce(function(a,b){return a+b;},0);cols=cols.map(function(c){return c*scale;});
+ var heads=[t('msRollLabel'),t('tbStudentName')].concat(st.subjects.map(function(su){return su.subject;}))
+  .concat([t('total'),t('tbPosition')]);
+ var headH=76;
+ x.fillStyle=d.primary;x.fillRect(pad,y,tw,headH);
+ var cx=pad;
+ heads.forEach(function(h,i){
+  if(i===heads.length-1){x.fillStyle='#facc15';x.fillRect(cx,y,cols[i],headH);}
+  x.fillStyle=i===heads.length-1?'#111':'#fff';
+  x.font='700 25px system-ui,"Noto Sans Bengali",sans-serif';
+  x.textAlign=i===1?'left':'center';
+  var lines=wrapLines(x,h,cols[i]-14,2);
+  lines.forEach(function(l,li){x.fillText(l,i===1?cx+12:cx+cols[i]/2,y+34+li*30);});
+  if(i>=2&&i<heads.length-2){x.font='700 23px system-ui,sans-serif';x.fillText('('+num(st.subjects[i-2].full)+')',cx+cols[i]/2,y+headH-8);}
+  if(i===heads.length-2){x.font='700 23px system-ui,sans-serif';x.fillText('('+num(tbFullTotal())+')',cx+cols[i]/2,y+headH-8);}
+  cx+=cols[i];
+ });
+ y+=headH;
+ var avail=H-y-300;
+ var rowH=rows.length?Math.max(30,Math.min(58,Math.floor(avail/rows.length))):58;
+ var fontSize=rowH<40?23:27;
+ rows.forEach(function(r,i){
+  x.fillStyle=i%2?d.rowAlt:d.rowBase;x.fillRect(pad,y,tw,rowH);
+  x.strokeStyle='#9db8c4';x.lineWidth=1.2;x.strokeRect(pad,y,tw,rowH);
+  var cells=[num(r.roll||'—'),r.name||'—'].concat(st.subjects.map(function(su,si){var v=r.marks[si];return num(v===''||v==null?'—':v);}))
+   .concat([num(r.total),num(r.position)]);
+  cx=pad;
+  cells.forEach(function(cell,j){
+   if(j===cells.length-1){x.fillStyle='#fef08a';x.fillRect(cx,y,cols[j],rowH);}
+   x.fillStyle='#111';
+   x.font=((j>=cells.length-2)?'800 ':'400 ')+fontSize+'px system-ui,"Noto Sans Bengali",sans-serif';
+   x.textAlign=j===1?'left':'center';
+   x.fillText(wrapLines(x,String(cell),cols[j]-14,1)[0],j===1?cx+12:cx+cols[j]/2,y+rowH/2+fontSize/3);
+   cx+=cols[j];
+  });
+  y+=rowH;
+ });
+ drawDocWatermark(x,logo,W,H);
+ var sy=H-270;
+ if(sig)drawSignatureAbove(x,sig,W-44-210,sy+70,320);
+ x.fillStyle='#111';x.textAlign='center';
+ x.font='800 32px system-ui,"Noto Sans Bengali",sans-serif';
+ x.fillText(t('msHeadTeacher'),W-44-210,sy+112);
+ x.font='700 28px system-ui,"Noto Sans Bengali",sans-serif';
+ x.fillText(wrapLines(x,school,400,1)[0],W-44-210,sy+152);
+ if(addr){x.font='400 26px system-ui,"Noto Sans Bengali",sans-serif';
+  x.fillText(wrapLines(x,addr+(LANG==='bn'?'।':''),400,1)[0],W-44-210,sy+190);}
+ drawSheetFooter(x,W,H);
+ return o.c;
 }
 function marksheetData(st,exam,cf){
  var rows=resultRows(exam,cf||st.cls);
@@ -4919,7 +5163,7 @@ function currentMarksheet(){
 }
 function renderDocs(){
  if(!document.getElementById('pg-docs'))return;
- ['receipt','admit','seat','marksheet','testimonial','transfer','admission'].forEach(function(k){
+ ['receipt','admit','seat','marksheet','tabulation','testimonial','transfer','admission'].forEach(function(k){
   var el=document.getElementById('designSel-'+k);
   if(el)el.innerHTML=designSelectorHtml(k);
  });
@@ -4954,6 +5198,10 @@ function renderDocs(){
  setPreview('seatPreview',seat.clsA?seatHtml(pages[0],seat.exam,seat.room,seat.session,seat.cols,seat.rows,1,pages.length):'');
  msLoadFromSelection();
  if(msState)msRefreshPreview();
+ fillDocSelect('tbExam',examOpts.length?examOpts:[['',t('noExam')]]);
+ fillDocSelect('tbClass',classOptions(false));
+ tbLoadFromSelection();
+ if(tbState)tbRefreshPreview();
  fillDocSelect('tsStudent',studentOptions(docStudentsOfClass('')));
  fillDocSelect('trStudent',studentOptions(docStudentsOfClass('')));
  fillDocSelect('admStudent',[['',t('blankForm')]].concat(studentOptions(docStudentsOfClass(''))));
@@ -4990,6 +5238,9 @@ function printDoc(type){
  }else if(type==='marksheet'){
   var ms=currentMarksheet();if(!ms){alert(t('marksheetNotFound'));return;}
   html=marksheetHtml();
+ }else if(type==='tabulation'){
+  if(!tbState)tbLoadFromSelection();
+  html=tabulationHtml();
  }else if(type==='testimonial'){
   var ts=testimonialData();if(!ts){alert(t('chooseStudentFirst'));return;}
   html=testimonialHtml(ts);
@@ -5394,6 +5645,8 @@ async function marksheetCanvas(){
  x.fillText(wrapLines(x,school,520,1)[0],bx2+280,sy+206);
  if(addr){x.font='400 28px system-ui,"Noto Sans Bengali",sans-serif';
   x.fillText(wrapLines(x,addr+(LANG==='bn'?'।':''),520,1)[0],bx2+280,sy+246);}
+ drawDocWatermark(x,logo,W,H);
+ drawSheetFooter(x,W,H);
  return o.c;
 }
 function canvasesToPdf(pages,name){
@@ -5464,6 +5717,9 @@ async function downloadDocPdf(type){
    var ms=currentMarksheet();if(!ms){alert(t('marksheetNotFound'));return;}
    var mc=await marksheetCanvas();
    canvasesToPdf([{canvas:mc,pageW:595,pageH:842}],'marksheet-'+rollSlug(ms.r.st)+'.pdf');
+  }else if(type==='tabulation'){
+   var tc=await tabulationCanvas();
+   canvasesToPdf([{canvas:tc,pageW:595,pageH:842}],'tabulation-sheet.pdf');
   }else if(type==='testimonial'||type==='transfer'){
    var cd=type==='testimonial'?testimonialData():transferData();
    if(!cd){alert(t('chooseStudentFirst'));return;}
@@ -6666,7 +6922,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.6';
+var APP_VERSION='2.17.7';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
