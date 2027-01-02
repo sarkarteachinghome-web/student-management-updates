@@ -1,9 +1,9 @@
 {
-  "version": "2.17.11",
-  "versionCode": 41,
+  "version": "2.17.12",
+  "versionCode": 42,
   "shellVersionCode": 20,
-  "notes_bn": "মার্কসীটে এখন গ্রেড চার্ট আছে: লেটার গ্রেড, শ্রেণি ব্যবধান ও গ্রেড পয়েন্ট (A+ ৮০-১০০ = ৫ থেকে F ০০-৩২ = ০)।",
-  "notes_en": "Marksheet now includes a grade chart: letter grade, class interval and grade point (A+ 80-100 = 5 to F 00-32 = 0).",
+  "notes_bn": "মার্কসীটে এখন শিক্ষার্থীর ছবি থাকবে সব ডিজাইনে, প্রিন্ট ও PDF-এও। ছবি না থাকলে ফাঁকা ছবির বক্স থাকবে।",
+  "notes_en": "Marksheet now shows the student photo in all designs, print and PDF. An empty photo box shows when there is no photo.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
