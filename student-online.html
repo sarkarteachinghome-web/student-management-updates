@@ -787,6 +787,9 @@ body[data-theme="13"] .muted{color:#374151}
 <button data-pg="docs" onclick="showPage('docs')"><span class="snIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="marksheet" onclick="openMarksheetSection()"><span class="snIcon">মা</span><span data-i18n="navMarksheet">মার্কসীট</span></button>
 <button data-pg="tabulation" onclick="openTabulationSection()"><span class="snIcon">টা</span><span data-i18n="navTabulation">ট্যাবুলেশন শীট</span></button>
+<button data-pg="routine" onclick="openRoutineSection()"><span class="snIcon">রু</span><span data-i18n="navRoutine">রুটিন</span></button>
+<button data-pg="examroutine" onclick="openExamRoutineSection()"><span class="snIcon">পর</span><span data-i18n="navExamRoutine">পরীক্ষার রুটিন</span></button>
+<button data-pg="certificate" onclick="openCertificateSection()"><span class="snIcon">সা</span><span data-i18n="navCertificate">সার্টিফিকেট</span></button>
 <button data-pg="website" onclick="showPage('website')"><span class="snIcon">🌐</span><span data-i18n="navWebsite">ওয়েবসাইট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="snIcon">✉</span><span data-i18n="navMessages">বার্তা পাঠাও</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="snIcon">SMS</span><span id="bulkNavLabel">বাল্ক SMS ও নোটিফিকেশন</span><span class="aiNewBadge" id="bulkNewBadge">নতুন</span></button>
@@ -1095,6 +1098,9 @@ body[data-theme="13"] .muted{color:#374151}
 <button type="button" class="docTabBtn" data-tab="seat" data-i18n="seatPlan" onclick="showDocTab('seat')">সিট প্ল্যান</button>
 <button type="button" class="docTabBtn" data-tab="marksheet" data-i18n="marksheet" onclick="showDocTab('marksheet')">নম্বরপত্র</button>
 <button type="button" class="docTabBtn" data-tab="tabulation" data-i18n="navTabulation" onclick="showDocTab('tabulation')">ট্যাবুলেশন শীট</button>
+<button type="button" class="docTabBtn" data-tab="routine" data-i18n="navRoutine" onclick="showDocTab('routine')">রুটিন</button>
+<button type="button" class="docTabBtn" data-tab="examroutine" data-i18n="navExamRoutine" onclick="showDocTab('examroutine')">পরীক্ষার রুটিন</button>
+<button type="button" class="docTabBtn" data-tab="certificate" data-i18n="navCertificate" onclick="showDocTab('certificate')">সার্টিফিকেট</button>
 <button type="button" class="docTabBtn" data-tab="testimonial" data-i18n="testimonial" onclick="showDocTab('testimonial')">প্রত্যয়নপত্র</button>
 <button type="button" class="docTabBtn" data-tab="transfer" data-i18n="transferCert" onclick="showDocTab('transfer')">ছাড়পত্র</button>
 <button type="button" class="docTabBtn" data-tab="admission" data-i18n="admissionForm" onclick="showDocTab('admission')">ভর্তি ফরম</button>
@@ -1214,6 +1220,92 @@ body[data-theme="13"] .muted{color:#374151}
 </div>
 </div>
 <div class="card"><div class="docPreviewWrap" id="tbPreview"></div></div>
+</div>
+
+
+<div id="doc-routine" style="display:none">
+<div class="card">
+<h2 data-i18n="rtTitle">ক্লাস রুটিন</h2>
+<p class="muted" data-i18n="rtHint"></p>
+<div class="row">
+<div><label data-i18n="classPlain">শ্রেণি</label><select id="rtClass" onchange="rtSync()"></select></div>
+<div><label data-i18n="msSectionLabel">শাখা</label><input id="rtSection" oninput="rtSync()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="rtDocTitle">শিরোনাম</label><input id="rtDocTitle" oninput="rtSync()"></div>
+<div><label data-i18n="session">সেশন</label><input id="rtSession" placeholder="2027" oninput="rtSync()"></div>
+</div>
+<label data-i18n="rtPeriods">পিরিয়ডের সময় (কমা দিয়ে আলাদা করো)</label><input id="rtPeriods" oninput="rtSync()">
+<label data-i18n="rtRows">প্রতি লাইনে: দিন | বিষয় | বিষয় | বিষয় …</label>
+<textarea id="rtRows" rows="7" oninput="rtSync()"></textarea>
+<div id="designSel-routine"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('routine')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('routine')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="rtPreview"></div></div>
+</div>
+
+<div id="doc-examroutine" style="display:none">
+<div class="card">
+<h2 data-i18n="erTitle">পরীক্ষার রুটিন</h2>
+<p class="muted" data-i18n="erHint"></p>
+<div class="row">
+<div><label data-i18n="examName">পরীক্ষার নাম</label><input id="erExam" oninput="erSync()"></div>
+<div><label data-i18n="session">সেশন</label><input id="erSession" placeholder="2027" oninput="erSync()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="classPlain">শ্রেণি</label><select id="erClass" onchange="erSync()"></select></div>
+<div><label data-i18n="msSectionLabel">শাখা</label><input id="erSection" oninput="erSync()"></div>
+</div>
+<label data-i18n="erRows">প্রতি লাইনে: তারিখ | বার | বিষয় | সময় | কক্ষ</label>
+<textarea id="erRows" rows="7" oninput="erSync()"></textarea>
+<div id="designSel-examroutine"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('examroutine')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('examroutine')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="erPreview"></div></div>
+</div>
+
+<div id="doc-certificate" style="display:none">
+<div class="card">
+<h2 data-i18n="ctTitle">সার্টিফিকেট</h2>
+<p class="muted" data-i18n="ctHint"></p>
+<div class="row">
+<div><label data-i18n="studentWord">শিক্ষার্থী</label><select id="ctStudent" onchange="renderDocs()"></select></div>
+<div><label data-i18n="ctType">সার্টিফিকেটের ধরন</label><select id="ctType" onchange="ctSync()">
+<option value="merit" data-i18n="ctMerit">মেধা সনদ</option>
+<option value="completion" data-i18n="ctCompletion">শিক্ষা সমাপনী সনদ</option>
+<option value="participation" data-i18n="ctParticipation">অংশগ্রহণ সনদ</option>
+<option value="sports" data-i18n="ctSports">ক্রীড়া সনদ</option>
+<option value="character" data-i18n="ctCharacter">চরিত্র সনদ</option>
+</select></div>
+</div>
+<label data-i18n="ctDocTitle">শিরোনাম (খালি রাখলে ধরন অনুযায়ী বসবে)</label><input id="ctDocTitle" oninput="ctSync()">
+<div class="row">
+<div><label data-i18n="msNameLabel">ছাত্র/ছাত্রীর নাম</label><input id="ctName" oninput="ctSync()"></div>
+<div><label data-i18n="msRollLabel">রোল নং</label><input id="ctRoll" oninput="ctSync()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="msClassLabel">শ্রেণি</label><input id="ctClass" list="standardClassList" oninput="ctSync()"></div>
+<div><label data-i18n="msSectionLabel">শাখা</label><input id="ctSection" oninput="ctSync()"></div>
+</div>
+<div class="row">
+<div><label data-i18n="ctAchievement">অর্জন / কারণ</label><input id="ctAchievement" oninput="ctSync()"></div>
+<div><label data-i18n="certDate">তারিখ</label><input id="ctDate" type="date" onchange="ctSync()"></div>
+</div>
+<label data-i18n="customText">নিজের লেখা (খালি রাখলে তৈরি লেখা বসবে)</label>
+<textarea id="ctText" rows="4" oninput="ctSync()"></textarea>
+<div id="designSel-certificate"></div>
+<div class="btnrow">
+<button data-i18n="printBtn" onclick="printDoc('certificate')">প্রিন্ট</button>
+<button class="sec" data-i18n="pdfDownload" onclick="downloadDocPdf('certificate')">PDF ডাউনলোড</button>
+</div>
+</div>
+<div class="card"><div class="docPreviewWrap" id="ctPreview"></div></div>
 </div>
 
 <div id="doc-testimonial" style="display:none">
@@ -1783,6 +1875,9 @@ body[data-theme="13"] .muted{color:#374151}
 <button data-pg="docs" onclick="showPage('docs')"><span class="navIcon" data-nav-icon="docs">কা</span><span data-i18n="navDocs">কাগজপত্র</span></button>
 <button data-pg="marksheet" onclick="openMarksheetSection()"><span class="navIcon">মা</span><span data-i18n="navMarksheet">মার্কসীট</span></button>
 <button data-pg="tabulation" onclick="openTabulationSection()"><span class="navIcon">টা</span><span data-i18n="navTabulation">ট্যাবুলেশন শীট</span></button>
+<button data-pg="routine" onclick="openRoutineSection()"><span class="navIcon">রু</span><span data-i18n="navRoutine">রুটিন</span></button>
+<button data-pg="examroutine" onclick="openExamRoutineSection()"><span class="navIcon">পর</span><span data-i18n="navExamRoutine">পরীক্ষার রুটিন</span></button>
+<button data-pg="certificate" onclick="openCertificateSection()"><span class="navIcon">সা</span><span data-i18n="navCertificate">সার্টিফিকেট</span></button>
 <button data-pg="website" onclick="showPage('website')"><span class="navIcon">🌐</span><span data-i18n="navWebsite">ওয়েবসাইট</span></button>
 <button data-pg="messages" onclick="showPage('messages')"><span class="navIcon">✉</span><span data-i18n="navMessages">বার্তা</span></button>
 <button data-pg="bulk" onclick="showPage('bulk')"><span class="navIcon">🔔</span><span id="bulkNavLabelM">বাল্ক SMS</span></button>
@@ -1852,6 +1947,9 @@ Object.assign(I18N.en,{seeAll:'See all',todayWord:'Today',noEventsEmpty:'No even
 var LANG_KEY='schoolOnlineLangV1';
 Object.assign(I18N.bn,{navMarksheet:'মার্কসীট',msTitle:'মার্কসীট',msEditHint:'নিচের সব ঘর বদলানো যাবে। গ্রেড, জিপিএ, মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',msExamTitle:'পরীক্ষার শিরোনাম',msAddSubject:'+ বিষয় যোগ করো',msDelSubject:'মুছো',msTotalMarks:'মোট নম্বর',msPosition:'পজিশন',msHeadTeacher:'প্রধান শিক্ষক',msNameLabel:'ছাত্র/ছাত্রীর নাম',msRollLabel:'রোল নং',msClassLabel:'শ্রেণি',msSectionLabel:'শাখা',msGpaLabel:'জিপিএ',msDesignUser:'আমার ডিজাইন',msSummary:'মোট {total} / {full} • জিপিএ {gpa} • পজিশন {pos}',navTabulation:'ট্যাবুলেশন শীট',navWebsite:'ওয়েবসাইট',websiteOpen:'ওয়েবসাইট খুলো',websiteCopy:'লিংক কপি করো',websiteNote:'স্কুলের ওয়েবসাইটে ভর্তি, নোটিশ, গ্যালারি আর যোগাযোগের তথ্য পাওয়া যাবে।',websiteCopied:'ওয়েবসাইটের লিংক কপি হয়েছে।',tbTitle:'ক্লাসভিত্তিক রেজাল্ট শীট / ট্যাবুলেশন শীট',tbEditHint:'নিচের সব ঘর বদলানো যাবে। মোট নম্বর আর পজিশন নিজে নিজে হিসাব হবে।',tbAddStudent:'+ শিক্ষার্থী যোগ করো',tbTotalStudents:'মোট ছাত্র/ছাত্রী',tbFullMarks:'পূর্ণমান',tbSerialNote:'সর্বোচ্চ মোট নম্বর থেকে সর্বনিম্ন মোট নম্বর অনুযায়ী সিরিয়াল',tbPosition:'ক্রমিক / পজিশন',tbStudentName:'ছাত্র/ছাত্রীর নাম'});
 Object.assign(I18N.en,{navMarksheet:'Marksheet',msTitle:'Marksheet',msEditHint:'Every field below can be edited. Grade, GPA, total marks and position are calculated automatically.',msExamTitle:'Exam title',msAddSubject:'+ Add subject',msDelSubject:'Delete',msTotalMarks:'Total marks',msPosition:'Position',msHeadTeacher:'Head Teacher',msNameLabel:'Student name',msRollLabel:'Roll No',msClassLabel:'Class',msSectionLabel:'Section',msGpaLabel:'GPA',msDesignUser:'My design',msSummary:'Total {total} / {full} • GPA {gpa} • Position {pos}',navTabulation:'Tabulation Sheet',navWebsite:'Website',websiteOpen:'Open website',websiteCopy:'Copy link',websiteNote:'Admission, notices, gallery and contact information are on the school website.',websiteCopied:'Website link copied.',tbTitle:'Class-wise Result Sheet / Tabulation Sheet',tbEditHint:'Every field below can be edited. Total marks and position are calculated automatically.',tbAddStudent:'+ Add student',tbTotalStudents:'Total students',tbFullMarks:'Full marks',tbSerialNote:'Serial from highest total marks to lowest',tbPosition:'Serial / Position',tbStudentName:'Student name'});
+
+Object.assign(I18N.bn,{navRoutine:'রুটিন',navExamRoutine:'পরীক্ষার রুটিন',navCertificate:'সার্টিফিকেট',rtTitle:'ক্লাস রুটিন',rtHint:'নিচের সব ঘর বদলানো যাবে। লেখা এই ডিভাইসে সেভ থাকবে।',rtDocTitle:'শিরোনাম',rtPeriods:'পিরিয়ডের সময় (কমা দিয়ে আলাদা করো)',rtRows:'প্রতি লাইনে: দিন | বিষয় | বিষয় | বিষয় …',rtDay:'বার / দিন',rtPeriod:'পিরিয়ড',erTitle:'পরীক্ষার রুটিন',erHint:'নিচের সব ঘর বদলানো যাবে। লেখা এই ডিভাইসে সেভ থাকবে।',erRows:'প্রতি লাইনে: তারিখ | বার | বিষয় | সময় | কক্ষ',erDate:'তারিখ',erDay:'বার',erSubject:'বিষয়',erTime:'সময়',erRoom:'কক্ষ',ctTitle:'সার্টিফিকেট',ctHint:'শিক্ষার্থী বাছলে নাম, শ্রেণি, শাখা আর রোল বসে যাবে। সব ঘর বদলানো যাবে।',ctType:'সার্টিফিকেটের ধরন',ctMerit:'মেধা সনদ',ctCompletion:'শিক্ষা সমাপনী সনদ',ctParticipation:'অংশগ্রহণ সনদ',ctSports:'ক্রীড়া সনদ',ctCharacter:'চরিত্র সনদ',ctDocTitle:'শিরোনাম (খালি রাখলে ধরন অনুযায়ী বসবে)',ctAchievement:'অর্জন / কারণ',ctBody:'এই মর্মে সনদ দেওয়া যাচ্ছে যে, {name}, শ্রেণি {cls}, শাখা {section}, রোল নং {roll}, {school}-এর একজন শিক্ষার্থী। {achievement} আমরা তার উজ্জ্বল ভবিষ্যৎ কামনা করি।',ctDefaultAchievement:'সে তার কৃতিত্বের জন্য এই সনদ পাওয়ার যোগ্য।'});
+Object.assign(I18N.en,{navRoutine:'Routine',navExamRoutine:'Exam Routine',navCertificate:'Certificate',rtTitle:'Class Routine',rtHint:'Every field below can be edited. Your text is saved on this device.',rtDocTitle:'Title',rtPeriods:'Period times (separate with commas)',rtRows:'One line each: Day | Subject | Subject | Subject …',rtDay:'Day',rtPeriod:'Period',erTitle:'Exam Routine',erHint:'Every field below can be edited. Your text is saved on this device.',erRows:'One line each: Date | Day | Subject | Time | Room',erDate:'Date',erDay:'Day',erSubject:'Subject',erTime:'Time',erRoom:'Room',ctTitle:'Certificate',ctHint:'Pick a student to fill name, class, section and roll. Every field can be edited.',ctType:'Certificate type',ctMerit:'Merit Certificate',ctCompletion:'Completion Certificate',ctParticipation:'Participation Certificate',ctSports:'Sports Certificate',ctCharacter:'Character Certificate',ctDocTitle:'Title (leave empty to use the type)',ctAchievement:'Achievement / reason',ctBody:'This is to certify that {name}, Class {cls}, Section {section}, Roll No {roll}, is a student of {school}. {achievement} We wish them a bright future.',ctDefaultAchievement:'They have earned this certificate through their achievement.'});
 var LANG='bn';
 try{var _savedLang=localStorage.getItem(LANG_KEY);if(_savedLang==='en'||_savedLang==='bn')LANG=_savedLang;}catch(e){}
 function t(key,vars){
@@ -4661,8 +4759,8 @@ var DOC_DESIGNS={
  4:{primary:'#6d28a8',dark:'#521d80',accent:'#f58220',soft:'#f1eafd',header:'stripe',serif:false}
 };
 var DOC_DESIGN_KEY='schoolDocDesignV1';
-var docDesigns={receipt:1,admit:1,seat:1,marksheet:1,tabulation:1,testimonial:1,transfer:1,admission:1,teacherId:1,qpaper:1};
-try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','testimonial','transfer','admission','teacherId','qpaper'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});if(_dd.marksheet>=1&&_dd.marksheet<=5)docDesigns.marksheet=_dd.marksheet;if(_dd.tabulation>=1&&_dd.tabulation<=5)docDesigns.tabulation=_dd.tabulation;}catch(e){}
+var docDesigns={receipt:1,admit:1,seat:1,marksheet:1,tabulation:1,routine:1,examroutine:1,certificate:1,testimonial:1,transfer:1,admission:1,teacherId:1,qpaper:1};
+try{var _dd=JSON.parse(localStorage.getItem(DOC_DESIGN_KEY)||'{}');['receipt','admit','seat','routine','examroutine','certificate','testimonial','transfer','admission','teacherId','qpaper'].forEach(function(k){if(DOC_DESIGNS[_dd[k]])docDesigns[k]=_dd[k];});if(_dd.marksheet>=1&&_dd.marksheet<=5)docDesigns.marksheet=_dd.marksheet;if(_dd.tabulation>=1&&_dd.tabulation<=5)docDesigns.tabulation=_dd.tabulation;}catch(e){}
 var docTab='receipt';
 function docDesign(type){return DOC_DESIGNS[docDesigns[type]]||DOC_DESIGNS[1];}
 function setDocDesign(type,n){
@@ -4675,7 +4773,7 @@ function setDocDesign(type,n){
 function showDocTab(tab){
  docTab=tab;
  document.querySelectorAll('.docTabBtn').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});
- ['receipt','admit','seat','marksheet','tabulation','testimonial','transfer','admission'].forEach(function(k){
+ ['receipt','admit','seat','marksheet','tabulation','routine','examroutine','certificate','testimonial','transfer','admission'].forEach(function(k){
   var el=document.getElementById('doc-'+k);if(el)el.style.display=(k===tab)?'':'none';
  });
  renderDocs();
@@ -5395,9 +5493,181 @@ function currentMarksheet(){
   subjects:msState.subjects,total:c.total,full:c.full,merit:c.position,pct:c.pct,grade:c.grade,gpa:c.gpa},
   exam:msState.examTitle};
 }
+
+/* ===== v2.17.16 routine / exam routine / certificate ===== */
+function openRoutineSection(){showPage('docs');showDocTab('routine');}
+function openExamRoutineSection(){showPage('docs');showDocTab('examroutine');}
+function openCertificateSection(){showPage('docs');showDocTab('certificate');}
+function docFooterHtml(){return '<div style="text-align:center;margin-top:18px;font-size:13px;font-weight:700;color:#444">Developed by : Arif Sarkar</div>';}
+function parsePipeRows(text){return String(text||'').split(/\n/).map(function(l){return l.split('|').map(function(c){return c.trim();});}).filter(function(r){return r.some(Boolean);});}
+var rtLoaded=false,erLoaded=false,ctLoaded=false,ctLastSid=null;
+function saveLocalJson(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}}
+function loadLocalJson(key){try{return JSON.parse(localStorage.getItem(key)||'null');}catch(e){return null;}}
+function rtDefaults(){
+ var el=function(id){return document.getElementById(id);};
+ if(!el('rtPeriods').value)el('rtPeriods').value='৯:০০-৯:৪৫, ৯:৪৫-১০:৩০, ১০:৩০-১১:১৫, ১১:৩০-১২:১৫, ১২:১৫-১:০০';
+ if(!el('rtRows').value)el('rtRows').value=[
+  'শনিবার | বাংলা | ইংরেজি | গণিত | বিজ্ঞান | ধর্ম',
+  'রবিবার | ইংরেজি | গণিত | বাংলা | বিশ্বপরিচয় | চারু ও কারুকলা',
+  'সোমবার | গণিত | বাংলা | ইংরেজি | বিজ্ঞান | শারীরিক শিক্ষা',
+  'মঙ্গলবার | বাংলা | বিজ্ঞান | গণিত | ইংরেজি | ধর্ম',
+  'বুধবার | ইংরেজি | বিশ্বপরিচয় | বাংলা | গণিত | সঙ্গীত',
+  'বৃহস্পতিবার | গণিত | ইংরেজি | বিজ্ঞান | বাংলা | খেলাধুলা'].join('\n');
+}
+function rtLoad(){
+ if(rtLoaded)return;rtLoaded=true;
+ var d=loadLocalJson('schoolRoutineV1');
+ if(d){['rtSection','rtDocTitle','rtSession','rtPeriods','rtRows'].forEach(function(id){var el=document.getElementById(id);if(el&&d[id]!=null)el.value=d[id];});
+  if(d.rtClass)document.getElementById('rtClass').dataset.saved=d.rtClass;}
+ rtDefaults();
+}
+function rtSync(){
+ var g=function(id){return document.getElementById(id).value;};
+ saveLocalJson('schoolRoutineV1',{rtClass:g('rtClass'),rtSection:g('rtSection'),rtDocTitle:g('rtDocTitle'),rtSession:g('rtSession'),rtPeriods:g('rtPeriods'),rtRows:g('rtRows')});
+ renderDocs();
+}
+function routineData(){
+ rtLoad();
+ var g=function(id){return document.getElementById(id).value.trim();};
+ var periods=g('rtPeriods').split(',').map(function(x){return x.trim();}).filter(Boolean);
+ var rows=parsePipeRows(g('rtRows'));
+ var cols=Math.max(periods.length,rows.reduce(function(m,r){return Math.max(m,r.length-1);},0),1);
+ while(periods.length<cols)periods.push(t('rtPeriod')+' '+num(periods.length+1));
+ return {cls:g('rtClass'),section:g('rtSection'),title:g('rtDocTitle')||t('rtTitle'),session:g('rtSession'),periods:periods.slice(0,cols),rows:rows,cols:cols};
+}
+function routineHtml(){
+ var d=routineData(),design=docDesign('routine');
+ var heads=[t('rtDay')].concat(d.periods);
+ var rows=d.rows.map(function(r){var cells=[esc(r[0]||'')];for(var i=0;i<d.cols;i++)cells.push(esc(r[i+1]||'—'));return cells;});
+ var sub=(d.cls?t('classX',{x:d.cls}):'')+(d.section?' — '+t('msSectionLabel')+' : '+d.section:'')+(d.session?' • '+t('session')+' '+num(d.session):'');
+ var body=docTableHtml(design,heads,rows,null,heads.map(function(){return 'center';}));
+ body+=docSignHtml(design,[{label:t('classTeacherSign')},{label:t('headSign'),sign:true}]);
+ body+=docFooterHtml();
+ return docSheetHtml('routine',d.title,sub,body,760);
+}
+function erDefaults(){
+ var el=function(id){return document.getElementById(id);};
+ if(!el('erExam').value)el('erExam').value=LANG==='bn'?'বার্ষিক পরীক্ষা':'Annual Examination';
+ if(!el('erRows').value)el('erRows').value=[
+  '2027-01-10 | শনিবার | বাংলা | সকাল ৯টা | ১০১',
+  '2027-01-11 | রবিবার | ইংরেজি | সকাল ৯টা | ১০১',
+  '2027-01-12 | সোমবার | গণিত | সকাল ৯টা | ১০১',
+  '2027-01-13 | মঙ্গলবার | বিজ্ঞান | সকাল ৯টা | ১০১',
+  '2027-01-14 | বুধবার | বিশ্বপরিচয় | সকাল ৯টা | ১০১',
+  '2027-01-15 | বৃহস্পতিবার | ধর্ম | সকাল ৯টা | ১০১'].join('\n');
+}
+function erLoad(){
+ if(erLoaded)return;erLoaded=true;
+ var d=loadLocalJson('schoolExamRoutineV1');
+ if(d){['erExam','erSession','erSection','erRows'].forEach(function(id){var el=document.getElementById(id);if(el&&d[id]!=null)el.value=d[id];});
+  if(d.erClass)document.getElementById('erClass').dataset.saved=d.erClass;}
+ erDefaults();
+}
+function erSync(){
+ var g=function(id){return document.getElementById(id).value;};
+ saveLocalJson('schoolExamRoutineV1',{erExam:g('erExam'),erSession:g('erSession'),erClass:g('erClass'),erSection:g('erSection'),erRows:g('erRows')});
+ renderDocs();
+}
+function examRoutineData(){
+ erLoad();
+ var g=function(id){return document.getElementById(id).value.trim();};
+ var rows=parsePipeRows(g('erRows')).map(function(r){
+  var date=/^\d{4}-\d{2}-\d{2}$/.test(r[0]||'')?fmtDocDate(r[0]):(r[0]||'—');
+  return [date,r[1]||'—',r[2]||'—',r[3]||'—',r[4]||'—'];
+ });
+ return {exam:g('erExam'),session:g('erSession'),cls:g('erClass'),section:g('erSection'),rows:rows};
+}
+function examRoutineHtml(){
+ var d=examRoutineData(),design=docDesign('examroutine');
+ var sub=(d.exam||t('erTitle'))+(d.session?' • '+t('session')+' '+num(d.session):'')+(d.cls?' • '+t('classX',{x:d.cls}):'')+(d.section?' — '+t('msSectionLabel')+' : '+d.section:'');
+ var rows=d.rows.map(function(r){return r.map(function(c,i){return i===2?'<b style="font-weight:800">'+esc(c)+'</b>':esc(c);});});
+ var body=docTableHtml(design,[t('erDate'),t('erDay'),t('erSubject'),t('erTime'),t('erRoom')],rows,['24%','16%','28%','18%','14%'],['center','center','left','center','center']);
+ body+=docSignHtml(design,[{label:t('classTeacherSign')},{label:t('headSign'),sign:true}]);
+ body+=docFooterHtml();
+ return docSheetHtml('examroutine',t('erTitle'),sub,body,760);
+}
+function ctLoad(){
+ if(ctLoaded)return;ctLoaded=true;
+ var d=loadLocalJson('schoolCertificateV1');
+ if(d){['ctType','ctDocTitle','ctName','ctRoll','ctClass','ctSection','ctAchievement','ctDate','ctText'].forEach(function(id){var el=document.getElementById(id);if(el&&d[id]!=null)el.value=d[id];});}
+ var dt=document.getElementById('ctDate');if(dt&&!dt.value)dt.value=today();
+}
+function ctSync(){
+ var g=function(id){return document.getElementById(id).value;};
+ saveLocalJson('schoolCertificateV1',{ctType:g('ctType'),ctDocTitle:g('ctDocTitle'),ctName:g('ctName'),ctRoll:g('ctRoll'),ctClass:g('ctClass'),ctSection:g('ctSection'),ctAchievement:g('ctAchievement'),ctDate:g('ctDate'),ctText:g('ctText')});
+ renderDocs();
+}
+function certificateData(){
+ ctLoad();
+ var sid=document.getElementById('ctStudent').value;
+ var st=sid?byId(sid):null;
+ if(sid!==ctLastSid){ctLastSid=sid;
+  if(st){document.getElementById('ctName').value=st.name||'';document.getElementById('ctRoll').value=st.roll||'';
+   document.getElementById('ctClass').value=st.cls||'';document.getElementById('ctSection').value=st.section||'';}}
+ var g=function(id){return document.getElementById(id).value.trim();};
+ var type=g('ctType')||'merit';
+ var typeLabel=t({merit:'ctMerit',completion:'ctCompletion',participation:'ctParticipation',sports:'ctSports',character:'ctCharacter'}[type]||'ctMerit');
+ var name=g('ctName')||(st?st.name:'');
+ var achievement=g('ctAchievement')||t('ctDefaultAchievement');
+ var text=g('ctText')||t('ctBody',{name:name||'—',cls:num(g('ctClass')||'—'),section:g('ctSection')||'—',roll:num(g('ctRoll')||'—'),school:schoolDisplayName('school'),achievement:achievement});
+ return {st:st,type:type,title:g('ctDocTitle')||typeLabel,name:name,roll:g('ctRoll'),cls:g('ctClass'),section:g('ctSection'),achievement:achievement,date:g('ctDate')||today(),text:text};
+}
+function certificateHtml(){
+ var d=certificateData(),design=docDesign('certificate');
+ var photo=d.st&&d.st.photo?'<img src="'+esc(d.st.photo)+'" alt="" style="width:104px;height:122px;object-fit:cover;border:2px solid '+design.primary+';border-radius:10px;flex:none">':'';
+ var body='<div style="display:flex;gap:18px;align-items:flex-start"><div style="flex:1">'+
+  docInfoHtml([[t('studentNamePlain'),d.name],[t('classPlain'),num(d.cls)+(d.section?' ('+d.section+')':'')],[t('roll'),num(d.roll||'-')],[t('dateWord'),fmtDocDate(d.date)]])+
+  '</div>'+photo+'</div>';
+ body+='<p style="margin-top:30px;font-size:19px;line-height:2;text-align:justify">'+esc(d.text)+'</p>';
+ body+=docSignHtml(design,[{label:t('classTeacherSign')},{label:t('headSign'),sign:true}]);
+ body+=docFooterHtml();
+ return docSheetHtml('certificate',d.title,'',body,900);
+}
+async function routineCanvas(){
+ var d=routineData(),design=docDesign('routine'),logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var W=1754,H=1240,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var sub=(d.cls?t('classX',{x:d.cls}):'')+(d.section?' — '+t('msSectionLabel')+' : '+d.section:'')+(d.session?' • '+t('session')+' '+num(d.session):'');
+ var y=drawDocHeader(x,design,logo,W,d.title,sub);
+ var heads=[t('rtDay')].concat(d.periods);
+ var rows=d.rows.map(function(r){var cells=[r[0]||''];for(var i=0;i<d.cols;i++)cells.push(r[i+1]||'—');return cells;});
+ var frac=[0.16];for(var j=0;j<d.cols;j++)frac.push(0.84/d.cols);
+ var rowH=rows.length>6?64:78;
+ y=drawDocTable(x,design,heads,rows,frac,heads.map(function(){return 'center';}),W,y,rowH);
+ drawDocSigns(x,design,[{label:t('classTeacherSign')},{label:t('headSign'),sign:true}],W,H-150,sig);
+ drawSheetFooter(x,W,H);finishDocFrame(x,design,W,H);
+ return o.c;
+}
+async function examRoutineCanvas(){
+ var d=examRoutineData(),design=docDesign('examroutine'),logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var W=1754,H=1240,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var sub=(d.exam||t('erTitle'))+(d.session?' • '+t('session')+' '+num(d.session):'')+(d.cls?' • '+t('classX',{x:d.cls}):'')+(d.section?' — '+t('msSectionLabel')+' : '+d.section:'');
+ var y=drawDocHeader(x,design,logo,W,t('erTitle'),sub);
+ var rowH=d.rows.length>7?60:74;
+ y=drawDocTable(x,design,[t('erDate'),t('erDay'),t('erSubject'),t('erTime'),t('erRoom')],d.rows,[0.24,0.16,0.28,0.18,0.14],['center','center','left','center','center'],W,y,rowH);
+ drawDocSigns(x,design,[{label:t('classTeacherSign')},{label:t('headSign'),sign:true}],W,H-150,sig);
+ drawSheetFooter(x,W,H);finishDocFrame(x,design,W,H);
+ return o.c;
+}
+async function certificateCanvas(){
+ var d=certificateData(),design=docDesign('certificate'),logo=await loadImg(logoSrc()),sig=await loadImg(signatureSrc());
+ var photo=d.st&&d.st.photo?await loadImg(d.st.photo):null;
+ var W=1240,H=1754,o=newDocCanvas(W,H),x=o.x;
+ drawDocWatermark(x,logo,W,H);
+ var y=drawDocHeader(x,design,logo,W,d.title,'');
+ if(photo)drawPhotoBox(x,photo,d.name,W-64-190,y-30,190,222);
+ y=drawDocInfo(x,design,[[t('studentNamePlain'),d.name],[t('classPlain'),num(d.cls)+(d.section?' ('+d.section+')':'')],[t('roll'),num(d.roll||'-')],[t('dateWord'),fmtDocDate(d.date)]],W,y);
+ x.textAlign='left';x.fillStyle='#1c2b21';x.font=docFont(design,400,36);
+ wrapLines(x,d.text,W-160,16).forEach(function(l,i){x.fillText(l,80,y+70+i*62);});
+ drawDocSigns(x,design,[{label:t('classTeacherSign')},{label:t('headSign'),sign:true}],W,H-170,sig);
+ drawSheetFooter(x,W,H);finishDocFrame(x,design,W,H);
+ return o.c;
+}
+
 function renderDocs(){
  if(!document.getElementById('pg-docs'))return;
- ['receipt','admit','seat','marksheet','tabulation','testimonial','transfer','admission'].forEach(function(k){
+ ['receipt','admit','seat','marksheet','tabulation','routine','examroutine','certificate','testimonial','transfer','admission'].forEach(function(k){
   var el=document.getElementById('designSel-'+k);
   if(el)el.innerHTML=designSelectorHtml(k);
  });
@@ -5445,6 +5715,13 @@ function renderDocs(){
  var tr=transferData();
  setPreview('trPreview',tr?transferHtml(tr):'');
  setPreview('admPreview',admissionHtml(admissionData()));
+ rtLoad();erLoad();ctLoad();
+ fillDocSelect('rtClass',classOptions(false),document.getElementById('rtClass').dataset.saved||undefined);
+ fillDocSelect('erClass',classOptions(false),document.getElementById('erClass').dataset.saved||undefined);
+ fillDocSelect('ctStudent',[['',t('blankForm')]].concat(studentOptions(docStudentsOfClass(''))));
+ setPreview('rtPreview',routineHtml());
+ setPreview('erPreview',examRoutineHtml());
+ setPreview('ctPreview',certificateHtml());
 }
 function openReceiptFor(id){
  showPage('docs');showDocTab('receipt');
@@ -5483,6 +5760,12 @@ function printDoc(type){
   html=transferHtml(tr);
  }else if(type==='admission'){
   html=admissionHtml(admissionData());
+ }else if(type==='routine'){
+  html=routineHtml();
+ }else if(type==='examroutine'){
+  html=examRoutineHtml();
+ }else if(type==='certificate'){
+  html=certificateHtml();
  }
  doPrint(html);
 }
@@ -5988,6 +6271,15 @@ async function downloadDocPdf(type){
   }else if(type==='admission'){
    var ac=await admissionCanvas(admissionData());
    canvasesToPdf([{canvas:ac,pageW:595,pageH:842}],'admission-form.pdf');
+  }else if(type==='routine'){
+   var rcv=await routineCanvas();
+   canvasesToPdf([{canvas:rcv,pageW:842,pageH:595}],'class-routine.pdf');
+  }else if(type==='examroutine'){
+   var ecv=await examRoutineCanvas();
+   canvasesToPdf([{canvas:ecv,pageW:842,pageH:595}],'exam-routine.pdf');
+  }else if(type==='certificate'){
+   var ccv=await certificateCanvas();
+   canvasesToPdf([{canvas:ccv,pageW:595,pageH:842}],'certificate.pdf');
   }
  }catch(e){
   alert(t('pdfFail'));
@@ -7182,7 +7474,7 @@ function renderDateBar(force){
 
 
 /* AUTO-UPDATE START */
-var APP_VERSION='2.17.15';
+var APP_VERSION='2.17.16';
 var UPDATE_MANIFEST_URL='https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/version.json';
 var _updateInfo=null;
 var _updateAvailableVersion=null;
