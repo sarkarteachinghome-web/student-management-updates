@@ -1,9 +1,9 @@
 {
-  "version": "2.17.2",
-  "versionCode": 32,
+  "version": "2.17.3",
+  "versionCode": 33,
   "shellVersionCode": 20,
-  "notes_bn": "Notun Bulk SMS o Notification section jog hoyeche: bam diker menu te Bulk SMS o Notification. Ekshathe onek ovibabok ke gateway SMS, phone SMS ba WhatsApp queue diye barta pathano jabe. Template, praptok songkhya, mot SMS ar khoroch er hisab agei dekhabe (Bangla 70 okkhore 1 SMS, proti SMS 0.35 taka, bodlano jabe). SMS balance: kena, bebohar, baki, recharge jog, balance kom hole sotorkota. Delivery log e tarikh, madhyom, kotojon, barta, status thakbe, WhatsApp/phone SMS e tik deya jabe. Uporer dan dike ghonta button e notification: beton bokeya, aj onuposthit, asonno onusthan, notun notice, update. Sob device e ek-i hisab pete Supabase SQL Editor e supabase-update-v2172.sql ekbar chalao; na chalaleo hisab ei device e save hobe. Update koro chap dao.",
-  "notes_en": "New Bulk SMS & Notifications section in the left menu. Send to many guardians at once via SMS gateway, phone SMS app or WhatsApp queue, with templates, recipient count and estimated SMS parts/cost before sending (Bangla 70 chars per SMS, 0.35 taka per SMS, editable). SMS balance tracking: purchased, used, remaining, add recharges, low-balance warning. Delivery log with date, channel, recipient count, message and status, with per-recipient ticks for WhatsApp/phone SMS. Bell button top-right for notifications: fee due, absent today, upcoming events, new notices, updates. Run supabase-update-v2172.sql once in the Supabase SQL Editor to sync log/balance to all devices; until then records save on this device. Tap Update now.",
+  "notes_bn": "Student list section ekhon class o section onujayi sajano: Shikkharthi page e class beche nao, tarpor section beche nao. Prottek class-section alada group e dekhabe, roll number onujayi sajano, roll pashe boro kore dekhabe. Prottek student er pashe Edit (sompadona) ar Delete (mucho) button ache, ID card button-o ache. Mot kotojon student dekhacche tao upore dekhabe. Update koro chap dao.",
+  "notes_en": "Student list is now organised by class and section: on the Students page choose a class, then a section. Each class-section shows as its own group, sorted by roll number with the roll shown clearly beside each student. Every student has Edit and Delete buttons beside them, plus ID card buttons. The total number of students shown is displayed at the top. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
