@@ -1,9 +1,9 @@
 {
-  "version": "2.17.15",
-  "versionCode": 45,
+  "version": "2.17.16",
+  "versionCode": 46,
   "shellVersionCode": 20,
-  "notes_bn": "সফটওয়্যারে ওয়েবসাইট সেকশন যোগ হয়েছে। ওয়েবসাইট খুলো বাটনে স্কুলের ওয়েবসাইট খুলবে, নিচে নোটিশ আর ইভেন্ট দেখাবে।",
-  "notes_en": "Website section added. Open website button opens the school website, with notices and events below.",
+  "notes_bn": "রুটিন, পরীক্ষার রুটিন আর সার্টিফিকেট সেকশন যোগ হয়েছে। সব ঘর বদলানো যাবে, প্রিন্ট আর PDF ডাউনলোড হবে।",
+  "notes_en": "Routine, exam routine and certificate sections added. All fields editable, with print and PDF download.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
