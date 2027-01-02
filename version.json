@@ -1,9 +1,9 @@
 {
-  "version": "2.17.18",
-  "versionCode": 48,
+  "version": "2.17.19",
+  "versionCode": 49,
   "shellVersionCode": 20,
-  "notes_bn": "নতুন ডিজাইন ১৯ — কালো সাইডবার, কমলা বাটন আর রঙিন প্যাস্টেল কার্ড। ড্যাশবোর্ডের রঙিন ডট বা Settings থেকে বেছে নাও।",
-  "notes_en": "New Design 19 — black sidebar, orange buttons and colourful pastel cards. Pick it from the dashboard colour dots or Settings.",
+  "notes_bn": "নতুন ডিজাইন ২০ — মোবাইল অ্যাপ: উপরে স্কুল, গোল কার্ড, নিচে হোম-হাজিরা-বেতন-পরীক্ষা-মেনু। ড্যাশবোর্ডের রঙিন ডট বা Settings থেকে বেছে নাও।",
+  "notes_en": "New Design 20 — mobile app: school on top, round cards, Home-Attendance-Fees-Exams-Menu bottom nav. Pick it from the dashboard colour dots or Settings.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
