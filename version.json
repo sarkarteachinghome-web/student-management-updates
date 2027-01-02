@@ -1,9 +1,9 @@
 {
-  "version": "2.17.4",
-  "versionCode": 34,
+  "version": "2.17.5",
+  "versionCode": 35,
   "shellVersionCode": 20,
-  "notes_bn": "Class list bodle geche: Nursery ar KG bad, Baby add hoyeche. Ekhon class holo Play, Baby, prothom, dwitiyo, tritiyo, choturtho, ponchom, shostho, soptom, ashtom, nobom, doshom. Sob jaygay class filter ar list e ei order ei dekhabe. Update koro chap dao.",
-  "notes_en": "Class list changed: Nursery and KG removed, Baby added. Classes are now Play, Baby, and first to tenth in Bangla (প্রথম to দশম). Every class filter and list uses this order. Tap Update now.",
+  "notes_bn": "Student list e roll 1 thekei shuru hobe, roll onujayi sajano thik korechi. Play ekhon Banglay প্লে, Baby বেবি dekhabe sob jaygay. Update koro chap dao.",
+  "notes_en": "Student list now starts from roll 1 with correct roll sorting. Play is now shown as প্লে and Baby as বেবি everywhere. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
