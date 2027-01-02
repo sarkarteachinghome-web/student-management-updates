@@ -1,9 +1,9 @@
 {
-  "version": "2.17.5",
-  "versionCode": 35,
+  "version": "2.17.6",
+  "versionCode": 36,
   "shellVersionCode": 20,
-  "notes_bn": "Student list e roll 1 thekei shuru hobe, roll onujayi sajano thik korechi. Play ekhon Banglay প্লে, Baby বেবি dekhabe sob jaygay. Update koro chap dao.",
-  "notes_en": "Student list now starts from roll 1 with correct roll sorting. Play is now shown as প্লে and Baby as বেবি everywhere. Tap Update now.",
+  "notes_bn": "Marksheet section esheche: tomar design soho 5ta design, sob ghor editable, grade/GPA/total/position auto hisab, PDF download. Update koro chap dao.",
+  "notes_en": "Marksheet section added: 5 designs including your own, every field editable, grade/GPA/total/position auto-calculated, PDF download. Tap Update now.",
   "files": {
     "html": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online.html",
     "apk_b64": "https://raw.githubusercontent.com/sarkarteachinghome-web/student-management-updates/main/student-online-login.apk.b64",
